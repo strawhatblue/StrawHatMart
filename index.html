@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>StrawHatMart | TCG, Graded Slabs, Sealed & 3D Prints</title>
+  <link rel="icon" href="StrawHat-icon.jpg" />
   <style>
     :root {
       --bg: #060a13;
@@ -15,7 +16,6 @@
       --text-muted: #94a3b8;
       --gold: #eab308;
       --gold-bright: #facc15;
-      --gold-dark: #a16207;
       --crimson: #dc2626;
       --navy-deep: #070d1a;
       --green: #10b981;
@@ -58,12 +58,12 @@
     }
 
     .brand-emblem {
-      width: 66px;
-      height: 66px;
+      width: 68px;
+      height: 68px;
       border-radius: 50%;
       border: 2px solid var(--gold);
-      background: radial-gradient(circle at 35% 30%, #1d325c, #070d1a 80%);
-      box-shadow: 0 0 18px rgba(234, 179, 8, 0.22);
+      background: var(--navy-deep);
+      box-shadow: 0 0 18px rgba(234, 179, 8, 0.25);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -74,6 +74,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      display: block;
     }
 
     .brand h1 {
@@ -483,14 +484,8 @@
   <header>
     <div class="header-inner">
       <div class="brand">
-        <div class="brand-emblem" id="brandEmblem" aria-label="StrawHatMart Emblem">
-          <!-- Default StrawHat SVG; set STORE_CONFIG.logoUrl to use your uploaded image file -->
-          <svg viewBox="0 0 100 100" width="54" height="54" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="50" cy="50" r="46" fill="none" stroke="#eab308" stroke-width="2.5" stroke-dasharray="235 28" />
-            <ellipse cx="50" cy="61" rx="34" ry="11" fill="#eab308" stroke="#a16207" stroke-width="2" />
-            <path d="M24 58 C26 34, 74 34, 76 58 Z" fill="#facc15" stroke="#a16207" stroke-width="2" />
-            <path d="M25 53 Q50 59 75 53 L76 59 Q50 65 24 59 Z" fill="#dc2626" />
-          </svg>
+        <div class="brand-emblem" id="brandEmblem">
+          <img src="StrawHat-icon.jpg" alt="StrawHatMart Icon" />
         </div>
         <div>
           <h1>StrawHat<span>Mart</span></h1>
@@ -615,7 +610,7 @@
     const STORE_CONFIG = {
       email: "strawhatmart@gmail.com",
       instagramUsername: "StrawHatMart",
-      logoUrl: "StrawHatMart-icon.png", // Optional: upload your icon file to GitHub and set e.g. "StrawHatMart-icon.png"
+      logoUrl: "StrawHat-icon.jpg",
       freeShippingThreshold: 1000.00,
       shippingRates: {
         europe: 25.00,
@@ -631,7 +626,8 @@
     };
 
     if (STORE_CONFIG.logoUrl) {
-      document.getElementById("brandEmblem").innerHTML = `<img src="${STORE_CONFIG.logoUrl}" alt="StrawHatMart Logo" />`;
+      const emblemEl = document.getElementById("brandEmblem");
+      emblemEl.innerHTML = `<img src="${STORE_CONFIG.logoUrl}" alt="StrawHatMart Logo" />`;
     }
 
     const PRODUCTS = [
@@ -826,4 +822,32 @@
       const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
       const shipping = calculateShipping(subtotal, zone);
       const total = subtotal + shipping;
-      const statusEl = document.
+      const statusEl = document.getElementById("freeShipStatus");
+
+      if (subtotal > STORE_CONFIG.freeShippingThreshold) {
+        statusEl.innerText = "✓ Free shipping applied (order over €1,000.00)";
+      } else {
+        const remaining = (STORE_CONFIG.freeShippingThreshold - subtotal + 0.01).toFixed(2);
+        statusEl.innerText = `Free shipping on orders over €1,000.00 (€${remaining} more for free shipping)`;
+      }
+
+      document.getElementById("subtotalText").innerText = `€${subtotal.toFixed(2)}`;
+      document.getElementById("shippingText").innerText = shipping === 0 ? "FREE (€0.00)" : `€${shipping.toFixed(2)}`;
+      document.getElementById("totalText").innerText = `€${total.toFixed(2)}`;
+    }
+
+    function generateOrder() {
+      const name = document.getElementById("custName").value.trim();
+      const contact = document.getElementById("custContact").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+      const notes = document.getElementById("custNotes").value.trim();
+      const zoneKey = document.getElementById("shippingZone").value;
+      const zoneLabel = document.getElementById("shippingZone").selectedOptions[0].text;
+
+      if (!name || !contact || !address) {
+        alert("Please fill in your Name, Email/Instagram handle, and Shipping Address.");
+        return;
+      }
+
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const shipping = calculateShipping(subtotal, zoneKey);
