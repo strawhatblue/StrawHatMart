@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StrawHatMart | TCG, Graded Slabs, Sealed & 3D Prints</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface-2: #1f2630;
+      --border: #30363d;
+      --text: #f0f6fc;
+      --text-muted: #8b949e;
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --green: #10b981;
+      --red: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+
+    /* Promo Bar */
+    .promo-bar {
+      background: linear-gradient(90deg, #b45309, #f59e0b, #b45309);
+      color: #000; text-align: center; padding: 8px 16px;
+      font-size: 0.88rem; font-weight: 700;
+    }
+
+    /* Header */
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 20px;
+      background: var(--surface);
+    }
+    .header-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 16px;
+    }
+    .brand h1 { font-size: 1.9rem; letter-spacing: 0.5px; }
+    .brand h1 span { color: var(--accent); }
+    .brand p { color: var(--text-muted); font-size: 0.9rem; margin-top: 2px; }
+
+    .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .btn-secondary {
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      padding: 9px 14px; border-radius: 8px; cursor: pointer; font-size: 0.88rem;
+      font-weight: 600; text-decoration: none; transition: 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+    .cart-trigger {
+      background: var(--accent); color: #000; border: none;
+      padding: 10px 16px; border-radius: 8px; cursor: pointer;
+      font-size: 0.9rem; font-weight: 800; display: flex; align-items: center; gap: 8px;
+    }
+    .cart-trigger:hover { background: var(--accent-hover); }
+    .cart-count {
+      background: #000; color: var(--accent); padding: 1px 7px;
+      border-radius: 999px; font-size: 0.8rem;
+    }
+
+    /* Main Container */
+    .container { max-width: 1200px; margin: 0 auto; padding: 24px 20px 70px; }
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between;
+      align-items: center; margin-bottom: 24px;
+    }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-btn {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 0.88rem; font-weight: 500;
+      transition: 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--accent); color: #000; border-color: var(--accent); font-weight: 700;
+    }
+    .search-box {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 9px 14px; border-radius: 8px; width: 260px; font-size: 0.9rem;
+    }
+    .search-box:focus { outline: none; border-color: var(--accent); }
+
+    /* Grid */
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s; position: relative;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .card-img-wrap {
+      background: #090c10; height: 270px; display: flex; align-items: center;
+      justify-content: center; padding: 12px; cursor: zoom-in; position: relative;
+    }
+    .card-img-wrap img { max-height: 100%; max-width: 100%; object-fit: contain; border-radius: 6px; }
+    .badge {
+      position: absolute; top: 10px; left: 10px; padding: 3px 8px; border-radius: 6px;
+      font-size: 0.74rem; font-weight: 700; text-transform: uppercase;
+    }
+    .badge-grade { background: rgba(245, 158, 11, 0.92); color: #000; }
+    .badge-sold { background: var(--red); color: #fff; right: 10px; left: auto; }
+
+    .card-body { padding: 16px; display: flex; flex-direction: column; flex-grow: 1; }
+    .card-cat { font-size: 0.74rem; color: var(--accent); text-transform: uppercase; font-weight: 700; }
+    .card-title { font-size: 1.04rem; font-weight: 700; margin: 4px 0; }
+    .card-desc { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 14px; flex-grow: 1; }
+    .card-footer {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      border-top: 1px solid var(--border); padding-top: 12px;
+    }
+    .price { font-size: 1.2rem; font-weight: 800; }
+    .card-btns { display: flex; gap: 6px; align-items: center; }
+    .ask-btn {
+      background: transparent; color: var(--text-muted); border: 1px solid var(--border);
+      padding: 7px 9px; border-radius: 8px; cursor: pointer; font-size: 0.78rem; font-weight: 600;
+    }
+    .ask-btn:hover { border-color: var(--text); color: var(--text); }
+    .buy-btn {
+      background: var(--accent); color: #000; border: none; padding: 8px 13px;
+      border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.86rem;
+    }
+    .buy-btn:hover { background: var(--accent-hover); }
+    .buy-btn:disabled { background: var(--border); color: var(--text-muted); cursor: not-allowed; }
+
+    /* Cart Drawer */
+    .drawer-backdrop {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+      z-index: 1000; justify-content: flex-end;
+    }
+    .drawer {
+      background: var(--surface); width: 100%; max-width: 440px; height: 100%;
+      border-left: 1px solid var(--border); display: flex; flex-direction: column;
+      padding: 20px; overflow-y: auto;
+    }
+    .drawer-header {
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 16px;
+    }
+    .close-x {
+      background: none; border: none; color: var(--text-muted); font-size: 1.6rem; cursor: pointer;
+    }
+    .cart-item {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px 12px; margin-bottom: 10px;
+    }
+    .cart-item-title { font-size: 0.9rem; font-weight: 700; }
+    .cart-item-meta { font-size: 0.78rem; color: var(--text-muted); }
+    .remove-btn {
+      background: none; border: 1px solid var(--border); color: var(--red);
+      border-radius: 6px; padding: 4px 8px; cursor: pointer; font-size: 0.78rem;
+    }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 4px; font-weight: 600; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; background: var(--bg); border: 1px solid var(--border);
+      color: var(--text); padding: 9px 11px; border-radius: 8px; font-size: 0.88rem;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none; border-color: var(--accent);
+    }
+
+    .payment-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 4px; }
+    .pay-option {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 9px 6px; text-align: center; cursor: pointer; font-size: 0.84rem; font-weight: 700;
+    }
+    .pay-option.active { border-color: var(--accent); background: rgba(245, 158, 11, 0.14); color: var(--accent); }
+
+    .summary-box {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px; margin: 14px 0; font-size: 0.88rem;
+    }
+    .summary-row { display: flex; justify-content: space-between; margin-bottom: 6px; }
+    .free-ship-note { font-size: 0.78rem; color: var(--green); margin-top: 4px; font-weight: 600; }
+    .summary-total {
+      display: flex; justify-content: space-between; font-size: 1.1rem; font-weight: 800;
+      border-top: 1px solid var(--border); padding-top: 8px; margin-top: 6px; color: var(--accent);
+    }
+
+    .submit-btn {
+      width: 100%; background: var(--green); color: #000; border: none;
+      padding: 12px; border-radius: 8px; font-size: 0.95rem; font-weight: 800; cursor: pointer;
+    }
+    .submit-btn:hover { filter: brightness(1.08); }
+
+    /* Order Confirmation Box */
+    .order-box {
+      background: var(--bg); border: 1px solid var(--green); border-radius: 10px;
+      padding: 16px; margin-top: 12px;
+    }
+    .order-box h3 { color: var(--green); font-size: 1.05rem; margin-bottom: 8px; }
+    .pay-instructions {
+      background: var(--surface-2); border-radius: 8px; padding: 10px;
+      font-size: 0.84rem; margin: 10px 0; white-space: pre-line;
+    }
+    .action-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .btn-email {
+      background: var(--accent); color: #000; text-decoration: none; text-align: center;
+      padding: 10px; border-radius: 8px; font-weight: 800; font-size: 0.88rem;
+    }
+    .btn-ig {
+      background: #E1306C; color: #fff; text-decoration: none; text-align: center;
+      padding: 10px; border-radius: 8px; font-weight: 700; font-size: 0.88rem;
+    }
+
+    /* Question Modal */
+    .modal-overlay {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8);
+      justify-content: center; align-items: center; padding: 16px; z-index: 1100;
+    }
+    .modal {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      max-width: 440px; width: 100%; padding: 22px; position: relative;
+    }
+    .zoom-modal img { max-width: 90vw; max-height: 85vh; border-radius: 10px; }
+
+    footer {
+      text-align: center; padding: 24px; border-top: 1px solid var(--border);
+      color: var(--text-muted); font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="promo-bar">
+    📦 QR code from your package? Use code <strong>STRAWHAT5</strong> for 5% OFF • Free shipping on orders over €1,000!
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>StrawHat<span>Mart</span></h1>
+        <p>Personal TCG Collection, Graded Slabs, Sealed & 3D Prints — Free shipping over €1,000.</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-secondary" onclick="openQuestionModal('General Question')">✉️ Ask via Email / IG</button>
+        <button class="cart-trigger" onclick="openCart()">
+          🛒 Cart <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="controls">
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="one-piece">One Piece</button>
+        <button class="filter-btn" data-filter="pokemon">Pokémon</button>
+        <button class="filter-btn" data-filter="slabs">Slabs</button>
+        <button class="filter-btn" data-filter="sealed">Sealed</button>
+        <button class="filter-btn" data-filter="3d-prints">3D Prints & Accessories</button>
+      </div>
+      <input type="text" id="searchInput" class="search-box" placeholder="Search card, set, grade, print..." />
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+  </div>
+
+  <!-- Cart & Checkout Drawer -->
+  <div class="drawer-backdrop" id="cartDrawer" onclick="if(event.target === this) closeCart()">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h2>Your Order Cart</h2>
+        <button class="close-x" onclick="closeCart()">&times;</button>
+      </div>
+
+      <div id="cartItemsContainer"></div>
+
+      <div id="checkoutSection" style="display: none;">
+        <div class="form-group">
+          <label for="shippingZone">Shipping Region</label>
+          <select id="shippingZone" onchange="updateSummary()">
+            <option value="europe">Europe — All Countries (€25.00)</option>
+            <option value="america">America — USA / Canada (€40.00)</option>
+            <option value="greece">Greece (€3.00)</option>
+            <option value="world">Rest of World (€40.00)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Payment Method (Direct Transfer)</label>
+          <div class="payment-options">
+            <div class="pay-option active" data-pay="Revolut" onclick="selectPayment('Revolut', this)">Revolut</div>
+            <div class="pay-option" data-pay="IRIS" onclick="selectPayment('IRIS', this)">IRIS</div>
+            <div class="pay-option" data-pay="PayPal" onclick="selectPayment('PayPal', this)">PayPal</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="custName">Full Name *</label>
+          <input type="text" id="custName" placeholder="Your name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="custContact">Your Email or Instagram handle *</label>
+          <input type="text" id="custContact" placeholder="name@email.com or @yourhandle" required />
+        </div>
+
+        <div class="form-group">
+          <label for="custAddress">Shipping Address & Postal Code *</label>
+          <textarea id="custAddress" rows="2" placeholder="Street, Number, City, Postal Code, Country" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="custNotes">Notes / Promo Code (optional)</label>
+          <input type="text" id="custNotes" placeholder="e.g. STRAWHAT5 or preferred delivery notes" />
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-row"><span>Items Subtotal:</span><span id="subtotalText">€0.00</span></div>
+          <div class="summary-row"><span>Shipping:</span><span id="shippingText">€0.00</span></div>
+          <div class="free-ship-note" id="freeShipStatus">Free shipping unlocked on orders over €1,000.00</div>
+          <div class="summary-total"><span>Total to Pay:</span><span id="totalText">€0.00</span></div>
+        </div>
+
+        <button class="submit-btn" onclick="generateOrder()">Submit Order & Get Payment Details</button>
+      </div>
+
+      <div id="orderConfirmation" style="display: none;"></div>
+    </div>
+  </div>
+
+  <!-- Question Modal (Email & Instagram) -->
+  <div class="modal-overlay" id="questionModal" onclick="if(event.target === this) closeQuestionModal()">
+    <div class="modal">
+      <button class="close-x" style="position:absolute; top:12px; right:16px;" onclick="closeQuestionModal()">&times;</button>
+      <h2 id="qTitle">Ask a Question</h2>
+      <p id="qSubtitle" style="color: var(--text-muted); font-size: 0.88rem; margin: 6px 0 14px;">
+        Send a direct question to StrawHatMart via Email or Instagram.
+      </p>
+      <div class="form-group">
+        <label for="qText">Your Question</label>
+        <textarea id="qText" rows="3" placeholder="Ask about card condition, close-ups, trades, or shipping..."></textarea>
+      </div>
+      <div class="action-stack" id="qLinks"></div>
+    </div>
+  </div>
+
+  <!-- Image Zoom Modal -->
+  <div class="modal-overlay zoom-modal" id="zoomModal" onclick="this.style.display='none'">
+    <img id="zoomImg" src="" alt="Zoomed Item" />
+  </div>
+
+  <footer>
+    &copy; 2026 StrawHatMart • @StrawHatMart • strawhatmart@gmail.com
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. STORE SETTINGS, SHIPPING & PAYMENT DETAILS
+    // =========================================================================
+    const STORE_CONFIG = {
+      email: "strawhatmart@gmail.com",
+      instagramUsername: "StrawHatMart",
+      freeShippingThreshold: 1000.00,
+      shippingRates: {
+        europe: 25.00,
+        america: 40.00,
+        greece: 3.00,
+        world: 40.00
+      },
+      paymentDetails: {
+        Revolut: "Revolut: Add your @tag or handle here",
+        IRIS: "IRIS / Bank Transfer: Add your IBAN / IRIS details here",
+        PayPal: "PayPal: Add your PayPal email or link here"
+      }
+    };
+
+    // =========================================================================
+    // 2. YOUR PRODUCTS (Categories: "one-piece", "pokemon", "sealed", "3d-prints")
+    // =========================================================================
+    const PRODUCTS = [
+      {
+        id: 1,
+        title: "2002 Pokémon Expedition Holo Dragonite",
+        category: "pokemon",
+        isSlab: true,
+        grade: "BGS 8.5",
+        price: 450,
+        sold: false,
+        image: "https://placehold.co/400x550/161b22/f59e0b?text=Expedition+Dragonite%0ABGS+8.5",
+        description: "Subgrades: Centering 9.5, Edges 9, Corners 8.5, Surface 8.5. Pop 65."
+      },
+      {
+        id: 2,
+        title: "Monkey.D.Luffy OP09-119 Special Parallel (SP)",
+        category: "one-piece",
+        isSlab: true,
+        grade: "PSA 10",
+        price: 320,
+        sold: false,
+        image: "https://placehold.co/400x550/161b22/f59e0b?text=Luffy+OP09-119+SP%0APSA+10",
+        description: "Gem Mint PSA 10. Clean slab and sharp corners."
+      },
+      {
+        id: 3,
+        title: "Ascended Heroes Booster Bundle",
+        category: "sealed",
+        isSlab: false,
+        grade: "SEALED",
+        price: 45,
+        sold: false,
+        image: "https://placehold.co/400x550/161b22/f59e0b?text=Sealed+Booster%0ABundle",
+        description: "Factory sealed product in mint condition."
+      },
+      {
+        id: 4,
+        title: "3D Printed Toploader Organizer & Display Stand",
+        category: "3d-prints",
+        isSlab: false,
+        grade: "3D PRINT",
+        price: 18,
+        sold: false,
+        image: "https://placehold.co/400x550/161b22/f59e0b?text=3D+Printed+TCG%0AOrganizer",
+        description: "Custom 3D printed accessory for sleeved cards, toploaders & display."
+      }
+    ];
+
+    // =========================================================================
+    // APP STATE & LOGIC
+    // =========================================================================
+    let cart = [];
+    let selectedPayment = "Revolut";
+    let currentFilter = "all";
+
+    const grid = document.getElementById("productGrid");
+    const searchInput = document.getElementById("searchInput");
+
+    function renderProducts() {
+      const query = searchInput.value.toLowerCase();
+      grid.innerHTML = "";
+
+      const filtered = PRODUCTS.filter(p => {
+        const matchesCat =
+          currentFilter === "all" ||
+          (currentFilter === "slabs" && p.isSlab) ||
+          p.category === currentFilter;
+        const matchesSearch =
+          p.title.toLowerCase().includes(query) ||
+          p.description.toLowerCase().includes(query) ||
+          p.grade.toLowerCase().includes(query);
+        return matchesCat && matchesSearch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="color: var(--text-muted); grid-column: 1/-1; text-align: center; padding: 40px 0;">No items match your current filter.</p>`;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-img-wrap" onclick="zoomImage('${item.image}')">
+            ${item.grade ? `<span class="badge badge-grade">${item.grade}</span>` : ""}
+            ${item.sold ? `<span class="badge badge-sold">SOLD</span>` : ""}
+            <img src="${item.image}" alt="${item.title}" loading="lazy" />
+          </div>
+          <div class="card-body">
+            <div class="card-cat">${item.category.replace("-", " ")}</div>
+            <div class="card-title">${item.title}</div>
+            <div class="card-desc">${item.description}</div>
+            <div class="card-footer">
+              <div class="price">€${item.price.toFixed(2)}</div>
+              <div class="card-btns">
+                <button class="ask-btn" onclick="openQuestionModal('${item.title.replace(/'/g, "\\'")}')">Ask</button>
+                <button class="buy-btn" ${item.sold ? "disabled" : ""} onclick="addToCart(${item.id})">
+                  ${item.sold ? "Sold" : "Buy"}
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderProducts();
+      });
+    });
+
+    searchInput.addEventListener("input", renderProducts);
+
+    function addToCart(id) {
+      const product = PRODUCTS.find(p => p.id === id);
+      if (!product || product.sold) return;
+
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        if (product.category === "3d-prints" || product.category === "sealed") {
+          existing.qty += 1;
+        }
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      updateCartBadge();
+      openCart();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(c => c.id !== id);
+      updateCartBadge();
+      renderCartDrawer();
+    }
+
+    function updateCartBadge() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cartCount").innerText = totalItems;
+    }
+
+    function openCart() {
+      document.getElementById("orderConfirmation").style.display = "none";
+      renderCartDrawer();
+      document.getElementById("cartDrawer").style.display = "flex";
+    }
+
+    function closeCart() {
+      document.getElementById("cartDrawer").style.display = "none";
+    }
+
+    function renderCartDrawer() {
+      const container = document.getElementById("cartItemsContainer");
+      const checkout = document.getElementById("checkoutSection");
+
+      if (!cart.length) {
+        container.innerHTML = `<p style="color: var(--text-muted); padding: 24px 0;">Your cart is empty. Click "Buy" on any item to add it here.</p>`;
+        checkout.style.display = "none";
+        return;
+      }
+
+      checkout.style.display = "block";
+      container.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div>
+            <div class="cart-item-title">${item.title} ${item.qty > 1 ? `x${item.qty}` : ""}</div>
+            <div class="cart-item-meta">${item.grade} • €${(item.price * item.qty).toFixed(2)}</div>
+          </div>
+          <button class="remove-btn" onclick="removeFromCart(${item.id})">Remove</button>
+        </div>
+      `).join("");
+
+      updateSummary();
+    }
+
+    function selectPayment(method, el) {
+      selectedPayment = method;
+      document.querySelectorAll(".pay-option").forEach(opt => opt.classList.remove("active"));
+      el.classList.add("active");
+    }
+
+    function calculateShipping(subtotal, zone) {
+      if (!cart.length) return 0;
+      if (subtotal > STORE_CONFIG.freeShippingThreshold) return 0;
+      return STORE_CONFIG.shippingRates[zone];
+    }
+
+    function updateSummary() {
+      const zone = document.getElementById("shippingZone").value;
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const shipping = calculateShipping(subtotal, zone);
+      const total = subtotal + shipping;
+      const statusEl = document.getElementById("freeShipStatus");
+
+      if (subtotal > STORE_CONFIG.freeShippingThreshold) {
+        statusEl.innerText = "✓ Free shipping applied (order over €1,000.00)";
+      } else {
+        const remaining = (STORE_CONFIG.freeShippingThreshold - subtotal + 0.01).toFixed(2);
+        statusEl.innerText = `Free shipping on orders over €1,000.00 (€${remaining} more for free shipping)`;
+      }
+
+      document.getElementById("subtotalText").innerText = `€${subtotal.toFixed(2)}`;
+      document.getElementById("shippingText").innerText = shipping === 0 ? "FREE (€0.00)" : `€${shipping.toFixed(2)}`;
+      document.getElementById("totalText").innerText = `€${total.toFixed(2)}`;
+    }
+
+    function generateOrder() {
+      const name = document.getElementById("custName").value.trim();
+      const contact = document.getElementById("custContact").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+      const notes = document.getElementById("custNotes").value.trim();
+      const zoneKey = document.getElementById("shippingZone").value;
+      const zoneLabel = document.getElementById("shippingZone").selectedOptions[0].text;
+
+      if (!name || !contact || !address) {
+        alert("Please fill in your Name, Email/Instagram handle, and Shipping Address.");
+        return;
+      }
+
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const shipping = calculateShipping(subtotal, zoneKey);
+      const total = subtotal + shipping;
+
+      const itemsList = cart.map(i => `- ${i.title} (${i.grade}) x${i.qty} = €${(i.price * i.qty).toFixed(2)}`).join("\n");
+      const orderText =
+`NEW ORDER - StrawHatMart
+Customer: ${name}
+Contact: ${contact}
+Shipping Zone: ${zoneLabel}
+Address: ${address}
+Payment Method: ${selectedPayment}
+Notes/Code: ${notes || "None"}
+
+Items:
+${itemsList}
+
+Subtotal: €${subtotal.toFixed(2)}
+Shipping: ${shipping === 0 ? "FREE (€0.00)" : `€${shipping.toFixed(2)}`}
+TOTAL: €${total.toFixed(2)}`;
+
+      const mailSubject = encodeURIComponent(`StrawHatMart Order - ${name} (€${total.toFixed(2)})`);
+      const mailBody = encodeURIComponent(orderText);
+      const mailHref = `mailto:${STORE_CONFIG.email}?subject=${mailSubject}&body=${mailBody}`;
+      const igHref = `https://ig.me/m/${STORE_CONFIG.instagramUsername}`;
+
+      const confirmDiv = document.getElementById("orderConfirmation");
+      confirmDiv.innerHTML = `
+        <div class="order-box">
+          <h3>Order Summary Ready!</h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">
+            Send your order via Email or Instagram and complete payment via <strong>${selectedPayment}</strong>:
+          </p>
+          <div class="pay-instructions"><strong>${selectedPayment} Details:</strong>\n${STORE_CONFIG.paymentDetails[selectedPayment]}\n<strong>Total to Send: €${total.toFixed(2)}</strong></div>
+          <div class="action-stack">
+            <a class="btn-email" href="${mailHref}">✉️ Send Order via Email</a>
+            <a class="btn-ig" href="${igHref}" target="_blank">📸 Open Instagram (@${STORE_CONFIG.instagramUsername})</a>
+            <button class="btn-secondary" onclick="copyOrderText(\`${orderText.replace(/`/g, "\\`")}\`)">📋 Copy Order Text</button>
+          </div>
+        </div>
+      `;
+      confirmDiv.style.display = "block";
+    }
+
+    function copyOrderText(text) {
+      navigator.clipboard.writeText(text).then(() => alert("Order summary copied to clipboard!"));
+    }
+
+    function openQuestionModal(topic) {
+      document.getElementById("qTitle").innerText = `Ask About: ${topic}`;
+      document.getElementById("qText").value = "";
+      renderQuestionLinks(topic);
+      document.getElementById("qText").oninput = () => renderQuestionLinks(topic);
+      document.getElementById("questionModal").style.display = "flex";
+    }
+
+    function renderQuestionLinks(topic) {
+      const q = document.getElementById("qText").value.trim() || `Hi! I have a question regarding: ${topic}`;
+      const mailHref = `mailto:${STORE_CONFIG.email}?subject=${encodeURIComponent("Question: " + topic)}&body=${encodeURIComponent(q)}`;
+      const igHref = `https://ig.me/m/${STORE_CONFIG.instagramUsername}`;
+
+      document.getElementById("qLinks").innerHTML = `
+        <a class="btn-email" href="${mailHref}">✉️ Send Question via Email</a>
+        <a class="btn-ig" href="${igHref}" target="_blank">📸 Message on Instagram (@${STORE_CONFIG.instagramUsername})</a>
+      `;
+    }
+
+    function closeQuestionModal() {
+      document.getElementById("questionModal").style.display = "none";
+    }
+
+    function zoomImage(src) {
+      document.getElementById("zoomImg").src = src;
+      document.getElementById("zoomModal").style.display = "flex";
+    }
+
+    renderProducts();
+  </script>
+</body>
+</html>
