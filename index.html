@@ -6,16 +6,19 @@
   <title>StrawHatMart | TCG, Graded Slabs, Sealed & 3D Prints</title>
   <style>
     :root {
-      --bg: #0d1117;
-      --surface: #161b22;
-      --surface-2: #1f2630;
-      --border: #30363d;
-      --text: #f0f6fc;
-      --text-muted: #8b949e;
-      --accent: #f59e0b;
-      --accent-hover: #d97706;
+      --bg: #060a13;
+      --surface: #0d1526;
+      --surface-2: #142038;
+      --border: #243659;
+      --gold-border: rgba(234, 179, 8, 0.42);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --gold: #eab308;
+      --gold-bright: #facc15;
+      --gold-dark: #a16207;
+      --crimson: #dc2626;
+      --navy-deep: #070d1a;
       --green: #10b981;
-      --red: #ef4444;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -23,208 +26,451 @@
 
     /* Promo Bar */
     .promo-bar {
-      background: linear-gradient(90deg, #b45309, #f59e0b, #b45309);
-      color: #000; text-align: center; padding: 8px 16px;
-      font-size: 0.88rem; font-weight: 700;
+      background: linear-gradient(90deg, #0b162c, #172a4f, #0b162c);
+      border-bottom: 1px solid var(--gold-border);
+      color: var(--gold-bright);
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
     }
 
     /* Header */
     header {
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--gold-border);
       padding: 20px;
-      background: var(--surface);
+      background: radial-gradient(circle at top left, #17294d 0%, var(--surface) 55%, var(--navy-deep) 100%);
     }
     .header-inner {
-      max-width: 1200px; margin: 0 auto;
-      display: flex; justify-content: space-between; align-items: center;
-      flex-wrap: wrap; gap: 16px;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
     }
-    .brand h1 { font-size: 1.9rem; letter-spacing: 0.5px; }
-    .brand h1 span { color: var(--accent); }
-    .brand p { color: var(--text-muted); font-size: 0.9rem; margin-top: 2px; }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-emblem {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: radial-gradient(circle at 35% 30%, #1d325c, #070d1a 80%);
+      box-shadow: 0 0 18px rgba(234, 179, 8, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .brand-emblem img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand h1 {
+      font-size: 1.9rem;
+      letter-spacing: 0.6px;
+      color: var(--gold-bright);
+      line-height: 1.15;
+    }
+    .brand h1 span {
+      color: var(--text);
+    }
+    .brand p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-top: 3px;
+    }
 
     .header-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
     .btn-secondary {
-      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
-      padding: 9px 14px; border-radius: 8px; cursor: pointer; font-size: 0.88rem;
-      font-weight: 600; text-decoration: none; transition: 0.2s;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--gold-border);
+      padding: 9px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.2s;
     }
-    .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-secondary:hover {
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+    }
 
     .cart-trigger {
-      background: var(--accent); color: #000; border: none;
-      padding: 10px 16px; border-radius: 8px; cursor: pointer;
-      font-size: 0.9rem; font-weight: 800; display: flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #070d1a;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(234, 179, 8, 0.25);
+      transition: 0.2s;
     }
-    .cart-trigger:hover { background: var(--accent-hover); }
+    .cart-trigger:hover { filter: brightness(1.06); }
     .cart-count {
-      background: #000; color: var(--accent); padding: 1px 7px;
-      border-radius: 999px; font-size: 0.8rem;
+      background: #070d1a;
+      color: var(--gold-bright);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      border: 1px solid var(--gold-border);
     }
 
     /* Main Container */
     .container { max-width: 1200px; margin: 0 auto; padding: 24px 20px 70px; }
     .controls {
-      display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between;
-      align-items: center; margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
     }
     .filters { display: flex; gap: 8px; flex-wrap: wrap; }
     .filter-btn {
-      background: var(--surface); color: var(--text); border: 1px solid var(--border);
-      padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 0.88rem; font-weight: 500;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
       transition: 0.2s;
     }
-    .filter-btn:hover, .filter-btn.active {
-      background: var(--accent); color: #000; border-color: var(--accent); font-weight: 700;
+    .filter-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #070d1a;
+      border-color: var(--gold-bright);
+      font-weight: 800;
     }
     .search-box {
-      background: var(--surface); border: 1px solid var(--border); color: var(--text);
-      padding: 9px 14px; border-radius: 8px; width: 260px; font-size: 0.9rem;
+      background: var(--surface);
+      border: 1px solid var(--gold-border);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 8px;
+      width: 260px;
+      font-size: 0.9rem;
     }
-    .search-box:focus { outline: none; border-color: var(--accent); }
+    .search-box:focus { outline: none; border-color: var(--gold-bright); }
 
     /* Grid */
     .grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
       gap: 20px;
     }
     .card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      overflow: hidden; display: flex; flex-direction: column;
-      transition: transform 0.2s, border-color 0.2s; position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      position: relative;
     }
-    .card:hover { transform: translateY(-3px); border-color: var(--accent); }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--gold);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+    }
     .card-img-wrap {
-      background: #090c10; height: 270px; display: flex; align-items: center;
-      justify-content: center; padding: 12px; cursor: zoom-in; position: relative;
+      background: #050912;
+      height: 270px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      cursor: zoom-in;
+      position: relative;
+      border-bottom: 1px solid var(--border);
     }
     .card-img-wrap img { max-height: 100%; max-width: 100%; object-fit: contain; border-radius: 6px; }
     .badge {
-      position: absolute; top: 10px; left: 10px; padding: 3px 8px; border-radius: 6px;
-      font-size: 0.74rem; font-weight: 700; text-transform: uppercase;
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
     }
-    .badge-grade { background: rgba(245, 158, 11, 0.92); color: #000; }
-    .badge-sold { background: var(--red); color: #fff; right: 10px; left: auto; }
+    .badge-grade { background: var(--gold); color: #070d1a; }
+    .badge-sold { background: var(--crimson); color: #fff; right: 10px; left: auto; }
 
     .card-body { padding: 16px; display: flex; flex-direction: column; flex-grow: 1; }
-    .card-cat { font-size: 0.74rem; color: var(--accent); text-transform: uppercase; font-weight: 700; }
+    .card-cat {
+      font-size: 0.74rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
     .card-title { font-size: 1.04rem; font-weight: 700; margin: 4px 0; }
     .card-desc { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 14px; flex-grow: 1; }
     .card-footer {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      border-top: 1px solid var(--border); padding-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
     }
-    .price { font-size: 1.2rem; font-weight: 800; }
+    .price { font-size: 1.2rem; font-weight: 800; color: var(--gold-bright); }
     .card-btns { display: flex; gap: 6px; align-items: center; }
     .ask-btn {
-      background: transparent; color: var(--text-muted); border: 1px solid var(--border);
-      padding: 7px 9px; border-radius: 8px; cursor: pointer; font-size: 0.78rem; font-weight: 600;
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 7px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 600;
     }
-    .ask-btn:hover { border-color: var(--text); color: var(--text); }
+    .ask-btn:hover { border-color: var(--gold); color: var(--gold-bright); }
     .buy-btn {
-      background: var(--accent); color: #000; border: none; padding: 8px 13px;
-      border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.86rem;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #070d1a;
+      border: none;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 0.86rem;
     }
-    .buy-btn:hover { background: var(--accent-hover); }
-    .buy-btn:disabled { background: var(--border); color: var(--text-muted); cursor: not-allowed; }
+    .buy-btn:hover { filter: brightness(1.06); }
+    .buy-btn:disabled { background: var(--surface-2); color: var(--text-muted); cursor: not-allowed; }
 
     /* Cart Drawer */
     .drawer-backdrop {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75);
-      z-index: 1000; justify-content: flex-end;
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 14, 0.82);
+      z-index: 1000;
+      justify-content: flex-end;
     }
     .drawer {
-      background: var(--surface); width: 100%; max-width: 440px; height: 100%;
-      border-left: 1px solid var(--border); display: flex; flex-direction: column;
-      padding: 20px; overflow-y: auto;
+      background: var(--surface);
+      width: 100%;
+      max-width: 440px;
+      height: 100%;
+      border-left: 1px solid var(--gold-border);
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      overflow-y: auto;
     }
     .drawer-header {
-      display: flex; justify-content: space-between; align-items: center;
-      border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
     }
+    .drawer-header h2 { color: var(--gold-bright); }
     .close-x {
-      background: none; border: none; color: var(--text-muted); font-size: 1.6rem; cursor: pointer;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.6rem;
+      cursor: pointer;
     }
+    .close-x:hover { color: var(--gold-bright); }
     .cart-item {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
-      padding: 10px 12px; margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
     }
     .cart-item-title { font-size: 0.9rem; font-weight: 700; }
     .cart-item-meta { font-size: 0.78rem; color: var(--text-muted); }
     .remove-btn {
-      background: none; border: 1px solid var(--border); color: var(--red);
-      border-radius: 6px; padding: 4px 8px; cursor: pointer; font-size: 0.78rem;
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--crimson);
+      border-radius: 6px;
+      padding: 4px 8px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 600;
     }
+    .remove-btn:hover { background: rgba(220, 38, 38, 0.14); }
 
     .form-group { margin-bottom: 12px; }
     .form-group label { display: block; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 4px; font-weight: 600; }
     .form-group input, .form-group select, .form-group textarea {
-      width: 100%; background: var(--bg); border: 1px solid var(--border);
-      color: var(--text); padding: 9px 11px; border-radius: 8px; font-size: 0.88rem;
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 0.88rem;
     }
     .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-      outline: none; border-color: var(--accent);
+      outline: none;
+      border-color: var(--gold);
     }
 
     .payment-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 4px; }
     .pay-option {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
-      padding: 9px 6px; text-align: center; cursor: pointer; font-size: 0.84rem; font-weight: 700;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 6px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
     }
-    .pay-option.active { border-color: var(--accent); background: rgba(245, 158, 11, 0.14); color: var(--accent); }
+    .pay-option.active {
+      border-color: var(--gold-bright);
+      background: rgba(234, 179, 8, 0.15);
+      color: var(--gold-bright);
+    }
 
     .summary-box {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
-      padding: 14px; margin: 14px 0; font-size: 0.88rem;
+      background: var(--bg);
+      border: 1px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 14px;
+      margin: 14px 0;
+      font-size: 0.88rem;
     }
     .summary-row { display: flex; justify-content: space-between; margin-bottom: 6px; }
     .free-ship-note { font-size: 0.78rem; color: var(--green); margin-top: 4px; font-weight: 600; }
     .summary-total {
-      display: flex; justify-content: space-between; font-size: 1.1rem; font-weight: 800;
-      border-top: 1px solid var(--border); padding-top: 8px; margin-top: 6px; color: var(--accent);
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.1rem;
+      font-weight: 800;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      margin-top: 6px;
+      color: var(--gold-bright);
     }
 
     .submit-btn {
-      width: 100%; background: var(--green); color: #000; border: none;
-      padding: 12px; border-radius: 8px; font-size: 0.95rem; font-weight: 800; cursor: pointer;
+      width: 100%;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #070d1a;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
     }
-    .submit-btn:hover { filter: brightness(1.08); }
+    .submit-btn:hover { filter: brightness(1.06); }
 
     /* Order Confirmation Box */
     .order-box {
-      background: var(--bg); border: 1px solid var(--green); border-radius: 10px;
-      padding: 16px; margin-top: 12px;
+      background: var(--bg);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 12px;
     }
-    .order-box h3 { color: var(--green); font-size: 1.05rem; margin-bottom: 8px; }
+    .order-box h3 { color: var(--gold-bright); font-size: 1.05rem; margin-bottom: 8px; }
     .pay-instructions {
-      background: var(--surface-2); border-radius: 8px; padding: 10px;
-      font-size: 0.84rem; margin: 10px 0; white-space: pre-line;
+      background: var(--surface-2);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.84rem;
+      margin: 10px 0;
+      white-space: pre-line;
     }
     .action-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
     .btn-email {
-      background: var(--accent); color: #000; text-decoration: none; text-align: center;
-      padding: 10px; border-radius: 8px; font-weight: 800; font-size: 0.88rem;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #070d1a;
+      text-decoration: none;
+      text-align: center;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.88rem;
     }
     .btn-ig {
-      background: #E1306C; color: #fff; text-decoration: none; text-align: center;
-      padding: 10px; border-radius: 8px; font-weight: 700; font-size: 0.88rem;
+      background: var(--surface-2);
+      color: var(--gold-bright);
+      border: 1px solid var(--gold-border);
+      text-decoration: none;
+      text-align: center;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
     }
+    .btn-ig:hover { border-color: var(--gold-bright); }
 
     /* Question Modal */
     .modal-overlay {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8);
-      justify-content: center; align-items: center; padding: 16px; z-index: 1100;
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 14, 0.84);
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 1100;
     }
     .modal {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      max-width: 440px; width: 100%; padding: 22px; position: relative;
+      background: var(--surface);
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      max-width: 440px;
+      width: 100%;
+      padding: 22px;
+      position: relative;
     }
-    .zoom-modal img { max-width: 90vw; max-height: 85vh; border-radius: 10px; }
+    .zoom-modal img {
+      max-width: 90vw;
+      max-height: 85vh;
+      border-radius: 10px;
+      border: 2px solid var(--gold);
+    }
 
     footer {
-      text-align: center; padding: 24px; border-top: 1px solid var(--border);
-      color: var(--text-muted); font-size: 0.84rem;
+      text-align: center;
+      padding: 24px;
+      border-top: 1px solid var(--gold-border);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      background: var(--surface);
     }
   </style>
 </head>
@@ -237,8 +483,19 @@
   <header>
     <div class="header-inner">
       <div class="brand">
-        <h1>StrawHat<span>Mart</span></h1>
-        <p>Personal TCG Collection, Graded Slabs, Sealed & 3D Prints — Free shipping over €1,000.</p>
+        <div class="brand-emblem" id="brandEmblem" aria-label="StrawHatMart Emblem">
+          <!-- Default StrawHat SVG; set STORE_CONFIG.logoUrl to use your uploaded image file -->
+          <svg viewBox="0 0 100 100" width="54" height="54" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="46" fill="none" stroke="#eab308" stroke-width="2.5" stroke-dasharray="235 28" />
+            <ellipse cx="50" cy="61" rx="34" ry="11" fill="#eab308" stroke="#a16207" stroke-width="2" />
+            <path d="M24 58 C26 34, 74 34, 76 58 Z" fill="#facc15" stroke="#a16207" stroke-width="2" />
+            <path d="M25 53 Q50 59 75 53 L76 59 Q50 65 24 59 Z" fill="#dc2626" />
+          </svg>
+        </div>
+        <div>
+          <h1>StrawHat<span>Mart</span></h1>
+          <p>Personal TCG Collection, Graded Slabs, Sealed & 3D Prints — Free shipping over €1,000.</p>
+        </div>
       </div>
       <div class="header-actions">
         <button class="btn-secondary" onclick="openQuestionModal('General Question')">✉️ Ask via Email / IG</button>
@@ -333,7 +590,7 @@
   <div class="modal-overlay" id="questionModal" onclick="if(event.target === this) closeQuestionModal()">
     <div class="modal">
       <button class="close-x" style="position:absolute; top:12px; right:16px;" onclick="closeQuestionModal()">&times;</button>
-      <h2 id="qTitle">Ask a Question</h2>
+      <h2 id="qTitle" style="color: var(--gold-bright);">Ask a Question</h2>
       <p id="qSubtitle" style="color: var(--text-muted); font-size: 0.88rem; margin: 6px 0 14px;">
         Send a direct question to StrawHatMart via Email or Instagram.
       </p>
@@ -355,12 +612,10 @@
   </footer>
 
   <script>
-    // =========================================================================
-    // 1. STORE SETTINGS, SHIPPING & PAYMENT DETAILS
-    // =========================================================================
     const STORE_CONFIG = {
       email: "strawhatmart@gmail.com",
       instagramUsername: "StrawHatMart",
+      logoUrl: "", // Optional: upload your icon file to GitHub and set e.g. "icon.jpg"
       freeShippingThreshold: 1000.00,
       shippingRates: {
         europe: 25.00,
@@ -375,9 +630,10 @@
       }
     };
 
-    // =========================================================================
-    // 2. YOUR PRODUCTS (Categories: "one-piece", "pokemon", "sealed", "3d-prints")
-    // =========================================================================
+    if (STORE_CONFIG.logoUrl) {
+      document.getElementById("brandEmblem").innerHTML = `<img src="${STORE_CONFIG.logoUrl}" alt="StrawHatMart Logo" />`;
+    }
+
     const PRODUCTS = [
       {
         id: 1,
@@ -387,7 +643,7 @@
         grade: "BGS 8.5",
         price: 450,
         sold: false,
-        image: "https://placehold.co/400x550/161b22/f59e0b?text=Expedition+Dragonite%0ABGS+8.5",
+        image: "https://placehold.co/400x550/0d1526/facc15?text=Expedition+Dragonite%0ABGS+8.5",
         description: "Subgrades: Centering 9.5, Edges 9, Corners 8.5, Surface 8.5. Pop 65."
       },
       {
@@ -398,7 +654,7 @@
         grade: "PSA 10",
         price: 320,
         sold: false,
-        image: "https://placehold.co/400x550/161b22/f59e0b?text=Luffy+OP09-119+SP%0APSA+10",
+        image: "https://placehold.co/400x550/0d1526/facc15?text=Luffy+OP09-119+SP%0APSA+10",
         description: "Gem Mint PSA 10. Clean slab and sharp corners."
       },
       {
@@ -409,7 +665,7 @@
         grade: "SEALED",
         price: 45,
         sold: false,
-        image: "https://placehold.co/400x550/161b22/f59e0b?text=Sealed+Booster%0ABundle",
+        image: "https://placehold.co/400x550/0d1526/eab308?text=Sealed+Booster%0ABundle",
         description: "Factory sealed product in mint condition."
       },
       {
@@ -420,14 +676,11 @@
         grade: "3D PRINT",
         price: 18,
         sold: false,
-        image: "https://placehold.co/400x550/161b22/f59e0b?text=3D+Printed+TCG%0AOrganizer",
+        image: "https://placehold.co/400x550/0d1526/eab308?text=3D+Printed+TCG%0AOrganizer",
         description: "Custom 3D printed accessory for sleeved cards, toploaders & display."
       }
     ];
 
-    // =========================================================================
-    // APP STATE & LOGIC
-    // =========================================================================
     let cart = [];
     let selectedPayment = "Revolut";
     let currentFilter = "all";
@@ -573,110 +826,4 @@
       const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
       const shipping = calculateShipping(subtotal, zone);
       const total = subtotal + shipping;
-      const statusEl = document.getElementById("freeShipStatus");
-
-      if (subtotal > STORE_CONFIG.freeShippingThreshold) {
-        statusEl.innerText = "✓ Free shipping applied (order over €1,000.00)";
-      } else {
-        const remaining = (STORE_CONFIG.freeShippingThreshold - subtotal + 0.01).toFixed(2);
-        statusEl.innerText = `Free shipping on orders over €1,000.00 (€${remaining} more for free shipping)`;
-      }
-
-      document.getElementById("subtotalText").innerText = `€${subtotal.toFixed(2)}`;
-      document.getElementById("shippingText").innerText = shipping === 0 ? "FREE (€0.00)" : `€${shipping.toFixed(2)}`;
-      document.getElementById("totalText").innerText = `€${total.toFixed(2)}`;
-    }
-
-    function generateOrder() {
-      const name = document.getElementById("custName").value.trim();
-      const contact = document.getElementById("custContact").value.trim();
-      const address = document.getElementById("custAddress").value.trim();
-      const notes = document.getElementById("custNotes").value.trim();
-      const zoneKey = document.getElementById("shippingZone").value;
-      const zoneLabel = document.getElementById("shippingZone").selectedOptions[0].text;
-
-      if (!name || !contact || !address) {
-        alert("Please fill in your Name, Email/Instagram handle, and Shipping Address.");
-        return;
-      }
-
-      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-      const shipping = calculateShipping(subtotal, zoneKey);
-      const total = subtotal + shipping;
-
-      const itemsList = cart.map(i => `- ${i.title} (${i.grade}) x${i.qty} = €${(i.price * i.qty).toFixed(2)}`).join("\n");
-      const orderText =
-`NEW ORDER - StrawHatMart
-Customer: ${name}
-Contact: ${contact}
-Shipping Zone: ${zoneLabel}
-Address: ${address}
-Payment Method: ${selectedPayment}
-Notes/Code: ${notes || "None"}
-
-Items:
-${itemsList}
-
-Subtotal: €${subtotal.toFixed(2)}
-Shipping: ${shipping === 0 ? "FREE (€0.00)" : `€${shipping.toFixed(2)}`}
-TOTAL: €${total.toFixed(2)}`;
-
-      const mailSubject = encodeURIComponent(`StrawHatMart Order - ${name} (€${total.toFixed(2)})`);
-      const mailBody = encodeURIComponent(orderText);
-      const mailHref = `mailto:${STORE_CONFIG.email}?subject=${mailSubject}&body=${mailBody}`;
-      const igHref = `https://ig.me/m/${STORE_CONFIG.instagramUsername}`;
-
-      const confirmDiv = document.getElementById("orderConfirmation");
-      confirmDiv.innerHTML = `
-        <div class="order-box">
-          <h3>Order Summary Ready!</h3>
-          <p style="font-size: 0.85rem; color: var(--text-muted);">
-            Send your order via Email or Instagram and complete payment via <strong>${selectedPayment}</strong>:
-          </p>
-          <div class="pay-instructions"><strong>${selectedPayment} Details:</strong>\n${STORE_CONFIG.paymentDetails[selectedPayment]}\n<strong>Total to Send: €${total.toFixed(2)}</strong></div>
-          <div class="action-stack">
-            <a class="btn-email" href="${mailHref}">✉️ Send Order via Email</a>
-            <a class="btn-ig" href="${igHref}" target="_blank">📸 Open Instagram (@${STORE_CONFIG.instagramUsername})</a>
-            <button class="btn-secondary" onclick="copyOrderText(\`${orderText.replace(/`/g, "\\`")}\`)">📋 Copy Order Text</button>
-          </div>
-        </div>
-      `;
-      confirmDiv.style.display = "block";
-    }
-
-    function copyOrderText(text) {
-      navigator.clipboard.writeText(text).then(() => alert("Order summary copied to clipboard!"));
-    }
-
-    function openQuestionModal(topic) {
-      document.getElementById("qTitle").innerText = `Ask About: ${topic}`;
-      document.getElementById("qText").value = "";
-      renderQuestionLinks(topic);
-      document.getElementById("qText").oninput = () => renderQuestionLinks(topic);
-      document.getElementById("questionModal").style.display = "flex";
-    }
-
-    function renderQuestionLinks(topic) {
-      const q = document.getElementById("qText").value.trim() || `Hi! I have a question regarding: ${topic}`;
-      const mailHref = `mailto:${STORE_CONFIG.email}?subject=${encodeURIComponent("Question: " + topic)}&body=${encodeURIComponent(q)}`;
-      const igHref = `https://ig.me/m/${STORE_CONFIG.instagramUsername}`;
-
-      document.getElementById("qLinks").innerHTML = `
-        <a class="btn-email" href="${mailHref}">✉️ Send Question via Email</a>
-        <a class="btn-ig" href="${igHref}" target="_blank">📸 Message on Instagram (@${STORE_CONFIG.instagramUsername})</a>
-      `;
-    }
-
-    function closeQuestionModal() {
-      document.getElementById("questionModal").style.display = "none";
-    }
-
-    function zoomImage(src) {
-      document.getElementById("zoomImg").src = src;
-      document.getElementById("zoomModal").style.display = "flex";
-    }
-
-    renderProducts();
-  </script>
-</body>
-</html>
+      const statusEl = document.
