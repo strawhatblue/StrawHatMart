@@ -13,8 +13,8 @@
       --surface-2: #11244d;
       --border: rgba(96, 165, 250, 0.18);
       --gold-border: rgba(250, 204, 21, 0.34);
-      --gold-outline-subtle: rgba(250, 204, 21, 0.36);
-      --gold-outline-hover: rgba(250, 204, 21, 0.72);
+      --gold-outline-subtle: rgba(250, 204, 21, 0.52);
+      --gold-outline-hover: rgba(250, 204, 21, 0.88);
       --text: #f8fafc;
       --text-muted: #a8bddc;
       --gold: #eab308;
@@ -392,8 +392,10 @@
       min-height: 165px;
       border-radius: 14px;
       border: 1px solid var(--gold-outline-subtle);
-      background: rgba(8, 18, 40, 0.85);
-      box-shadow: 0 0 18px rgba(234, 179, 8, 0.09), 0 10px 24px rgba(0, 0, 0, 0.5);
+      background:
+        radial-gradient(circle at 80% 50%, rgba(250, 204, 21, 0.14), transparent 62%),
+        rgba(8, 18, 40, 0.86);
+      box-shadow: 0 0 20px rgba(250, 204, 21, 0.16), inset 0 0 14px rgba(250, 204, 21, 0.06), 0 10px 24px rgba(0, 0, 0, 0.55);
       padding: 22px;
       display: flex;
       justify-content: space-between;
@@ -404,9 +406,11 @@
     }
     .cat-banner-card:hover {
       transform: translateY(-3px);
-      background: rgba(12, 29, 66, 0.96);
+      background:
+        radial-gradient(circle at 80% 50%, rgba(250, 204, 21, 0.22), transparent 65%),
+        rgba(12, 29, 66, 0.96);
       border-color: var(--gold-outline-hover);
-      box-shadow: 0 0 24px rgba(250, 204, 21, 0.2), 0 14px 28px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 0 28px rgba(250, 204, 21, 0.32), inset 0 0 18px rgba(250, 204, 21, 0.1), 0 14px 28px rgba(0, 0, 0, 0.65);
     }
     .cat-banner-card h3 {
       font-size: 1.32rem;
@@ -430,6 +434,7 @@
       object-fit: contain;
       border-radius: 10px;
       flex-shrink: 0;
+      filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.28)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.6));
     }
 
     /* Catalog Grid */
@@ -478,17 +483,19 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 0 18px rgba(234, 179, 8, 0.1), 0 10px 24px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 0 20px rgba(250, 204, 21, 0.16), inset 0 0 14px rgba(250, 204, 21, 0.05), 0 10px 24px rgba(0, 0, 0, 0.55);
       transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
       position: relative;
     }
     .card:hover {
       transform: translateY(-3px);
       border-color: var(--gold-outline-hover);
-      box-shadow: 0 0 24px rgba(250, 204, 21, 0.22), 0 14px 28px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 0 28px rgba(250, 204, 21, 0.32), inset 0 0 18px rgba(250, 204, 21, 0.1), 0 14px 28px rgba(0, 0, 0, 0.65);
     }
     .card-img-wrap {
-      background: rgba(4, 9, 23, 0.65);
+      background:
+        radial-gradient(circle at 50% 50%, rgba(250, 204, 21, 0.14), transparent 72%),
+        rgba(4, 9, 23, 0.72);
       height: 270px;
       display: flex;
       align-items: center;
@@ -497,7 +504,13 @@
       cursor: zoom-in;
       position: relative;
     }
-    .card-img-wrap img { max-height: 100%; max-width: 100%; object-fit: contain; border-radius: 8px; }
+    .card-img-wrap img {
+      max-height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.25)) drop-shadow(0 8px 16px rgba(0, 0, 0, 0.65));
+    }
     .badge {
       position: absolute;
       top: 10px;
@@ -527,7 +540,7 @@
       align-items: center;
       gap: 8px;
       padding-top: 12px;
-      border-top: 1px solid rgba(250, 204, 21, 0.14);
+      border-top: 1px solid rgba(250, 204, 21, 0.16);
     }
     .price { font-size: 1.18rem; font-weight: 800; color: var(--gold-bright); }
     .card-btns { display: flex; gap: 6px; align-items: center; }
