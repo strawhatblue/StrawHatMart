@@ -8,13 +8,13 @@
   <style>
     :root {
       --bg: #040812;
-      --surface: rgba(8, 18, 40, 0.86);
+      --surface: rgba(8, 18, 40, 0.72);
       --surface-solid: #09142c;
       --surface-2: #11244d;
-      --border: rgba(96, 165, 250, 0.16);
-      --gold-border: rgba(250, 204, 21, 0.32);
+      --border: rgba(96, 165, 250, 0.18);
+      --gold-border: rgba(250, 204, 21, 0.34);
       --text: #f8fafc;
-      --text-muted: #9fb3d4;
+      --text-muted: #a8bddc;
       --gold: #eab308;
       --gold-bright: #facc15;
       --cyan: #38bdf8;
@@ -32,7 +32,7 @@
     html { scroll-behavior: smooth; }
 
     body {
-      background: var(--bg);
+      background: transparent;
       color: var(--text);
       line-height: 1.5;
       min-height: 100vh;
@@ -40,7 +40,7 @@
       position: relative;
     }
 
-    /* Clean Full-page Custom Background Image */
+    /* Full-page Custom Background Image */
     .studio-backdrop {
       position: fixed;
       inset: 0;
@@ -55,7 +55,7 @@
 
     /* Static Top Utility Bar */
     .top-utility {
-      background: rgba(3, 7, 18, 0.88);
+      background: rgba(3, 7, 18, 0.72);
       padding: 8px 28px;
       font-size: 0.82rem;
       font-weight: 700;
@@ -89,8 +89,8 @@
     /* Single-Row Header */
     header {
       padding: 12px 28px;
-      background: rgba(6, 15, 34, 0.72);
-      backdrop-filter: blur(8px);
+      background: rgba(6, 15, 34, 0.52);
+      backdrop-filter: blur(6px);
       position: sticky;
       top: 0;
       z-index: 95;
@@ -138,6 +138,7 @@
       padding: 6px 4px;
       white-space: nowrap;
       transition: color 0.2s;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
     }
     .nav-btn:hover, .nav-btn.active { color: var(--gold-bright); }
 
@@ -161,7 +162,7 @@
       opacity: 0.85;
     }
     .header-search {
-      background: rgba(4, 10, 24, 0.85);
+      background: rgba(4, 10, 24, 0.75);
       border: 1px solid var(--border);
       color: var(--text);
       padding: 9px 12px 9px 34px;
@@ -172,7 +173,7 @@
     .header-search:focus { outline: none; border-color: var(--gold-bright); }
 
     .icon-btn {
-      background: var(--surface-2);
+      background: rgba(17, 36, 77, 0.78);
       color: var(--text);
       border: 1px solid var(--border);
       padding: 9px 12px;
@@ -213,13 +214,13 @@
     .vault-stage {
       position: relative;
       width: 100%;
-      min-height: 640px;
+      min-height: 620px;
       background: transparent;
       display: grid;
-      grid-template-columns: 320px minmax(0, 1fr);
+      grid-template-columns: 280px minmax(0, 1fr);
       align-items: center;
-      gap: 28px;
-      padding: 52px 44px;
+      gap: 24px;
+      padding: 48px 34px;
     }
 
     .hero-left-clean {
@@ -250,7 +251,7 @@
       letter-spacing: 1.5px;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
       transition: transform 0.2s, filter 0.2s;
     }
     .shop-now-hero-btn:hover {
@@ -263,11 +264,11 @@
       flex-direction: column;
       gap: 10px;
       width: 100%;
-      max-width: 280px;
+      max-width: 270px;
       margin-top: 4px;
     }
     .browse-pack-btn {
-      background: rgba(6, 15, 35, 0.78);
+      background: rgba(6, 15, 35, 0.68);
       color: var(--text);
       border: 1px solid var(--gold-border);
       padding: 12px 16px;
@@ -284,7 +285,7 @@
       transform: translateX(4px);
       border-color: var(--gold-bright);
       color: var(--gold-bright);
-      background: rgba(11, 28, 66, 0.9);
+      background: rgba(11, 28, 66, 0.82);
     }
 
     .showcase-rack {
@@ -293,8 +294,8 @@
       min-width: 0;
       width: 100%;
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
       align-items: stretch;
     }
 
@@ -303,7 +304,7 @@
       min-width: 0;
       background: transparent;
       border-radius: 14px;
-      padding: 8px;
+      padding: 6px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -315,28 +316,25 @@
     }
     .showcase-slot img {
       width: 100%;
-      height: 340px;
+      height: 310px;
       object-fit: contain;
       border-radius: 10px;
       display: block;
       margin-bottom: 10px;
-      filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.65));
+      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.72));
     }
-    .showcase-tag {
-      font-size: 0.74rem;
-      font-weight: 800;
-      color: var(--gold-bright);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    /* Drops black studio backgrounds cleanly over the gold/blue backdrop */
+    .showcase-slot img.black-bg-blend {
+      mix-blend-mode: lighten;
+      filter: contrast(1.06) brightness(1.04) drop-shadow(0 12px 22px rgba(0, 0, 0, 0.75));
     }
     .showcase-name {
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 800;
       color: var(--text);
       line-height: 1.25;
       margin-top: 3px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
     }
 
     /* Full-Width Outline-Free Marquee */
@@ -348,7 +346,7 @@
     }
     .marquee-box {
       width: 100%;
-      background: rgba(6, 15, 35, 0.55);
+      background: rgba(6, 15, 35, 0.42);
       overflow: hidden;
       padding: 13px 0;
     }
@@ -407,7 +405,7 @@
       min-width: 0;
       min-height: 170px;
       border-radius: 14px;
-      background: rgba(6, 15, 35, 0.52);
+      background: rgba(6, 15, 35, 0.42);
       padding: 24px;
       display: flex;
       justify-content: space-between;
@@ -418,7 +416,7 @@
     }
     .cat-banner-card:hover {
       transform: translateY(-3px);
-      background: rgba(11, 28, 66, 0.72);
+      background: rgba(11, 28, 66, 0.62);
     }
     .cat-banner-card h3 {
       font-size: 1.38rem;
@@ -437,11 +435,14 @@
       letter-spacing: 0.6px;
     }
     .cat-banner-visual {
-      width: 112px;
+      width: 118px;
       height: 112px;
       object-fit: contain;
       border-radius: 10px;
       flex-shrink: 0;
+    }
+    .cat-banner-visual.black-bg-blend {
+      mix-blend-mode: lighten;
     }
 
     /* Catalog Grid */
@@ -461,7 +462,7 @@
     }
     .filters { display: flex; gap: 8px; flex-wrap: wrap; }
     .filter-btn {
-      background: rgba(8, 18, 40, 0.72);
+      background: rgba(8, 18, 40, 0.62);
       color: var(--text);
       border: 1px solid var(--border);
       padding: 8px 14px;
@@ -484,7 +485,7 @@
       gap: 20px;
     }
     .card {
-      background: rgba(8, 18, 40, 0.78);
+      background: rgba(8, 18, 40, 0.68);
       border: 1px solid var(--border);
       border-radius: 14px;
       overflow: hidden;
@@ -495,7 +496,7 @@
     }
     .card:hover { transform: translateY(-3px); border-color: var(--gold); }
     .card-img-wrap {
-      background: rgba(4, 9, 23, 0.55);
+      background: rgba(4, 9, 23, 0.45);
       height: 270px;
       display: flex;
       align-items: center;
@@ -762,9 +763,12 @@
       padding: 24px;
       color: var(--text-muted);
       font-size: 0.84rem;
-      background: rgba(5, 13, 30, 0.78);
+      background: rgba(5, 13, 30, 0.58);
     }
 
+    @media (max-width: 1260px) {
+      .showcase-rack { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
     @media (max-width: 1120px) {
       .header-inner { flex-wrap: wrap; }
       .vault-stage { grid-template-columns: minmax(0, 1fr); min-height: auto; padding: 36px 24px; }
@@ -775,7 +779,7 @@
       .brand-icon-raw { width: 96px; height: 96px; }
       .header-search { width: 150px; }
       .showcase-rack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .showcase-slot img { height: 220px; }
+      .showcase-slot img { height: 210px; }
     }
   </style>
 </head>
@@ -838,10 +842,10 @@
       </div>
 
       <div class="showcase-rack" id="showcaseRack">
-        <div class="showcase-slot" data-showcase-filter="pokemon">
-          <img src="base set pack.jpg" alt="Browse Pokémon Products" />
+        <div class="showcase-slot" data-showcase-filter="sealed">
+          <img src="sealed-products.jpg" alt="Browse Sealed Products" class="black-bg-blend" />
           <div>
-            <div class="showcase-name">Browse Pokémon Products</div>
+            <div class="showcase-name">Browse Sealed Products</div>
           </div>
         </div>
 
@@ -859,10 +863,17 @@
           </div>
         </div>
 
-        <div class="showcase-slot" data-showcase-filter="all">
-          <img src="single-cards.jpg" alt="Browse Single Cards" onerror="this.onerror=null;this.src='gear5 beckett 10.jpg';" />
+        <div class="showcase-slot" data-showcase-filter="one-piece">
+          <img src="one-piece-singles.jpg" alt="Browse Single One Piece Cards" class="black-bg-blend" />
           <div>
-            <div class="showcase-name">Browse Single Cards</div>
+            <div class="showcase-name">Browse Single One Piece Cards</div>
+          </div>
+        </div>
+
+        <div class="showcase-slot" data-showcase-filter="pokemon">
+          <img src="pokemon-singles.jpg" alt="Browse Pokémon Single Cards" class="black-bg-blend" />
+          <div>
+            <div class="showcase-name">Browse Pokémon Single Cards</div>
           </div>
         </div>
       </div>
@@ -894,7 +905,7 @@
         <h3>POKÉMON TCG <span>Vintage & Modern</span></h3>
         <span class="cat-banner-cta">SHOP NOW →</span>
       </div>
-      <img src="base set pack.jpg" alt="Pokémon TCG" class="cat-banner-visual" />
+      <img src="sealed-products.jpg" alt="Pokémon TCG" class="cat-banner-visual black-bg-blend" />
     </div>
 
     <div class="cat-banner-card" data-cat-filter="one-piece">
@@ -902,7 +913,7 @@
         <h3>ONE PIECE TCG <span>Leaders, SPs & Manga</span></h3>
         <span class="cat-banner-cta">SHOP NOW →</span>
       </div>
-      <img src="oda-sig-10.jpg" alt="One Piece TCG" class="cat-banner-visual" />
+      <img src="one-piece-singles.jpg" alt="One Piece TCG" class="cat-banner-visual black-bg-blend" />
     </div>
 
     <div class="cat-banner-card" data-cat-filter="3d-prints">
@@ -910,7 +921,7 @@
         <h3>3D PRODUCTS <span>Props, Frames & Trays</span></h3>
         <span class="cat-banner-cta">SHOP NOW →</span>
       </div>
-      <img src="3d-products.jpg" alt="3D Products" class="cat-banner-visual" onerror="this.onerror=null;this.src='gear5 beckett 10.jpg';" />
+      <img src="pokemon-singles.jpg" alt="3D Products" class="cat-banner-visual black-bg-blend" />
     </div>
   </section>
 
