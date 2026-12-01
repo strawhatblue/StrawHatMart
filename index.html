@@ -8,10 +8,7 @@
   <style>
     :root {
       --bg: #040812;
-      --royal-dark: #071329;
-      --royal: #0f2554;
-      --royal-bright: #1d4ed8;
-      --surface: rgba(9, 20, 44, 0.9);
+      --surface: rgba(9, 20, 44, 0.92);
       --surface-solid: #09142c;
       --surface-2: #11244d;
       --border: rgba(96, 165, 250, 0.24);
@@ -43,7 +40,6 @@
       position: relative;
     }
 
-    /* Clean Royal Blue Collector Backdrop */
     .studio-backdrop {
       position: fixed;
       inset: 0;
@@ -58,7 +54,6 @@
       background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%, 100% 100%;
     }
 
-    /* Static Top Utility Bar */
     .top-utility {
       background: #030712;
       border-bottom: 1px solid rgba(96, 165, 250, 0.16);
@@ -93,11 +88,10 @@
     .utility-item strong { color: var(--gold-bright); }
     .utility-link:hover { color: var(--gold-bright); }
 
-    /* Main Header */
     header {
       border-bottom: 1px solid var(--border);
       padding: 12px 20px;
-      background: rgba(6, 15, 34, 0.88);
+      background: rgba(6, 15, 34, 0.9);
       backdrop-filter: blur(12px);
       position: sticky;
       top: 0;
@@ -142,16 +136,16 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
     .nav-btn {
       background: none;
       border: none;
       color: #e2e8f0;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 800;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
       text-transform: uppercase;
       cursor: pointer;
       padding: 6px 4px;
@@ -165,7 +159,7 @@
       gap: 10px;
     }
     .header-search {
-      background: rgba(4, 10, 24, 0.9);
+      background: rgba(4, 10, 24, 0.92);
       border: 1px solid var(--border);
       color: var(--text);
       padding: 8px 12px;
@@ -184,7 +178,6 @@
       cursor: pointer;
       font-size: 0.85rem;
       font-weight: 700;
-      transition: 0.2s;
     }
     .icon-btn:hover { border-color: var(--gold-bright); color: var(--gold-bright); }
 
@@ -209,7 +202,6 @@
       font-size: 0.78rem;
     }
 
-    /* Hero Vault Showcase */
     .hero-vault {
       max-width: 1280px;
       margin: 22px auto 0;
@@ -217,7 +209,7 @@
     }
     .vault-stage {
       position: relative;
-      min-height: 430px;
+      min-height: 410px;
       border-radius: 18px;
       border: 1px solid var(--border);
       overflow: hidden;
@@ -227,13 +219,12 @@
         linear-gradient(135deg, #071530 0%, #050e21 55%, #040917 100%);
       box-shadow: 0 22px 48px rgba(0, 0, 0, 0.5);
       display: grid;
-      grid-template-columns: 320px 1fr;
+      grid-template-columns: 300px 1fr;
       align-items: center;
       gap: 20px;
       padding: 32px;
     }
 
-    /* Subtle Illuminated Collector Shelf Backdrop inside Hero */
     .vault-shelf-bg {
       position: absolute;
       inset: 0;
@@ -279,7 +270,6 @@
       filter: brightness(1.07);
     }
 
-    /* 4 Featured Showcase Items with Staggered Tilt & Gentle Motion */
     .showcase-rack {
       position: relative;
       z-index: 2;
@@ -287,16 +277,15 @@
       grid-template-columns: repeat(4, minmax(145px, 1fr));
       gap: 16px;
       align-items: center;
-      perspective: 900px;
     }
 
     .showcase-slot {
-      background: rgba(6, 15, 35, 0.88);
+      background: rgba(6, 15, 35, 0.9);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 10px;
       cursor: pointer;
-      transition: transform 0.35s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.3s ease, border-color 0.25s ease;
       box-shadow: 0 14px 28px rgba(0, 0, 0, 0.48);
     }
     .showcase-slot:nth-child(1) { transform: rotate(-3deg) translateY(8px); }
@@ -307,11 +296,10 @@
     .showcase-slot:hover {
       transform: rotate(0deg) translateY(-8px) scale(1.03);
       border-color: var(--gold-bright);
-      box-shadow: 0 20px 36px rgba(29, 78, 216, 0.35);
     }
     .showcase-slot img {
       width: 100%;
-      height: 220px;
+      height: 210px;
       object-fit: cover;
       border-radius: 9px;
       display: block;
@@ -333,19 +321,17 @@
       margin-top: 2px;
     }
 
-    /* Moving Marquee Strip Above the 3 Main Categories */
     .marquee-band {
       max-width: 1280px;
       margin: 22px auto 0;
       padding: 0 20px;
     }
     .marquee-box {
-      background: linear-gradient(90deg, rgba(13, 33, 76, 0.92), rgba(19, 46, 104, 0.92), rgba(13, 33, 76, 0.92));
+      background: linear-gradient(90deg, rgba(13, 33, 76, 0.94), rgba(19, 46, 104, 0.94), rgba(13, 33, 76, 0.94));
       border: 1px solid var(--gold-border);
       border-radius: 12px;
       overflow: hidden;
       padding: 11px 0;
-      position: relative;
     }
     .marquee-track {
       display: flex;
@@ -390,7 +376,6 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* 3 Category Cards (Pokémon TCG, One Piece TCG, 3D Products) */
     .three-cats-section {
       max-width: 1280px;
       margin: 18px auto 0;
@@ -401,7 +386,7 @@
     }
     .cat-banner-card {
       position: relative;
-      min-height: 168px;
+      min-height: 164px;
       border-radius: 14px;
       border: 1px solid var(--border);
       background: linear-gradient(135deg, rgba(12, 29, 68, 0.95), rgba(6, 15, 36, 0.96));
@@ -411,21 +396,19 @@
       align-items: center;
       gap: 14px;
       cursor: pointer;
-      overflow: hidden;
-      transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
+      transition: transform 0.22s, border-color 0.22s;
     }
     .cat-banner-card:hover {
       transform: translateY(-3px);
       border-color: var(--gold-bright);
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.42);
     }
     .cat-banner-card h3 {
-      font-size: 1.3rem;
+      font-size: 1.28rem;
       font-weight: 900;
       color: var(--text);
       line-height: 1.15;
     }
-    .cat-banner-card h3 span { color: var(--gold-bright); display: block; font-size: 0.85rem; }
+    .cat-banner-card h3 span { color: var(--gold-bright); display: block; font-size: 0.84rem; margin-top: 3px; }
     .cat-banner-cta {
       margin-top: 12px;
       display: inline-block;
@@ -437,11 +420,10 @@
       font-size: 0.78rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.5px;
     }
     .cat-banner-visual {
-      width: 112px;
-      height: 112px;
+      width: 108px;
+      height: 108px;
       object-fit: cover;
       border-radius: 12px;
       border: 1px solid var(--border);
@@ -449,7 +431,6 @@
       background: #040917;
     }
 
-    /* Catalog & Grid Container */
     .container {
       max-width: 1280px;
       margin: 0 auto;
@@ -473,7 +454,6 @@
       cursor: pointer;
       font-size: 0.86rem;
       font-weight: 700;
-      transition: 0.2s;
     }
     .filter-btn:hover { border-color: var(--gold); color: var(--gold-bright); }
     .filter-btn.active {
@@ -538,3 +518,963 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    .price { font-size: 1.18rem; font-weight: 800; color: var(--gold-bright); }
+    .card-btns { display: flex; gap: 6px; align-items: center; }
+    .ask-btn {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 7px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .ask-btn:hover { border-color: var(--gold); color: var(--gold-bright); }
+    .buy-btn {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #050b18;
+      border: none;
+      padding: 8px 13px;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 0.86rem;
+    }
+    .buy-btn:disabled { background: var(--surface-2); color: var(--text-muted); cursor: not-allowed; }
+
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 14, 0.82);
+      z-index: 1000;
+      justify-content: flex-end;
+    }
+    .drawer {
+      background: var(--surface-solid);
+      width: 100%;
+      max-width: 440px;
+      height: 100%;
+      border-left: 1px solid var(--gold-border);
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+    .drawer-header h2 { color: var(--gold-bright); }
+    .close-x {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .cart-item-title { font-size: 0.9rem; font-weight: 700; }
+    .cart-item-meta { font-size: 0.78rem; color: var(--text-muted); }
+    .remove-btn {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--crimson);
+      border-radius: 6px;
+      padding: 4px 8px;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.82rem; color: var(--text-muted); margin-bottom: 4px; font-weight: 600; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+
+    .payment-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 4px; }
+    .pay-option {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 6px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .pay-option.active {
+      border-color: var(--gold-bright);
+      background: rgba(234, 179, 8, 0.15);
+      color: var(--gold-bright);
+    }
+
+    .summary-box {
+      background: var(--bg);
+      border: 1px solid var(--gold-border);
+      border-radius: 10px;
+      padding: 14px;
+      margin: 14px 0;
+      font-size: 0.88rem;
+    }
+    .summary-row { display: flex; justify-content: space-between; margin-bottom: 6px; }
+    .free-ship-note { font-size: 0.78rem; color: var(--green); margin-top: 4px; font-weight: 600; }
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.1rem;
+      font-weight: 800;
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      margin-top: 6px;
+      color: var(--gold-bright);
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #050b18;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .order-box {
+      background: var(--bg);
+      border: 1px solid var(--gold);
+      border-radius: 10px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .order-box h3 { color: var(--gold-bright); font-size: 1.05rem; margin-bottom: 8px; }
+    .pay-instructions {
+      background: var(--surface-2);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.84rem;
+      margin: 10px 0;
+      white-space: pre-line;
+    }
+    .action-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .btn-email {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #050b18;
+      text-decoration: none;
+      text-align: center;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.88rem;
+    }
+    .btn-ig {
+      background: var(--surface-2);
+      color: var(--gold-bright);
+      border: 1px solid var(--gold-border);
+      text-decoration: none;
+      text-align: center;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 14, 0.84);
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 1100;
+    }
+    .modal {
+      background: var(--surface-solid);
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      max-width: 440px;
+      width: 100%;
+      padding: 22px;
+      position: relative;
+    }
+    .zoom-modal img {
+      max-width: 90vw;
+      max-height: 85vh;
+      border-radius: 10px;
+      border: 2px solid var(--gold);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      background: rgba(5, 13, 30, 0.92);
+    }
+
+    @media (max-width: 1024px) {
+      .vault-stage { grid-template-columns: 1fr; }
+      .showcase-rack { grid-template-columns: repeat(2, 1fr); }
+      .three-cats-section { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .header-search { width: 100%; }
+      .showcase-rack { grid-template-columns: 1fr 1fr; }
+      .showcase-slot:nth-child(n) { transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="studio-backdrop"></div>
+
+  <div class="top-utility">
+    <div class="top-utility-inner">
+      <div class="utility-group">
+        <span class="utility-item">🚚 <strong>FREE SHIPPING ON ORDERS OVER €1,000</strong></span>
+        <span class="utility-item">⚡ <strong>SHIPS IN UNDER 24H</strong></span>
+      </div>
+      <div class="utility-group">
+        <span class="utility-item">GR €3 • EU €25 • US/WORLD €40</span>
+        <a href="mailto:strawhatmart@gmail.com" class="utility-item utility-link">✉ strawhatmart@gmail.com</a>
+        <a href="https://ig.me/m/StrawHatMart" target="_blank" class="utility-item utility-link">@StrawHatMart</a>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <a href="#top" class="brand-link" id="top">
+        <img src="StrawHatMart-icon.png" alt="StrawHatMart Logo" class="brand-icon-raw" id="brandIcon" />
+        <div class="brand-title">STRAWHAT<span>MART</span></div>
+      </a>
+
+      <nav class="nav-links">
+        <button class="nav-btn active" data-nav-filter="all">NEW ARRIVALS</button>
+        <button class="nav-btn" data-nav-filter="slabs">BEST SELLERS</button>
+        <button class="nav-btn" data-nav-filter="sealed">WEEKLY DEALS</button>
+        <button class="nav-btn" data-nav-filter="pokemon">POKÉMON TCG</button>
+        <button class="nav-btn" data-nav-filter="one-piece">ONE PIECE TCG</button>
+        <button class="nav-btn" data-nav-filter="3d-prints">3D PRODUCTS</button>
+        <button class="nav-btn" data-nav-filter="all">STRAWHAT PRODUCTS</button>
+      </nav>
+
+      <div class="header-right">
+        <input type="text" id="searchInput" class="header-search" placeholder="Search cards, slabs, 3D..." />
+        <button class="icon-btn" id="openQuestionBtn" title="Ask via Email or IG">✉</button>
+        <button class="cart-trigger" id="openCartBtn">
+          🛒 <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-vault">
+    <div class="vault-stage">
+      <div class="vault-shelf-bg"></div>
+
+      <div class="hero-left-clean">
+        <div class="hero-subline">Pokémon & One Piece Vault</div>
+        <button class="shop-now-hero-btn" id="heroShopNowBtn">SHOP NOW</button>
+      </div>
+
+      <div class="showcase-rack" id="showcaseRack"></div>
+    </div>
+  </section>
+
+  <section class="marquee-band">
+    <div class="marquee-box">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span class="marquee-item"><span class="skull-emblem">☠</span> <span class="marquee-highlight">FREE PACK EVERY €250 SPENT</span></span>
+          <span class="marquee-item"><span class="skull-emblem">☠</span> BUNDLE DEALS: <span class="marquee-highlight">10% OFF MULTI-ITEMS</span></span>
+          <span class="marquee-item"><span class="skull-emblem">☠</span> <span class="marquee-highlight">FREE GIFT WITH EVERY ORDER</span></span>
+          <span class="marquee-item"><span class="skull-emblem">☠</span> JOIN THE <span class="marquee-highlight">STRAW HAT CREW</span></span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span class="marquee-item"><span class="skull-emblem">☠</span> <span class="marquee-highlight">FREE PACK EVERY €250 SPENT</span></span>
+          <span class="marquee-item"><span class="skull-emblem">☠</span> BUNDLE DEALS: <span class="marquee-highlight">10% OFF MULTI-ITEMS</span></span>
+          <span class="marquee-item"><span class="skull-emblem">☠</span> <span class="marquee-highlight">FREE GIFT WITH EVERY ORDER</span></span>
+          <span class="marquee-item"><span class="skull-emblem">☠</span> JOIN THE <span class="marquee-highlight">STRAW HAT CREW</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="three-cats-section">
+    <div class="cat-banner-card" data-cat-filter="pokemon">
+      <div>
+        <h3>POKÉMON TCG <span>Vintage & Modern</span></h3>
+        <span class="cat-banner-cta">SHOP NOW →</span>
+      </div>
+      <img src="https://placehold.co/220x220/09193c/facc15?text=PIKACHU" alt="Pokémon TCG" class="cat-banner-visual" />
+    </div>
+
+    <div class="cat-banner-card" data-cat-filter="one-piece">
+      <div>
+        <h3>ONE PIECE TCG <span>Leaders, SPs & Manga</span></h3>
+        <span class="cat-banner-cta">SHOP NOW →</span>
+      </div>
+      <img src="https://placehold.co/220x220/09193c/facc15?text=LUFFY" alt="One Piece TCG" class="cat-banner-visual" />
+    </div>
+
+    <div class="cat-banner-card" data-cat-filter="3d-prints">
+      <div>
+        <h3>3D PRODUCTS <span>Props, Frames & Trays</span></h3>
+        <span class="cat-banner-cta">SHOP NOW →</span>
+      </div>
+      <img src="https://placehold.co/220x220/09193c/38bdf8?text=KEYBLADE" alt="3D Products" class="cat-banner-visual" />
+    </div>
+  </section>
+
+  <main class="container" id="catalogSection">
+    <div class="controls">
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="one-piece">One Piece</button>
+        <button class="filter-btn" data-filter="pokemon">Pokémon</button>
+        <button class="filter-btn" data-filter="slabs">Slabs</button>
+        <button class="filter-btn" data-filter="sealed">Sealed</button>
+        <button class="filter-btn" data-filter="3d-prints">3D Products</button>
+      </div>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+  </main>
+
+  <div class="drawer-backdrop" id="cartDrawer">
+    <div class="drawer">
+      <div class="drawer-header">
+        <h2>Your Order Cart</h2>
+        <button class="close-x" id="closeCartBtn">&times;</button>
+      </div>
+
+      <div id="cartItemsContainer"></div>
+
+      <div id="checkoutSection" style="display: none;">
+        <div class="form-group">
+          <label for="shippingZone">Shipping Region</label>
+          <select id="shippingZone">
+            <option value="greece">Greece (€3.00)</option>
+            <option value="europe">Europe — All Countries (€25.00)</option>
+            <option value="america">America — USA / Canada (€40.00)</option>
+            <option value="world">Rest of World (€40.00)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Payment Method (Direct Transfer)</label>
+          <div class="payment-options">
+            <div class="pay-option active" data-pay="Revolut">Revolut</div>
+            <div class="pay-option" data-pay="IRIS">IRIS</div>
+            <div class="pay-option" data-pay="PayPal">PayPal</div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="custName">Full Name *</label>
+          <input type="text" id="custName" placeholder="Your name" required />
+        </div>
+
+        <div class="form-group">
+          <label for="custContact">Your Email or Instagram handle *</label>
+          <input type="text" id="custContact" placeholder="name@email.com or @yourhandle" required />
+        </div>
+
+        <div class="form-group">
+          <label for="custAddress">Shipping Address & Postal Code *</label>
+          <textarea id="custAddress" rows="2" placeholder="Street, Number, City, Postal Code, Country" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="custNotes">Notes / Promo Code (optional)</label>
+          <input type="text" id="custNotes" placeholder="e.g. STRAWHAT5 or preferred delivery notes" />
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-row"><span>Items Subtotal:</span><span id="subtotalText">€0.00</span></div>
+          <div class="summary-row"><span>Shipping:</span><span id="shippingText">€0.00</span></div>
+          <div class="free-ship-note" id="freeShipStatus">Free shipping unlocked on orders over €1,000.00</div>
+          <div class="summary-total"><span>Total to Pay:</span><span id="totalText">€0.00</span></div>
+        </div>
+
+        <button class="submit-btn" id="submitOrderBtn">Submit Order & Get Payment Details</button>
+      </div>
+
+      <div id="orderConfirmation" style="display: none;"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="questionModal">
+    <div class="modal">
+      <button class="close-x" style="position:absolute; top:12px; right:16px;" id="closeQuestionBtn">&times;</button>
+      <h2 id="qTitle" style="color: var(--gold-bright);">Ask a Question</h2>
+      <p style="color: var(--text-muted); font-size: 0.88rem; margin: 6px 0 14px;">
+        Send a direct message to StrawHatMart via Email or Instagram.
+      </p>
+      <div class="form-group">
+        <label for="qText">Your Question</label>
+        <textarea id="qText" rows="3" placeholder="Ask about card condition, close-ups, trades, or shipping..."></textarea>
+      </div>
+      <div class="action-stack" id="qLinks"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay zoom-modal" id="zoomModal">
+    <img id="zoomImg" src="" alt="Zoomed Item" />
+  </div>
+
+  <footer>
+    &copy; 2026 StrawHatMart • @StrawHatMart • strawhatmart@gmail.com
+  </footer>
+
+  <script>
+    const STORE_CONFIG = {
+      email: "strawhatmart@gmail.com",
+      instagramUsername: "StrawHatMart",
+      logoUrl: "StrawHatMart-icon.png",
+      freeShippingThreshold: 1000.00,
+      shippingRates: {
+        greece: 3.00,
+        europe: 25.00,
+        america: 40.00,
+        world: 40.00
+      },
+      paymentDetails: {
+        Revolut: "Revolut: Add your @tag or handle here",
+        IRIS: "IRIS / Bank Transfer: Add your IBAN / IRIS details here",
+        PayPal: "PayPal: Add your PayPal email or link here"
+      }
+    };
+
+    if (STORE_CONFIG.logoUrl) {
+      const brandIconEl = document.getElementById("brandIcon");
+      if (brandIconEl) brandIconEl.src = STORE_CONFIG.logoUrl;
+    }
+
+    const HERO_SHOWCASE = [
+      {
+        tag: "VINTAGE PACK",
+        title: "Pokémon Base Set Booster Pack",
+        filter: "sealed",
+        image: "https://placehold.co/320x440/091b42/facc15?text=BASE+SET%0APACK"
+      },
+      {
+        tag: "OP-05 PACK",
+        title: "Awakening of the New Era Pack",
+        filter: "sealed",
+        image: "https://placehold.co/320x440/091b42/38bdf8?text=OP-05%0APACK"
+      },
+      {
+        tag: "OP-05 PSA 10",
+        title: "Oda Signature Monkey D. Luffy",
+        filter: "one-piece",
+        image: "https://placehold.co/320x440/091b42/facc15?text=ODA+LUFFY%0APSA+10"
+      },
+      {
+        tag: "BECKETT BLACK LABEL",
+        title: "Gear 5 Luffy OP-05 Manga Rare",
+        filter: "one-piece",
+        image: "https://placehold.co/320x440/091b42/facc15?text=GEAR+5+MANGA%0ABLACK+LABEL"
+      }
+    ];
+
+    const PRODUCTS = [
+      {
+        id: 1,
+        title: "2002 Pokémon Expedition Holo Dragonite",
+        category: "pokemon",
+        isSlab: true,
+        grade: "BGS 8.5",
+        price: 450,
+        sold: false,
+        image: "https://placehold.co/400x550/081738/facc15?text=Expedition+Dragonite%0ABGS+8.5",
+        description: "Subgrades: Centering 9.5, Edges 9, Corners 8.5, Surface 8.5."
+      },
+      {
+        id: 2,
+        title: "Oda Signature Monkey D. Luffy (OP05-119)",
+        category: "one-piece",
+        isSlab: true,
+        grade: "PSA 10",
+        price: 890,
+        sold: false,
+        image: "https://placehold.co/400x550/081738/facc15?text=Oda+Signature+Luffy%0APSA+10",
+        description: "OP-05 Awakening of the New Era collector centerpiece."
+      },
+      {
+        id: 3,
+        title: "Gear 5 Luffy Manga Rare (OP05-119)",
+        category: "one-piece",
+        isSlab: true,
+        grade: "BGS BLACK LABEL",
+        price: 1450,
+        sold: false,
+        image: "https://placehold.co/400x550/081738/facc15?text=Gear+5+Manga%0ABGS+Black+Label",
+        description: "Pristine showcase slab from Awakening of the New Era."
+      },
+      {
+        id: 4,
+        title: "Pokémon Base Set Booster Pack",
+        category: "pokemon",
+        isSlab: false,
+        grade: "SEALED PACK",
+        price: 380,
+        sold: false,
+        image: "https://placehold.co/400x550/081738/38bdf8?text=Pokemon+Base+Set%0ABooster+Pack",
+        description: "Classic Pokémon Base Set sealed pack."
+      },
+      {
+        id: 5,
+        title: "One Piece OP-05 Awakening of the New Era Pack",
+        category: "one-piece",
+        isSlab: false,
+        grade: "SEALED PACK",
+        price: 25,
+        sold: false,
+        image: "https://placehold.co/400x550/081738/38bdf8?text=OP-05+Booster%0APack",
+        description: "Factory-sealed OP-05 booster pack."
+      },
+      {
+        id: 6,
+        title: "Kingdom Hearts Keyblade Prop (3D Printed)",
+        category: "3d-prints",
+        isSlab: false,
+        grade: "3D PROP",
+        price: 85,
+        sold: false,
+        image: "https://placehold.co/400x550/081738/38bdf8?text=Kingdom+Hearts%0AKeyblade+3D+Prop",
+        description: "Custom 3D-printed collector prop inspired by Kingdom Hearts."
+      }
+    ];
+
+    let cart = [];
+    let selectedPayment = "Revolut";
+    let currentFilter = "all";
+    let lastOrderText = "";
+
+    const grid = document.getElementById("productGrid");
+    const searchInput = document.getElementById("searchInput");
+
+    function renderHeroShowcase() {
+      const rack = document.getElementById("showcaseRack");
+      if (!rack) return;
+      rack.innerHTML = "";
+
+      HERO_SHOWCASE.forEach(item => {
+        const slot = document.createElement("div");
+        slot.className = "showcase-slot";
+        slot.innerHTML = `
+          <img src="${item.image}" alt="${item.title}" />
+          <div class="showcase-tag">${item.tag}</div>
+          <div class="showcase-name">${item.title}</div>
+        `;
+        slot.addEventListener("click", () => scrollToCatalog(item.filter));
+        rack.appendChild(slot);
+      });
+    }
+
+    function renderProducts() {
+      const query = searchInput.value.toLowerCase().trim();
+      grid.innerHTML = "";
+
+      const filtered = PRODUCTS.filter(p => {
+        const matchesCat =
+          currentFilter === "all" ||
+          (currentFilter === "slabs" && p.isSlab) ||
+          p.category === currentFilter;
+        const matchesSearch =
+          !query ||
+          p.title.toLowerCase().includes(query) ||
+          p.description.toLowerCase().includes(query) ||
+          p.grade.toLowerCase().includes(query);
+        return matchesCat && matchesSearch;
+      });
+
+      if (!filtered.length) {
+        const emptyMsg = document.createElement("p");
+        emptyMsg.style.cssText = "color: var(--text-muted); grid-column: 1/-1; text-align: center; padding: 40px 0;";
+        emptyMsg.textContent = "No items match your current filter.";
+        grid.appendChild(emptyMsg);
+        return;
+      }
+
+      filtered.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const imgWrap = document.createElement("div");
+        imgWrap.className = "card-img-wrap";
+        imgWrap.addEventListener("click", () => zoomImage(item.image));
+
+        if (item.grade) {
+          const gradeBadge = document.createElement("span");
+          gradeBadge.className = "badge badge-grade";
+          gradeBadge.textContent = item.grade;
+          imgWrap.appendChild(gradeBadge);
+        }
+        if (item.sold) {
+          const soldBadge = document.createElement("span");
+          soldBadge.className = "badge badge-sold";
+          soldBadge.textContent = "SOLD";
+          imgWrap.appendChild(soldBadge);
+        }
+
+        const img = document.createElement("img");
+        img.src = item.image;
+        img.alt = item.title;
+        img.loading = "lazy";
+        imgWrap.appendChild(img);
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+
+        const cat = document.createElement("div");
+        cat.className = "card-cat";
+        cat.textContent = item.category.replace("-", " ");
+
+        const title = document.createElement("div");
+        title.className = "card-title";
+        title.textContent = item.title;
+
+        const desc = document.createElement("div");
+        desc.className = "card-desc";
+        desc.textContent = item.description;
+
+        const footer = document.createElement("div");
+        footer.className = "card-footer";
+
+        const price = document.createElement("div");
+        price.className = "price";
+        price.textContent = `€${item.price.toFixed(2)}`;
+
+        const btns = document.createElement("div");
+        btns.className = "card-btns";
+
+        const askBtn = document.createElement("button");
+        askBtn.className = "ask-btn";
+        askBtn.textContent = "Ask";
+        askBtn.addEventListener("click", () => openQuestionModal(item.title));
+
+        const buyBtn = document.createElement("button");
+        buyBtn.className = "buy-btn";
+        buyBtn.disabled = Boolean(item.sold);
+        buyBtn.textContent = item.sold ? "Sold" : "Buy";
+        buyBtn.addEventListener("click", () => addToCart(item.id));
+
+        btns.appendChild(askBtn);
+        btns.appendChild(buyBtn);
+        footer.appendChild(price);
+        footer.appendChild(btns);
+
+        body.appendChild(cat);
+        body.appendChild(title);
+        body.appendChild(desc);
+        body.appendChild(footer);
+
+        card.appendChild(imgWrap);
+        card.appendChild(body);
+        grid.appendChild(card);
+      });
+    }
+
+    function setActiveFilter(filterVal) {
+      currentFilter = filterVal;
+      document.querySelectorAll(".filter-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.filter === filterVal);
+      });
+      renderProducts();
+    }
+
+    function scrollToCatalog(filterVal) {
+      setActiveFilter(filterVal);
+      document.getElementById("catalogSection").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        scrollToCatalog(btn.dataset.navFilter);
+      });
+    });
+
+    document.querySelectorAll(".cat-banner-card").forEach(card => {
+      card.addEventListener("click", () => scrollToCatalog(card.dataset.catFilter));
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => setActiveFilter(btn.dataset.filter));
+    });
+
+    document.getElementById("heroShopNowBtn").addEventListener("click", () => scrollToCatalog("all"));
+    searchInput.addEventListener("input", renderProducts);
+
+    function addToCart(id) {
+      const product = PRODUCTS.find(p => p.id === id);
+      if (!product || product.sold) return;
+
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        if (product.category === "3d-prints" || product.category === "sealed") {
+          existing.qty += 1;
+        }
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      updateCartBadge();
+      openCart();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(c => c.id !== id);
+      updateCartBadge();
+      renderCartDrawer();
+    }
+
+    function updateCartBadge() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cartCount").textContent = String(totalItems);
+    }
+
+    function openCart() {
+      document.getElementById("orderConfirmation").style.display = "none";
+      renderCartDrawer();
+      document.getElementById("cartDrawer").style.display = "flex";
+    }
+
+    function closeCart() {
+      document.getElementById("cartDrawer").style.display = "none";
+    }
+
+    document.getElementById("openCartBtn").addEventListener("click", openCart);
+    document.getElementById("closeCartBtn").addEventListener("click", closeCart);
+    document.getElementById("cartDrawer").addEventListener("click", e => {
+      if (e.target === e.currentTarget) closeCart();
+    });
+
+    function renderCartDrawer() {
+      const container = document.getElementById("cartItemsContainer");
+      const checkout = document.getElementById("checkoutSection");
+      container.innerHTML = "";
+
+      if (!cart.length) {
+        const p = document.createElement("p");
+        p.style.cssText = "color: var(--text-muted); padding: 24px 0;";
+        p.textContent = 'Your cart is empty. Click "Buy" on any item to add it here.';
+        container.appendChild(p);
+        checkout.style.display = "none";
+        return;
+      }
+
+      checkout.style.display = "block";
+      cart.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "cart-item";
+
+        const info = document.createElement("div");
+        const t = document.createElement("div");
+        t.className = "cart-item-title";
+        t.textContent = `${item.title} ${item.qty > 1 ? `x${item.qty}` : ""}`;
+
+        const meta = document.createElement("div");
+        meta.className = "cart-item-meta";
+        meta.textContent = `${item.grade} • €${(item.price * item.qty).toFixed(2)}`;
+
+        info.appendChild(t);
+        info.appendChild(meta);
+
+        const rmBtn = document.createElement("button");
+        rmBtn.className = "remove-btn";
+        rmBtn.textContent = "Remove";
+        rmBtn.addEventListener("click", () => removeFromCart(item.id));
+
+        row.appendChild(info);
+        row.appendChild(rmBtn);
+        container.appendChild(row);
+      });
+
+      updateSummary();
+    }
+
+    document.querySelectorAll(".pay-option").forEach(opt => {
+      opt.addEventListener("click", () => {
+        selectedPayment = opt.dataset.pay;
+        document.querySelectorAll(".pay-option").forEach(o => o.classList.remove("active"));
+        opt.classList.add("active");
+      });
+    });
+
+    function calculateShipping(subtotal, zone) {
+      if (!cart.length) return 0;
+      if (subtotal > STORE_CONFIG.freeShippingThreshold) return 0;
+      return STORE_CONFIG.shippingRates[zone];
+    }
+
+    function updateSummary() {
+      const zone = document.getElementById("shippingZone").value;
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const shipping = calculateShipping(subtotal, zone);
+      const total = subtotal + shipping;
+      const statusEl = document.getElementById("freeShipStatus");
+
+      if (subtotal > STORE_CONFIG.freeShippingThreshold) {
+        statusEl.textContent = "✓ Free shipping applied (order over €1,000.00)";
+      } else {
+        const remaining = (STORE_CONFIG.freeShippingThreshold - subtotal + 0.01).toFixed(2);
+        statusEl.textContent = `Free shipping on orders over €1,000.00 (€${remaining} more for free shipping)`;
+      }
+
+      document.getElementById("subtotalText").textContent = `€${subtotal.toFixed(2)}`;
+      document.getElementById("shippingText").textContent = shipping === 0 ? "FREE (€0.00)" : `€${shipping.toFixed(2)}`;
+      document.getElementById("totalText").textContent = `€${total.toFixed(2)}`;
+    }
+
+    document.getElementById("shippingZone").addEventListener("change", updateSummary);
+
+    function generateOrder() {
+      const name = document.getElementById("custName").value.trim();
+      const contact = document.getElementById("custContact").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+      const notes = document.getElementById("custNotes").value.trim();
+      const zoneKey = document.getElementById("shippingZone").value;
+      const zoneLabel = document.getElementById("shippingZone").selectedOptions[0].text;
+
+      if (!name || !contact || !address) {
+        alert("Please fill in your Name, Email/Instagram handle, and Shipping Address.");
+        return;
+      }
+
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const shipping = calculateShipping(subtotal, zoneKey);
+      const total = subtotal + shipping;
+
+      const itemsList = cart.map(i => `- ${i.title} (${i.grade}) x${i.qty} = €${(i.price * i.qty).toFixed(2)}`).join("\n");
+      lastOrderText =
+`NEW ORDER - StrawHatMart
+Customer: ${name}
+Contact: ${contact}
+Shipping Zone: ${zoneLabel}
+Address: ${address}
+Payment Method: ${selectedPayment}
+Notes/Code: ${notes || "None"}
+
+Items:
+${itemsList}
+
+Subtotal: €${subtotal.toFixed(2)}
+Shipping: ${shipping === 0 ? "FREE (€0.00)" : `€${shipping.toFixed(2)}`}
+TOTAL: €${total.toFixed(2)}`;
+
+      const mailSubject = encodeURIComponent(`StrawHatMart Order - ${name} (€${total.toFixed(2)})`);
+      const mailBody = encodeURIComponent(lastOrderText);
+      const mailHref = `mailto:${STORE_CONFIG.email}?subject=${mailSubject}&body=${mailBody}`;
+      const igHref = `https://ig.me/m/${STORE_CONFIG.instagramUsername}`;
+
+      const confirmDiv = document.getElementById("orderConfirmation");
+      confirmDiv.innerHTML = `
+        <div class="order-box">
+          <h3>Order Summary Ready!</h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">
+            Send your order via Email or Instagram and complete payment via <strong>${selectedPayment}</strong>:
+          </p>
+          <div class="pay-instructions"><strong>${selectedPayment} Details:</strong>\n${STORE_CONFIG.paymentDetails[selectedPayment]}\n<strong>Total to Send: €${total.toFixed(2)}</strong></div>
+          <div class="action-stack">
+            <a class="btn-email" href="${mailHref}">✉ Send Order via Email</a>
+            <a class="btn-ig" href="${igHref}" target="_blank" rel="noopener noreferrer">📸 Open Instagram (@${STORE_CONFIG.instagramUsername})</a>
+            <button class="btn-secondary" id="copyOrderBtn">📋 Copy Order Text</button>
+          </div>
+        </div>
+      `;
+      confirmDiv.style.display = "block";
+
+      document.getElementById("copyOrderBtn").addEventListener("click", () => {
+        navigator.clipboard.writeText(lastOrderText).then(() => alert("Order summary copied to clipboard!"));
+      });
+    }
+
+    document.getElementById("submitOrderBtn").addEventListener("click", generateOrder);
+
+    function openQuestionModal(topic) {
+      document.getElementById("qTitle").textContent = `Ask About: ${topic}`;
+      document.getElementById("qText").value = "";
+      renderQuestionLinks(topic);
+      document.getElementById("qText").oninput = () => renderQuestionLinks(topic);
+      document.getElementById("questionModal").style.display = "flex";
+    }
+
+    function renderQuestionLinks(topic) {
+      const q = document.getElementById("qText").value.trim() || `Hi! I have a question regarding: ${topic}`;
+      const mailHref = `mailto:${STORE_CONFIG.email}?subject=${encodeURIComponent("Question: " + topic)}&body=${encodeURIComponent(q)}`;
+      const igHref = `https://ig.me/m/${STORE_CONFIG.instagramUsername}`;
+
+      document.getElementById("qLinks").innerHTML = `
+        <a class="btn-email" href="${mailHref}">✉ Send Question via Email</a>
+        <a class="btn-ig" href="${igHref}" target="_blank" rel="noopener noreferrer">📸 Message on Instagram (@${STORE_CONFIG.instagramUsername})</a>
+      `;
+    }
+
+    function closeQuestionModal() {
+      document.getElementById("questionModal").style.display = "none";
+    }
+
+    document.getElementById("openQuestionBtn").addEventListener("click", () => openQuestionModal("General Inquiry"));
+    document.getElementById("closeQuestionBtn").addEventListener("click", closeQuestionModal);
+    document.getElementById("questionModal").addEventListener("click", e => {
+      if (e.target === e.currentTarget) closeQuestionModal();
+    });
+
+    function zoomImage(src) {
+      document.getElementById("zoomImg").src = src;
+      document.getElementById("zoomModal").style.display = "flex";
+    }
+
+    document.getElementById("zoomModal").addEventListener("click", () => {
+      document.getElementById("zoomModal").style.display = "none";
+    });
+
+    renderHeroShowcase();
+    renderProducts();
+  </script>
+</body>
+</html>
