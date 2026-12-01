@@ -46,10 +46,13 @@
       inset: 0;
       z-index: -2;
       pointer-events: none;
-      background:
+      background-color: #050d20;
+      background-image:
         linear-gradient(180deg, rgba(4, 10, 24, 0.45) 0%, rgba(5, 13, 31, 0.65) 60%, rgba(3, 7, 17, 0.85) 100%),
-        url("background.jpg") center / cover no-repeat,
-        linear-gradient(180deg, #061024 0%, #040916 60%, #03060f 100%);
+        url("background.jpg");
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
     }
 
     /* Static Top Utility Bar */
@@ -690,79 +693,4 @@
       text-decoration: none;
       text-align: center;
       padding: 10px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.88rem;
-    }
-    .btn-secondary {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 9px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(3, 6, 14, 0.84);
-      justify-content: center;
-      align-items: center;
-      padding: 16px;
-      z-index: 1100;
-    }
-    .modal {
-      background: var(--surface-solid);
-      border: 1px solid var(--gold-border);
-      border-radius: 14px;
-      max-width: 440px;
-      width: 100%;
-      padding: 22px;
-      position: relative;
-    }
-    .zoom-modal img {
-      max-width: 90vw;
-      max-height: 85vh;
-      border-radius: 10px;
-      border: 2px solid var(--gold);
-    }
-
-    footer {
-      text-align: center;
-      padding: 24px;
-      color: var(--text-muted);
-      font-size: 0.84rem;
-      background: rgba(5, 13, 30, 0.88);
-    }
-
-    @media (max-width: 1120px) {
-      .header-inner { flex-wrap: wrap; }
-      .vault-stage { grid-template-columns: minmax(0, 1fr); min-height: auto; padding: 36px 24px; }
-      .showcase-rack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .three-cats-section { grid-template-columns: minmax(0, 1fr); padding: 0 20px; }
-    }
-    @media (max-width: 640px) {
-      .brand-icon-raw { width: 96px; height: 96px; }
-      .header-search { width: 150px; }
-      .showcase-rack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .showcase-slot img { height: 220px; }
-    }
-  </style>
-</head>
-<body>
-
-  <div class="studio-backdrop"></div>
-
-  <div class="top-utility">
-    <div class="top-utility-inner">
-      <div class="utility-group">
-        <span class="utility-item">🚚 <strong>FREE SHIPPING ON ORDERS OVER €1,000</strong></span>
-        <span class="utility-item">⚡ <strong>SHIPS IN UNDER 24H</strong></span>
-      </div>
-      <div class="utility-group">
-        <a href="mailto:strawhatmart@gmail.com" class="utility-item utility-link">✉ strawhatmart@gmail.com</a>
-        <a
+      border-radius: 8px
