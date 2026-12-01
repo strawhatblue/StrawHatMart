@@ -388,7 +388,7 @@
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
       overflow: hidden;
-      padding: 15px 0;
+      padding: 12px 0;
     }
     .marquee-track {
       display: flex;
@@ -397,15 +397,12 @@
       will-change: transform;
       animation: seamlessScroll var(--marquee-duration) linear infinite;
     }
-    .marquee-box:hover .marquee-track {
-      animation-play-state: paused;
-    }
     .marquee-group {
       display: flex;
       align-items: center;
       flex-shrink: 0;
-      gap: 36px;
-      padding-right: 36px;
+      gap: 38px;
+      padding-right: 38px;
       white-space: nowrap;
       font-size: 0.98rem;
       font-weight: 800;
@@ -416,27 +413,29 @@
     .marquee-item {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       flex-shrink: 0;
     }
     .sb-emblem {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 28px;
-      height: 28px;
+      width: 46px;
+      height: 46px;
       flex-shrink: 0;
-      border-radius: 6px;
-      overflow: hidden;
-      background: #000000;
-      border: 1px solid rgba(250, 204, 21, 0.35);
-      box-shadow: 0 0 10px rgba(250, 204, 21, 0.22);
+      background: transparent;
+      border: none;
+      outline: none;
+      box-shadow: none;
     }
     .sb-emblem img.sb-badge-img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
+      border: none;
+      outline: none;
+      box-shadow: none;
     }
     .marquee-highlight { color: var(--gold-bright); }
 
