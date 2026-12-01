@@ -46,36 +46,37 @@
       z-index: -1;
       pointer-events: none;
       background:
-        linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px),
-        radial-gradient(circle at 18% 12%, rgba(29, 78, 216, 0.28), transparent 45%),
-        radial-gradient(circle at 82% 22%, rgba(15, 37, 84, 0.58), transparent 52%),
+        linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+        radial-gradient(circle at 20% 14%, rgba(29, 78, 216, 0.28), transparent 46%),
+        radial-gradient(circle at 82% 24%, rgba(15, 37, 84, 0.58), transparent 54%),
         linear-gradient(180deg, #061024 0%, #040916 55%, #03060f 100%);
       background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%, 100% 100%;
     }
 
+    /* Static Top Utility Bar */
     .top-utility {
       background: #030712;
       border-bottom: 1px solid rgba(96, 165, 250, 0.16);
-      padding: 7px 20px;
-      font-size: 0.76rem;
+      padding: 8px 24px;
+      font-size: 0.82rem;
       font-weight: 700;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.5px;
       color: #dbeafe;
     }
     .top-utility-inner {
-      max-width: 1320px;
+      max-width: 1440px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
     }
     .utility-group {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 20px;
       flex-wrap: wrap;
     }
     .utility-item {
@@ -88,22 +89,23 @@
     .utility-item strong { color: var(--gold-bright); }
     .utility-link:hover { color: var(--gold-bright); }
 
+    /* Single-Row Header with Large Brand Icon */
     header {
       border-bottom: 1px solid var(--border);
-      padding: 10px 20px;
-      background: rgba(6, 15, 34, 0.92);
+      padding: 12px 24px;
+      background: rgba(6, 15, 34, 0.94);
       backdrop-filter: blur(12px);
       position: sticky;
       top: 0;
       z-index: 95;
     }
     .header-inner {
-      max-width: 1320px;
+      max-width: 1440px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      gap: 18px;
     }
 
     .brand-link {
@@ -113,8 +115,8 @@
       flex-shrink: 0;
     }
     .brand-icon-raw {
-      width: 78px;
-      height: 78px;
+      width: 124px;
+      height: 124px;
       object-fit: contain;
       display: block;
       border: none;
@@ -125,7 +127,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 16px;
       flex-wrap: wrap;
       justify-content: center;
     }
@@ -133,12 +135,12 @@
       background: none;
       border: none;
       color: #e2e8f0;
-      font-size: 0.74rem;
+      font-size: 0.82rem;
       font-weight: 800;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.5px;
       text-transform: uppercase;
       cursor: pointer;
-      padding: 6px 3px;
+      padding: 6px 4px;
       white-space: nowrap;
       transition: color 0.2s;
     }
@@ -147,17 +149,30 @@
     .header-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       flex-shrink: 0;
     }
+
+    .search-box-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+    .search-lens {
+      position: absolute;
+      left: 11px;
+      font-size: 0.9rem;
+      pointer-events: none;
+      opacity: 0.85;
+    }
     .header-search {
-      background: rgba(4, 10, 24, 0.92);
+      background: rgba(4, 10, 24, 0.94);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 7px 10px;
+      padding: 9px 12px 9px 34px;
       border-radius: 8px;
-      width: 165px;
-      font-size: 0.8rem;
+      width: 190px;
+      font-size: 0.86rem;
     }
     .header-search:focus { outline: none; border-color: var(--gold-bright); }
 
@@ -165,10 +180,10 @@
       background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 7px 10px;
+      padding: 9px 12px;
       border-radius: 8px;
       cursor: pointer;
-      font-size: 0.82rem;
+      font-size: 0.88rem;
       font-weight: 700;
     }
     .icon-btn:hover { border-color: var(--gold-bright); color: var(--gold-bright); }
@@ -177,55 +192,46 @@
       background: linear-gradient(135deg, var(--gold-bright), var(--gold));
       color: #050a17;
       border: none;
-      padding: 8px 12px;
+      padding: 9px 14px;
       border-radius: 8px;
       cursor: pointer;
-      font-size: 0.82rem;
+      font-size: 0.88rem;
       font-weight: 900;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
     .cart-count {
       background: #050a17;
       color: var(--gold-bright);
-      padding: 1px 6px;
+      padding: 1px 7px;
       border-radius: 999px;
-      font-size: 0.74rem;
+      font-size: 0.78rem;
     }
 
+    /* Large Hero Vault Showcase */
     .hero-vault {
-      max-width: 1320px;
-      margin: 20px auto 0;
-      padding: 0 20px;
+      max-width: 1440px;
+      margin: 24px auto 0;
+      padding: 0 24px;
     }
     .vault-stage {
       position: relative;
-      min-height: 430px;
-      border-radius: 18px;
-      border: 1px solid var(--border);
+      min-height: 540px;
+      border-radius: 20px;
+      border: 1px solid var(--gold-border);
       overflow: hidden;
       background:
-        radial-gradient(circle at 66% 48%, rgba(37, 99, 235, 0.36), transparent 50%),
-        radial-gradient(circle at 82% 28%, rgba(250, 204, 21, 0.14), transparent 36%),
+        linear-gradient(90deg, rgba(4, 10, 24, 0.88) 0%, rgba(7, 20, 48, 0.65) 45%, rgba(4, 10, 24, 0.78) 100%),
+        url("vault-bg.jpg") center / cover no-repeat,
+        radial-gradient(circle at 68% 48%, rgba(37, 99, 235, 0.4), transparent 52%),
         linear-gradient(135deg, #071530 0%, #050e21 55%, #040917 100%);
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 26px 58px rgba(0, 0, 0, 0.6);
       display: grid;
-      grid-template-columns: 240px 1fr;
+      grid-template-columns: 280px 1fr;
       align-items: center;
-      gap: 20px;
-      padding: 28px 32px;
-    }
-
-    .vault-shelf-bg {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0.22;
-      background-image:
-        linear-gradient(to bottom, rgba(56, 189, 248, 0.14) 2px, transparent 2px),
-        repeating-linear-gradient(90deg, rgba(147, 197, 253, 0.12) 0 2px, transparent 2px 150px);
-      background-size: 100% 135px, 100% 100%;
+      gap: 28px;
+      padding: 40px;
     }
 
     .hero-left-clean {
@@ -234,12 +240,12 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 14px;
+      gap: 18px;
     }
     .hero-subline {
-      font-size: 0.76rem;
+      font-size: 0.86rem;
       text-transform: uppercase;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.8px;
       color: var(--cyan);
       font-weight: 800;
     }
@@ -247,18 +253,18 @@
       background: linear-gradient(135deg, var(--gold-bright), var(--gold));
       color: #050b18;
       border: none;
-      padding: 15px 32px;
-      border-radius: 10px;
-      font-size: 1.02rem;
+      padding: 18px 40px;
+      border-radius: 12px;
+      font-size: 1.15rem;
       font-weight: 900;
-      letter-spacing: 1.2px;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 10px 26px rgba(234, 179, 8, 0.34);
+      box-shadow: 0 12px 30px rgba(234, 179, 8, 0.36);
       transition: transform 0.2s, filter 0.2s;
     }
     .shop-now-hero-btn:hover {
-      transform: translateY(-2px) scale(1.02);
+      transform: translateY(-2px) scale(1.03);
       filter: brightness(1.07);
     }
 
@@ -266,65 +272,66 @@
       position: relative;
       z-index: 2;
       display: grid;
-      grid-template-columns: repeat(4, minmax(150px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(4, minmax(170px, 1fr));
+      gap: 22px;
       align-items: center;
     }
 
     .showcase-slot {
-      background: rgba(6, 15, 35, 0.88);
+      background: rgba(6, 15, 35, 0.9);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px;
+      border-radius: 16px;
+      padding: 12px;
       cursor: pointer;
       transition: transform 0.3s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.62);
     }
-    .showcase-slot:nth-child(1) { transform: rotate(-3deg) translateY(8px); }
-    .showcase-slot:nth-child(2) { transform: rotate(2deg) translateY(-6px); }
-    .showcase-slot:nth-child(3) { transform: rotate(-1.5deg) translateY(6px); border-color: var(--gold-border); }
-    .showcase-slot:nth-child(4) { transform: rotate(3deg) translateY(-4px); border-color: var(--gold-border); }
+    .showcase-slot:nth-child(1) { transform: rotate(-3deg) translateY(10px); }
+    .showcase-slot:nth-child(2) { transform: rotate(2deg) translateY(-8px); }
+    .showcase-slot:nth-child(3) { transform: rotate(-1.5deg) translateY(8px); border-color: var(--gold-border); }
+    .showcase-slot:nth-child(4) { transform: rotate(3deg) translateY(-6px); border-color: var(--gold-border); }
 
     .showcase-slot:hover {
-      transform: rotate(0deg) translateY(-8px) scale(1.04);
+      transform: rotate(0deg) translateY(-10px) scale(1.04);
       border-color: var(--gold-bright);
-      box-shadow: 0 22px 40px rgba(29, 78, 216, 0.38);
+      box-shadow: 0 24px 44px rgba(29, 78, 216, 0.42);
     }
     .showcase-slot img {
       width: 100%;
-      height: 245px;
+      height: 320px;
       object-fit: contain;
-      border-radius: 8px;
+      border-radius: 10px;
       display: block;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       background: #040917;
     }
     .showcase-tag {
-      font-size: 0.68rem;
+      font-size: 0.72rem;
       font-weight: 800;
       color: var(--gold-bright);
       text-transform: uppercase;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.5px;
     }
     .showcase-name {
-      font-size: 0.82rem;
+      font-size: 0.9rem;
       font-weight: 700;
       color: var(--text);
       line-height: 1.25;
-      margin-top: 2px;
+      margin-top: 3px;
     }
 
+    /* Moving Marquee Strip */
     .marquee-band {
-      max-width: 1320px;
-      margin: 20px auto 0;
-      padding: 0 20px;
+      max-width: 1440px;
+      margin: 22px auto 0;
+      padding: 0 24px;
     }
     .marquee-box {
       background: linear-gradient(90deg, rgba(13, 33, 76, 0.94), rgba(19, 46, 104, 0.94), rgba(13, 33, 76, 0.94));
       border: 1px solid var(--gold-border);
       border-radius: 12px;
       overflow: hidden;
-      padding: 11px 0;
+      padding: 12px 0;
     }
     .marquee-track {
       display: flex;
@@ -339,7 +346,7 @@
       gap: 28px;
       padding-right: 28px;
       white-space: nowrap;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 800;
       letter-spacing: 0.7px;
       text-transform: uppercase;
@@ -369,21 +376,22 @@
       100% { transform: translateX(-50%); }
     }
 
+    /* 3 Main Categories */
     .three-cats-section {
-      max-width: 1320px;
-      margin: 18px auto 0;
-      padding: 0 20px;
+      max-width: 1440px;
+      margin: 20px auto 0;
+      padding: 0 24px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      gap: 20px;
     }
     .cat-banner-card {
       position: relative;
-      min-height: 156px;
+      min-height: 164px;
       border-radius: 14px;
       border: 1px solid var(--border);
       background: linear-gradient(135deg, rgba(12, 29, 68, 0.95), rgba(6, 15, 36, 0.96));
-      padding: 20px;
+      padding: 22px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -396,12 +404,12 @@
       border-color: var(--gold-bright);
     }
     .cat-banner-card h3 {
-      font-size: 1.26rem;
+      font-size: 1.32rem;
       font-weight: 900;
       color: var(--text);
       line-height: 1.15;
     }
-    .cat-banner-card h3 span { color: var(--gold-bright); display: block; font-size: 0.82rem; margin-top: 3px; }
+    .cat-banner-card h3 span { color: var(--gold-bright); display: block; font-size: 0.84rem; margin-top: 4px; }
     .cat-banner-cta {
       margin-top: 12px;
       display: inline-block;
@@ -410,13 +418,13 @@
       border: 1px solid var(--gold-border);
       padding: 6px 12px;
       border-radius: 8px;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 800;
       text-transform: uppercase;
     }
     .cat-banner-visual {
-      width: 102px;
-      height: 102px;
+      width: 108px;
+      height: 108px;
       object-fit: contain;
       border-radius: 12px;
       border: 1px solid var(--border);
@@ -425,10 +433,11 @@
       background: #040917;
     }
 
+    /* Catalog Grid */
     .container {
-      max-width: 1320px;
+      max-width: 1440px;
       margin: 0 auto;
-      padding: 28px 20px 80px;
+      padding: 30px 24px 80px;
     }
     .controls {
       display: flex;
@@ -459,7 +468,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
       gap: 20px;
     }
     .card {
@@ -746,16 +755,18 @@
       background: rgba(5, 13, 30, 0.92);
     }
 
-    @media (max-width: 1080px) {
+    @media (max-width: 1120px) {
       .header-inner { flex-wrap: wrap; }
-      .vault-stage { grid-template-columns: 1fr; }
+      .vault-stage { grid-template-columns: 1fr; min-height: auto; }
       .showcase-rack { grid-template-columns: repeat(2, 1fr); }
       .three-cats-section { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
-      .header-search { width: 100%; }
+      .brand-icon-raw { width: 92px; height: 92px; }
+      .header-search { width: 150px; }
       .showcase-rack { grid-template-columns: 1fr 1fr; }
       .showcase-slot:nth-child(n) { transform: none; }
+      .showcase-slot img { height: 220px; }
     }
   </style>
 </head>
@@ -770,9 +781,8 @@
         <span class="utility-item">⚡ <strong>SHIPS IN UNDER 24H</strong></span>
       </div>
       <div class="utility-group">
-        <span class="utility-item">GR €3 • EU €25 • US/WORLD €40</span>
         <a href="mailto:strawhatmart@gmail.com" class="utility-item utility-link">✉ strawhatmart@gmail.com</a>
-        <a href="https://ig.me/m/StrawHatMart" target="_blank" class="utility-item utility-link">@StrawHatMart</a>
+        <a href="https://ig.me/m/StrawHatMart" target="_blank" rel="noopener noreferrer" class="utility-item utility-link">@StrawHatMart</a>
       </div>
     </div>
   </div>
@@ -794,7 +804,10 @@
       </nav>
 
       <div class="header-right">
-        <input type="text" id="searchInput" class="header-search" placeholder="Search cards, slabs, 3D..." />
+        <div class="search-box-wrap">
+          <span class="search-lens" aria-hidden="true">🔍</span>
+          <input type="text" id="searchInput" class="header-search" placeholder="Search" aria-label="Search" />
+        </div>
         <button class="icon-btn" id="openQuestionBtn" title="Ask via Email or IG">✉</button>
         <button class="cart-trigger" id="openCartBtn">
           🛒 <span class="cart-count" id="cartCount">0</span>
@@ -805,10 +818,8 @@
 
   <section class="hero-vault">
     <div class="vault-stage">
-      <div class="vault-shelf-bg"></div>
-
       <div class="hero-left-clean">
-        <div class="hero-subline">Pokémon & One Piece Vault</div>
+        <div class="hero-subline">Collector Showcase</div>
         <button class="shop-now-hero-btn" id="heroShopNowBtn">SHOP NOW</button>
       </div>
 
@@ -887,7 +898,7 @@
 
       <div id="checkoutSection" style="display: none;">
         <div class="form-group">
-          <label for="shippingZone">Shipping Region</label>
+          <label for="shippingZone">Shipping Region (GR €3 • EU €25 • US/World €40)</label>
           <select id="shippingZone">
             <option value="greece">Greece (€3.00)</option>
             <option value="europe">Europe — All Countries (€25.00)</option>
@@ -948,7 +959,7 @@
       </p>
       <div class="form-group">
         <label for="qText">Your Question</label>
-        <textarea id="qText" rows="3" placeholder="Ask about card condition, close-ups, trades, or shipping..."></textarea>
+        <textarea id="qText" rows="3" placeholder="Ask about items, 3D prints, trades, or shipping..."></textarea>
       </div>
       <div class="action-stack" id="qLinks"></div>
     </div>
@@ -967,6 +978,7 @@
       email: "strawhatmart@gmail.com",
       instagramUsername: "StrawHatMart",
       logoUrl: "StrawHatMart-icon-Photoroom.png",
+      heroBackgroundUrl: "vault-bg.jpg",
       freeShippingThreshold: 1000.00,
       shippingRates: {
         greece: 3.00,
@@ -986,79 +998,36 @@
       if (brandIconEl) brandIconEl.src = STORE_CONFIG.logoUrl;
     }
 
+    // Showcase / cover display only (not listed for sale below)
     const HERO_SHOWCASE = [
       {
         tag: "BASE SET PACK",
         title: "Pokémon Base Set Booster Pack",
-        filter: "sealed",
+        filter: "all",
         image: "base set pack.jpg"
       },
       {
         tag: "OP-05 PACK",
         title: "Awakening of the New Era Pack",
-        filter: "sealed",
+        filter: "all",
         image: "op05 booster pack.jpg"
       },
       {
         tag: "OP-05 PSA 10",
         title: "Oda Signature Monkey D. Luffy",
-        filter: "one-piece",
+        filter: "all",
         image: "oda-sig-10.jpg"
       },
       {
         tag: "BECKETT 10",
         title: "Gear 5 Luffy OP05-119 Manga Art",
-        filter: "one-piece",
+        filter: "all",
         image: "gear5 beckett 10.jpg"
       }
     ];
 
-    const PRODUCTS = [
-      {
-        id: 1,
-        title: "Pokémon Base Set Booster Pack",
-        category: "pokemon",
-        isSlab: false,
-        grade: "SEALED PACK",
-        price: 380,
-        sold: false,
-        image: "base set pack.jpg",
-        description: "Vintage Pokémon Base Set booster pack."
-      },
-      {
-        id: 2,
-        title: "One Piece OP-05 Awakening of the New Era Pack",
-        category: "one-piece",
-        isSlab: false,
-        grade: "SEALED PACK",
-        price: 25,
-        sold: false,
-        image: "op05 booster pack.jpg",
-        description: "Factory-sealed OP-05 Awakening of the New Era booster pack."
-      },
-      {
-        id: 3,
-        title: "Oda Signature Monkey D. Luffy (OP05-119 / ST01-012)",
-        category: "one-piece",
-        isSlab: true,
-        grade: "PSA 10",
-        price: 1250,
-        sold: false,
-        image: "oda-sig-10.jpg",
-        description: "Eiichiro Oda Signature Monkey D. Luffy — PSA Gem Mint 10."
-      },
-      {
-        id: 4,
-        title: "Gear 5 Monkey.D.Luffy Manga Art (#OP05-119)",
-        category: "one-piece",
-        isSlab: true,
-        grade: "BECKETT 10",
-        price: 2400,
-        sold: false,
-        image: "gear5 beckett 10.jpg",
-        description: "Beckett 10 Pristine — Awakening of the New Era Manga Art."
-      }
-    ];
+    // Actual items for sale — empty until you add your own items for sale
+    const PRODUCTS = [];
 
     let cart = [];
     let selectedPayment = "Revolut";
@@ -1094,20 +1063,22 @@
         const matchesCat =
           currentFilter === "all" ||
           (currentFilter === "slabs" && p.isSlab) ||
-          (currentFilter === "sealed" && p.grade.includes("SEALED")) ||
+          (currentFilter === "sealed" && p.grade && p.grade.includes("SEALED")) ||
           p.category === currentFilter;
         const matchesSearch =
           !query ||
-          p.title.toLowerCase().includes(query) ||
-          p.description.toLowerCase().includes(query) ||
-          p.grade.toLowerCase().includes(query);
+          (p.title && p.title.toLowerCase().includes(query)) ||
+          (p.description && p.description.toLowerCase().includes(query)) ||
+          (p.grade && p.grade.toLowerCase().includes(query));
         return matchesCat && matchesSearch;
       });
 
       if (!filtered.length) {
         const emptyMsg = document.createElement("p");
-        emptyMsg.style.cssText = "color: var(--text-muted); grid-column: 1/-1; text-align: center; padding: 40px 0;";
-        emptyMsg.textContent = "No items match your current filter.";
+        emptyMsg.style.cssText = "color: var(--text-muted); grid-column: 1/-1; text-align: center; padding: 48px 16px; font-size: 0.96rem;";
+        emptyMsg.textContent = PRODUCTS.length === 0
+          ? "Storefront showcase active — items for sale will be added here soon."
+          : "No items match your current filter.";
         grid.appendChild(emptyMsg);
         return;
       }
@@ -1274,7 +1245,7 @@
       if (!cart.length) {
         const p = document.createElement("p");
         p.style.cssText = "color: var(--text-muted); padding: 24px 0;";
-        p.textContent = 'Your cart is empty. Click "Buy" on any item to add it here.';
+        p.textContent = "Your cart is currently empty.";
         container.appendChild(p);
         checkout.style.display = "none";
         return;
