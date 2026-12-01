@@ -21,6 +21,8 @@
       --gold-bright: #facc15;
       --crimson: #e11d48;
       --green: #10b981;
+      --marquee-shift: 1200px;
+      --marquee-duration: 28s;
     }
 
     * {
@@ -373,7 +375,7 @@
       box-shadow: 0 0 16px rgba(250, 204, 21, 0.32), 0 10px 22px rgba(0, 0, 0, 0.9);
     }
 
-    /* Full-Width Marquee */
+    /* Seamless Continuous Marquee */
     .marquee-band {
       width: 100%;
       margin-top: 16px;
@@ -390,14 +392,20 @@
     }
     .marquee-track {
       display: flex;
+      align-items: center;
       width: max-content;
-      animation: scrollLeft 32s linear infinite;
+      will-change: transform;
+      animation: seamlessScroll var(--marquee-duration) linear infinite;
+    }
+    .marquee-box:hover .marquee-track {
+      animation-play-state: paused;
     }
     .marquee-group {
       display: flex;
       align-items: center;
-      gap: 34px;
-      padding-right: 34px;
+      flex-shrink: 0;
+      gap: 36px;
+      padding-right: 36px;
       white-space: nowrap;
       font-size: 0.98rem;
       font-weight: 800;
@@ -409,21 +417,32 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
+      flex-shrink: 0;
     }
-    .skull-emblem {
+    .sb-emblem {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 24px;
-      height: 24px;
-      color: var(--gold-bright);
-      font-size: 1.05rem;
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      border-radius: 6px;
+      overflow: hidden;
+      background: #000000;
+      border: 1px solid rgba(250, 204, 21, 0.35);
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.22);
+    }
+    .sb-emblem img.sb-badge-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
     .marquee-highlight { color: var(--gold-bright); }
 
-    @keyframes scrollLeft {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+    @keyframes seamlessScroll {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(calc(-1 * var(--marquee-shift)), 0, 0); }
     }
 
     /* 3 Categories Strip */
@@ -902,6 +921,10 @@
     }
     .footer-contact-link:hover { color: var(--gold-bright); text-decoration: underline; }
 
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+    }
+
     @media (max-width: 1260px) {
       .showcase-rack { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
@@ -1033,22 +1056,14 @@
 
   <section class="marquee-band">
     <div class="marquee-box">
-      <div class="marquee-track">
-        <div class="marquee-group">
-          <span class="marquee-item"><span class="skull-emblem">☠</span> <span class="marquee-highlight">FREE SHIPPING ON ORDERS OVER €1,000</span></span>
-          <span class="marquee-item"><span class="skull-emblem">☠</span> <span class="marquee-highlight">SHIPS IN UNDER 24H</span></span>
-          <span class="marquee-item"><span class="skull-emblem">☠</span> <span class="marquee-highlight">FREE PACK EVERY €250 SPENT</span></span>
-          <span class="marquee-item"><span class="skull-emblem">☠</span> BUNDLE DEALS: <span class="marquee-highlight">10% OFF MULTI-ITEMS</span></span>
-          <span class="marquee-item"><span class="skull-emblem">☠</span> <span class="marquee-highlight">FREE GIFT WITH EVERY ORDER</span></span>
-          <span class="marquee-item"><span class="skull-emblem">☠</span> JOIN THE <span class="marquee-highlight">STRAW HAT CREW MEMBERSHIP</span></span>
-        </div>
-        <div class="marquee-group" aria-hidden="true">
-          <span class="marquee-item"><span class="skull-emblem">☠</span> <span class="marquee-highlight">FREE SHIPPING ON ORDERS OVER €1,000</span></span>
-          <span class="marquee-item"><span class="skull-emblem">☠</span> <span class="marquee-highlight">SHIPS IN UNDER 24H</span></span>
-          <span class="marquee-item"><span class="skull-emblem">☠</span> <span class="marquee-highlight">FREE PACK EVERY €250 SPENT</span></span>
-          <span class="marquee-item"><span class="skull-emblem">☠</span> BUNDLE DEALS: <span class="marquee-highlight">10% OFF MULTI-ITEMS</span></span>
-          <span class="marquee-item"><span class="skull-emblem">☠</span> <span class="marquee-highlight">FREE GIFT WITH EVERY ORDER</span></span>
-          <span class="marquee-item"><span class="skull-emblem">☠</span> JOIN THE <span class="marquee-highlight">STRAW HAT CREW MEMBERSHIP</span></span>
+      <div class="marquee-track" id="marqueeTrack">
+        <div class="marquee-group" id="marqueeSourceGroup">
+          <span class="marquee-item"><span class="sb-emblem"><img src="sb.png" alt="SB" class="sb-badge-img" /></span> <span class="marquee-highlight">FREE SHIPPING ON ORDERS OVER €1,000</span></span>
+          <span class="marquee-item"><span class="sb-emblem"><img src="sb.png" alt="SB" class="sb-badge-img" /></span> <span class="marquee-highlight">SHIPS IN UNDER 24H</span></span>
+          <span class="marquee-item"><span class="sb-emblem"><img src="sb.png" alt="SB" class="sb-badge-img" /></span> <span class="marquee-highlight">FREE PACK EVERY €250 SPENT</span></span>
+          <span class="marquee-item"><span class="sb-emblem"><img src="sb.png" alt="SB" class="sb-badge-img" /></span> BUNDLE DEALS: <span class="marquee-highlight">10% OFF MULTI-ITEMS</span></span>
+          <span class="marquee-item"><span class="sb-emblem"><img src="sb.png" alt="SB" class="sb-badge-img" /></span> <span class="marquee-highlight">FREE GIFT WITH EVERY ORDER</span></span>
+          <span class="marquee-item"><span class="sb-emblem"><img src="sb.png" alt="SB" class="sb-badge-img" /></span> JOIN THE <span class="marquee-highlight">STRAW HAT CREW MEMBERSHIP</span></span>
         </div>
       </div>
     </div>
@@ -1247,6 +1262,43 @@
     const grid = document.getElementById("productGrid");
     const searchInput = document.getElementById("searchInput");
     const searchActionGroup = document.getElementById("searchActionGroup");
+
+    function initSeamlessMarquee() {
+      const track = document.getElementById("marqueeTrack");
+      const sourceGroup = document.getElementById("marqueeSourceGroup");
+      if (!track || !sourceGroup) return;
+
+      track.querySelectorAll(".marquee-clone").forEach(el => el.remove());
+      const unitWidth = sourceGroup.getBoundingClientRect().width;
+      if (!unitWidth) return;
+
+      const viewportWidth = window.innerWidth || 1280;
+      const neededCopies = Math.max(2, Math.ceil((viewportWidth * 2) / unitWidth) + 1);
+
+      for (let i = 1; i < neededCopies; i++) {
+        const clone = sourceGroup.cloneNode(true);
+        clone.removeAttribute("id");
+        clone.classList.add("marquee-clone");
+        clone.setAttribute("aria-hidden", "true");
+        track.appendChild(clone);
+      }
+
+      const pxPerSecond = 65;
+      const duration = Math.max(18, Math.round(unitWidth / pxPerSecond));
+      track.style.setProperty("--marquee-shift", unitWidth + "px");
+      track.style.setProperty("--marquee-duration", duration + "s");
+    }
+
+    window.addEventListener("load", () => {
+      initSeamlessMarquee();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(initSeamlessMarquee);
+      }
+    });
+    window.addEventListener("resize", () => {
+      clearTimeout(window._marqueeResizeTimer);
+      window._marqueeResizeTimer = setTimeout(initSeamlessMarquee, 120);
+    });
 
     function renderProducts() {
       const query = searchInput.value.toLowerCase().trim();
