@@ -23,6 +23,7 @@
       --green: #10b981;
       --marquee-shift: 1200px;
       --marquee-duration: 28s;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
@@ -201,6 +202,10 @@
       font-weight: 800;
       color: var(--gold-bright);
       line-height: 1;
+      transition: transform 0.25s var(--ease-smooth);
+    }
+    .cart-count-inline.bump {
+      transform: translateY(-2px);
     }
 
     /* Hero Banner */
@@ -298,7 +303,6 @@
       align-items: end;
     }
 
-    /* Uniform Visual Height & Gold Glow on Items */
     .showcase-slot {
       min-width: 0;
       background: transparent;
@@ -813,14 +817,41 @@
       animation: collectorSpin 0.42s linear infinite;
     }
 
-    /* Cart Drawer */
+    /* Smooth Cart Drawer & Step Animations */
+    @keyframes cartItemIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes stepTransitionIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
     .drawer-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(2, 2, 4, 0.85);
+      background: rgba(2, 2, 4, 0);
       z-index: 1000;
       justify-content: flex-end;
+      opacity: 0;
+      transition: opacity 0.28s var(--ease-smooth), background 0.28s var(--ease-smooth);
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      background: rgba(2, 2, 4, 0.82);
     }
     .drawer {
       background: var(--surface-solid);
@@ -832,7 +863,21 @@
       flex-direction: column;
       padding: 20px;
       overflow-y: auto;
+      transform: translateX(36px);
+      opacity: 0;
+      box-shadow: -18px 0 42px rgba(0, 0, 0, 0.72);
+      transition: transform 0.34s var(--ease-smooth), opacity 0.28s var(--ease-smooth);
+      will-change: transform, opacity;
     }
+    .drawer-backdrop.open .drawer {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .step-anim {
+      animation: stepTransitionIn 0.32s var(--ease-smooth) both;
+    }
+
     .drawer-header {
       display: flex;
       justify-content: space-between;
@@ -848,8 +893,12 @@
       color: var(--text-muted);
       font-size: 1.6rem;
       cursor: pointer;
+      transition: color 0.18s ease, transform 0.2s var(--ease-smooth);
     }
-    .close-x:hover { color: var(--gold-bright); }
+    .close-x:hover {
+      color: var(--gold-bright);
+      transform: rotate(90deg);
+    }
     .cart-item {
       display: flex;
       justify-content: space-between;
@@ -860,6 +909,11 @@
       border-radius: 10px;
       padding: 10px 12px;
       margin-bottom: 10px;
+      animation: cartItemIn 0.28s var(--ease-smooth) both;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .cart-item:hover {
+      border-color: rgba(250, 204, 21, 0.28);
     }
     .cart-item-title { font-size: 0.9rem; font-weight: 700; color: #ffffff; }
     .cart-item-meta { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
@@ -882,10 +936,12 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      transition: border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
     }
     .qty-step-btn:hover:not(:disabled) {
       border-color: var(--gold-bright);
       color: var(--gold-bright);
+      transform: translateY(-1px);
     }
     .qty-step-btn:disabled {
       opacity: 0.35;
@@ -908,6 +964,11 @@
       font-size: 0.76rem;
       font-weight: 700;
       margin-left: 4px;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .remove-btn:hover {
+      border-color: var(--crimson);
+      background: rgba(225, 29, 72, 0.12);
     }
 
     .drawer-section-title {
@@ -915,7 +976,7 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.6px;
-      color: var(--gold-bright);
+      color: #ffffff;
       margin: 14px 0 10px;
     }
 
@@ -929,10 +990,12 @@
       padding: 9px 11px;
       border-radius: 8px;
       font-size: 0.88rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .form-group input:focus, .form-group select:focus {
       outline: none;
       border-color: var(--gold-bright);
+      box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.12);
     }
 
     .address-row-split {
@@ -952,49 +1015,54 @@
       margin-bottom: 0;
     }
 
-    /* Payment Method Cards with Uploaded Brand Icons */
+    /* Payment Method Icons — No Outline, Smooth Enlarge on Hover */
     .payment-options {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 6px;
+      gap: 12px;
+      margin: 10px 0 14px;
+      align-items: center;
     }
     .pay-option {
-      background: var(--bg);
-      border: 1.5px solid var(--border);
+      background: transparent;
+      border: none;
+      outline: none;
+      box-shadow: none;
       color: #ffffff;
-      border-radius: 10px;
-      padding: 10px 8px;
+      padding: 6px 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       cursor: pointer;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 800;
-      transition: border-color 0.2s, background 0.2s, transform 0.18s, box-shadow 0.2s;
+      opacity: 0.78;
+      transform: scale(1);
+      transition: transform 0.24s var(--ease-smooth), opacity 0.22s ease, color 0.2s ease;
     }
     .pay-option:hover {
-      border-color: rgba(250, 204, 21, 0.55);
-      transform: translateY(-1px);
+      opacity: 1;
+      transform: scale(1.08);
+      color: #ffffff;
     }
     .pay-option.active {
-      border-color: var(--gold-bright);
-      background: rgba(250, 204, 21, 0.14);
-      color: var(--gold-bright);
-      box-shadow: 0 0 14px rgba(250, 204, 21, 0.22);
+      opacity: 1;
+      transform: scale(1.06);
+      color: #ffffff;
     }
     .pay-brand-icon {
       width: 100%;
-      height: 44px;
-      border-radius: 8px;
-      background: #ffffff;
-      padding: 4px 6px;
+      height: 46px;
+      border: none;
+      outline: none;
+      box-shadow: none;
+      background: transparent;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
+      overflow: visible;
       flex-shrink: 0;
     }
     .pay-brand-icon img {
@@ -1004,6 +1072,9 @@
       height: auto;
       object-fit: contain;
       display: block;
+      border: none;
+      outline: none;
+      box-shadow: none;
     }
 
     .customs-notice {
@@ -1054,16 +1125,24 @@
       font-size: 0.95rem;
       font-weight: 800;
       cursor: pointer;
+      transition: transform 0.18s var(--ease-smooth), box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .submit-btn:hover {
+      transform: translateY(-1px) scale(1.01);
+      box-shadow: 0 8px 20px rgba(250, 204, 21, 0.28);
+      filter: brightness(1.04);
     }
 
     .order-box {
       background: var(--bg);
-      border: 1px solid var(--gold);
+      border: 1px solid var(--border);
       border-radius: 10px;
       padding: 16px;
       margin-top: 8px;
     }
-    .order-box h3 { color: var(--gold-bright); font-size: 1.05rem; margin-bottom: 6px; }
+    .order-box h3 { color: #ffffff; font-size: 1.05rem; margin-bottom: 6px; }
+    .payment-step-heading { color: #ffffff; font-size: 0.92rem; font-weight: 800; margin-bottom: 4px; }
+    .payment-step-sub { font-size: 0.83rem; color: var(--text-muted); margin-bottom: 8px; }
     .pay-instructions {
       background: var(--surface-2);
       border-radius: 8px;
@@ -1071,22 +1150,60 @@
       font-size: 0.84rem;
       margin: 10px 0 14px;
       white-space: pre-line;
+      color: #ffffff;
     }
     .pay-instructions a {
-      color: var(--gold-bright);
+      color: #ffffff;
       font-weight: 700;
       text-decoration: underline;
     }
+    .pay-instructions a:hover {
+      color: var(--gold-bright);
+    }
+    .paid-note {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      margin-bottom: 4px;
+    }
+    .success-banner {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 12px;
+      color: #ffffff;
+      animation: stepTransitionIn 0.35s var(--ease-smooth) both;
+    }
+    .success-banner h4 {
+      color: var(--green);
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .success-banner p {
+      font-size: 0.83rem;
+      color: #e5e7eb;
+      line-height: 1.45;
+    }
+
     .action-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
     .btn-email {
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #050507;
+      background: var(--surface-2);
+      color: #ffffff;
+      border: 1px solid var(--border);
       text-decoration: none;
       text-align: center;
       padding: 10px;
       border-radius: 8px;
-      font-weight: 800;
-      font-size: 0.88rem;
+      font-weight: 700;
+      font-size: 0.86rem;
+      transition: transform 0.18s var(--ease-smooth), border-color 0.2s ease, color 0.2s ease;
+    }
+    .btn-email:hover {
+      transform: translateY(-1px);
+      border-color: #ffffff;
+      color: #ffffff;
     }
     .btn-secondary {
       background: var(--surface-2);
@@ -1097,10 +1214,12 @@
       cursor: pointer;
       font-size: 0.85rem;
       font-weight: 700;
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.18s var(--ease-smooth);
     }
     .btn-secondary:hover {
-      border-color: var(--gold-bright);
-      color: var(--gold-bright);
+      border-color: #ffffff;
+      color: #ffffff;
+      transform: translateY(-1px);
     }
 
     .modal-overlay {
@@ -1164,6 +1283,10 @@
     @media (prefers-reduced-motion: reduce) {
       .marquee-track { animation: none; }
       .collector-btn.adding::after { animation: none; }
+      .drawer-backdrop, .drawer, .cart-item, .step-anim, .pay-option, .success-banner {
+        animation: none !important;
+        transition: none !important;
+      }
     }
 
     @media (max-width: 1260px) {
@@ -1372,12 +1495,17 @@
         <div class="drawer-section-title">Order Details</div>
 
         <div class="form-group">
-          <label for="shippingZone">Shipping Region (GR €3 • EU €25 • US/World €40)</label>
+          <label for="shippingZone">Shipping (Ελλάδα • Ευρώπη &amp; Αμερική — ΕΛΤΑ)</label>
           <select id="shippingZone">
-            <option value="greece">Greece (€3.00)</option>
-            <option value="europe">Europe (€25.00)</option>
-            <option value="america">America — USA / Canada (€40.00)</option>
-            <option value="world">Rest of World (€40.00)</option>
+            <optgroup label="Ελλάδα">
+              <option value="gr_boxnow_small">Ελλάδα — Box Now Μικρά (€4.00)</option>
+              <option value="gr_boxnow_large">Ελλάδα — Box Now Μεγάλα (€12.00)</option>
+              <option value="gr_elta_tracked">Ελλάδα — ΕΛΤΑ Standard Shipping με Tracking (€12.00)</option>
+            </optgroup>
+            <optgroup label="Ευρώπη &amp; Αμερική (Μόνο ΕΛΤΑ — Tracking)">
+              <option value="eu_elta_tracked">Ευρώπη — ΕΛΤΑ Standard International Shipping με Tracking (€25.00)</option>
+              <option value="us_elta_tracked">Αμερική — ΕΛΤΑ Standard International Shipping με Tracking (€40.00)</option>
+            </optgroup>
           </select>
         </div>
 
@@ -1430,7 +1558,7 @@
 
         <div class="customs-notice">
           <strong>Please Note — International Buyers (Customs &amp; Import Duties):</strong>
-          Import duties, customs taxes, VAT, and clearance fees are not included in the item price or shipping cost. These charges are the buyer's responsibility — please check with your country's customs office prior to ordering.
+          International orders ship via ΕΛΤΑ Standard International Shipping with tracking. Import duties, customs taxes, VAT, and clearance fees are not included in the item price or shipping cost and are the buyer's responsibility.
         </div>
 
         <div class="summary-box">
@@ -1440,15 +1568,16 @@
           <div class="summary-total"><span>Total to Pay:</span><span id="totalText">€0.00</span></div>
         </div>
 
-        <button type="button" class="submit-btn" id="submitOrderBtn">Submit Order &amp; Get Payment Details</button>
+        <button type="button" class="submit-btn" id="goToPaymentBtn">Payment Details</button>
       </div>
 
-      <!-- Step 2: Payment Method & Payment Details (Shown after Submit Order) -->
+      <!-- Step 2: Payment Details & Final Submit Order -->
       <div id="paymentStep" style="display: none;">
-        <div class="order-box">
-          <h3>Order Submitted — Select Payment Method</h3>
-          <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 10px;">
-            Choose how you want to pay and view the payment details below:
+        <div class="order-box" id="paymentActivePanel">
+          <h3>Payment Details</h3>
+          <div class="payment-step-heading">Select Payment Method</div>
+          <p class="payment-step-sub">
+            Send the total amount using one of the options below, then press Submit Order.
           </p>
 
           <div class="payment-options">
@@ -1476,10 +1605,26 @@
 
           <div class="pay-instructions" id="paymentDetailsBox"></div>
 
+          <p class="paid-note">
+            Once you have sent the payment, click Submit Order below to finalize your order and send the confirmation email.
+          </p>
+
+          <button type="button" class="submit-btn" id="finalSubmitOrderBtn">Submit Order</button>
+
           <div class="action-stack">
-            <a class="btn-email" id="sendOrderMailLink" href="#">✉ Send Order via Email</a>
             <button type="button" class="btn-secondary" id="copyOrderBtn">📋 Copy Order Text</button>
-            <button type="button" class="btn-secondary" id="backToOrderDetailsBtn">← Edit Order Details</button>
+            <button type="button" class="btn-secondary" id="backToOrderDetailsBtn">← Back to Order Details</button>
+          </div>
+        </div>
+
+        <div class="success-banner" id="orderSuccessBox" style="display: none;">
+          <h4>Order has been successfully placed</h4>
+          <p id="orderSuccessMessage">
+            Your order has been placed and your order summary email has been prepared with a copy to your email address.
+          </p>
+          <div class="action-stack">
+            <a class="btn-email" id="sendOrderMailLink" href="#">✉ Open / Resend Order Email</a>
+            <button type="button" class="btn-secondary" id="startNewOrderBtn">Continue Shopping</button>
           </div>
         </div>
       </div>
@@ -1570,10 +1715,11 @@
       heroBackgroundUrl: "background.jpg",
       freeShippingThreshold: 1000.00,
       shippingRates: {
-        greece: 3.00,
-        europe: 25.00,
-        america: 40.00,
-        world: 40.00
+        gr_boxnow_small: 4.00,
+        gr_boxnow_large: 12.00,
+        gr_elta_tracked: 12.00,
+        eu_elta_tracked: 25.00,
+        us_elta_tracked: 40.00
       },
       paymentDetails: {
         Revolut: 'Revolut Tag: @strawhatblue\nDirect Link: <a href="https://revolut.me/strawhatblue" target="_blank" rel="noopener noreferrer">https://revolut.me/strawhatblue</a>',
@@ -1592,7 +1738,7 @@
         price: 10.00,
         stock: 4,
         image: "one-piece-singles.png",
-        description: "Sample listing to test collector +/- controls, order details, and payment flow.",
+        description: "Sample listing to test collector +/- controls, shipping options, and payment flow.",
         sold: false
       }
     ];
@@ -1604,7 +1750,10 @@
     let lastOrderText = "";
     let lastOrderTotal = 0;
     let lastOrderName = "";
+    let lastOrderEmail = "";
     let checkoutStep = "details"; // "details" | "payment"
+    let orderCompleted = false;
+    let drawerCloseTimer = null;
 
     const grid = document.getElementById("productGrid");
     const searchInput = document.getElementById("searchInput");
@@ -1941,14 +2090,15 @@
       } else {
         cart.push({ ...product, qty: 1 });
       }
+      orderCompleted = false;
       if (checkoutStep === "payment") {
         checkoutStep = "details";
       }
-      updateCartBadge();
+      updateCartBadge(true);
       renderProducts();
       if (openDrawerAfter) {
         openCart();
-      } else if (document.getElementById("cartDrawer").style.display === "flex") {
+      } else if (document.getElementById("cartDrawer").classList.contains("open")) {
         renderCartDrawer();
       }
     }
@@ -1967,10 +2117,11 @@
       if (nextQty <= maxStock) {
         item.qty = nextQty;
       }
+      orderCompleted = false;
       if (checkoutStep === "payment") {
         checkoutStep = "details";
       }
-      updateCartBadge();
+      updateCartBadge(true);
       renderProducts();
       renderCartDrawer();
     }
@@ -1979,25 +2130,48 @@
       cart = cart.filter(c => c.id !== id);
       if (!cart.length) {
         checkoutStep = "details";
+        orderCompleted = false;
       }
-      updateCartBadge();
+      updateCartBadge(false);
       renderProducts();
       renderCartDrawer();
     }
 
-    function updateCartBadge() {
+    function updateCartBadge(animate = false) {
       const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
-      document.getElementById("cartCount").textContent = String(totalItems);
+      const el = document.getElementById("cartCount");
+      el.textContent = String(totalItems);
+      if (animate) {
+        el.classList.add("bump");
+        setTimeout(() => el.classList.remove("bump"), 240);
+      }
     }
 
     function openCart() {
+      const backdrop = document.getElementById("cartDrawer");
+      if (drawerCloseTimer) {
+        clearTimeout(drawerCloseTimer);
+        drawerCloseTimer = null;
+      }
       loadProfileIntoForms();
       renderCartDrawer();
-      document.getElementById("cartDrawer").style.display = "flex";
+      backdrop.style.display = "flex";
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          backdrop.classList.add("open");
+        });
+      });
     }
 
     function closeCart() {
-      document.getElementById("cartDrawer").style.display = "none";
+      const backdrop = document.getElementById("cartDrawer");
+      backdrop.classList.remove("open");
+      if (drawerCloseTimer) clearTimeout(drawerCloseTimer);
+      drawerCloseTimer = setTimeout(() => {
+        if (!backdrop.classList.contains("open")) {
+          backdrop.style.display = "none";
+        }
+      }, 320);
     }
 
     document.getElementById("openCartBtn").addEventListener("click", openCart);
@@ -2005,6 +2179,12 @@
     document.getElementById("cartDrawer").addEventListener("click", e => {
       if (e.target === e.currentTarget) closeCart();
     });
+
+    function animateStepContainer(el) {
+      el.classList.remove("step-anim");
+      void el.offsetWidth;
+      el.classList.add("step-anim");
+    }
 
     function renderCartDrawer() {
       const container = document.getElementById("cartItemsContainer");
@@ -2081,12 +2261,22 @@
       if (checkoutStep === "payment") {
         detailsStep.style.display = "none";
         paymentStep.style.display = "block";
+        animateStepContainer(paymentStep);
         updatePaymentStepUI();
       } else {
+        const wasHidden = detailsStep.style.display === "none";
         detailsStep.style.display = "block";
         paymentStep.style.display = "none";
+        if (wasHidden) animateStepContainer(detailsStep);
         updateSummary();
       }
+    }
+
+    function buildMailtoHref(orderText) {
+      const mailSubject = encodeURIComponent("StrawHatMart Order - " + lastOrderName + " (€" + lastOrderTotal.toFixed(2) + ")");
+      const mailBody = encodeURIComponent(orderText);
+      const ccParam = lastOrderEmail ? "&cc=" + encodeURIComponent(lastOrderEmail) : "";
+      return "mailto:" + STORE_CONFIG.email + "?subject=" + mailSubject + ccParam + "&body=" + mailBody;
     }
 
     function updatePaymentStepUI() {
@@ -2100,10 +2290,21 @@
         "\n<strong>Total to Send: €" + lastOrderTotal.toFixed(2) + "</strong>";
 
       const updatedOrderText = lastOrderText.replace(/Payment Method: .*\n/, "Payment Method: " + selectedPayment + "\n");
-      const mailSubject = encodeURIComponent("StrawHatMart Order - " + lastOrderName + " (€" + lastOrderTotal.toFixed(2) + ")");
-      const mailBody = encodeURIComponent(updatedOrderText);
-      document.getElementById("sendOrderMailLink").href =
-        "mailto:" + STORE_CONFIG.email + "?subject=" + mailSubject + "&body=" + mailBody;
+      document.getElementById("sendOrderMailLink").href = buildMailtoHref(updatedOrderText);
+
+      const activePanel = document.getElementById("paymentActivePanel");
+      const successBox = document.getElementById("orderSuccessBox");
+      if (orderCompleted) {
+        activePanel.style.display = "none";
+        successBox.style.display = "block";
+        document.getElementById("orderSuccessMessage").textContent =
+          "Order has been successfully placed. A confirmation email has been prepared for " +
+          STORE_CONFIG.email +
+          (lastOrderEmail ? " with a copy to " + lastOrderEmail + "." : ".");
+      } else {
+        activePanel.style.display = "block";
+        successBox.style.display = "none";
+      }
     }
 
     document.querySelectorAll(".pay-option").forEach(opt => {
@@ -2116,7 +2317,7 @@
     function calculateShipping(subtotal, zone) {
       if (!cart.length) return 0;
       if (subtotal > STORE_CONFIG.freeShippingThreshold) return 0;
-      return STORE_CONFIG.shippingRates[zone];
+      return STORE_CONFIG.shippingRates[zone] ?? 0;
     }
 
     function updateSummary() {
@@ -2140,7 +2341,7 @@
 
     document.getElementById("shippingZone").addEventListener("change", updateSummary);
 
-    function submitOrderDetails() {
+    function preparePaymentDetails() {
       const name = document.getElementById("custName").value.trim();
       const email = document.getElementById("custEmail").value.trim();
       const phone = document.getElementById("custPhone").value.trim();
@@ -2165,13 +2366,14 @@
 
       const itemsList = cart.map(i => "- " + i.title + " (" + i.grade + ") x" + i.qty + " = €" + (i.price * i.qty).toFixed(2)).join("\n");
       lastOrderName = name;
+      lastOrderEmail = email;
       lastOrderTotal = total;
       lastOrderText =
         "NEW ORDER - StrawHatMart\n" +
         "Customer: " + name + "\n" +
         "Email: " + email + "\n" +
         "Phone: " + phone + "\n" +
-        "Shipping Zone: " + zoneLabel + "\n" +
+        "Shipping Method: " + zoneLabel + "\n" +
         "Shipping Address: " + fullAddress + "\n" +
         "Payment Method: " + selectedPayment + "\n" +
         "Promo Code: " + (promo || "None") + "\n\n" +
@@ -2180,13 +2382,58 @@
         "Shipping: " + (shipping === 0 ? "FREE (€0.00)" : "€" + shipping.toFixed(2)) + "\n" +
         "TOTAL: €" + total.toFixed(2);
 
+      orderCompleted = false;
       checkoutStep = "payment";
       renderCartDrawer();
     }
 
-    document.getElementById("submitOrderBtn").addEventListener("click", submitOrderDetails);
+    document.getElementById("goToPaymentBtn").addEventListener("click", preparePaymentDetails);
+
+    document.getElementById("finalSubmitOrderBtn").addEventListener("click", () => {
+      const updatedOrderText = lastOrderText.replace(/Payment Method: .*\n/, "Payment Method: " + selectedPayment + "\n");
+      const mailHref = buildMailtoHref(updatedOrderText);
+
+      // Deduct ordered quantities from stock and clear cart
+      cart.forEach(cartItem => {
+        const prod = PRODUCTS.find(p => p.id === cartItem.id);
+        if (prod && typeof prod.stock === "number") {
+          prod.stock = Math.max(0, prod.stock - cartItem.qty);
+          if (prod.stock === 0) prod.sold = true;
+        }
+      });
+      cart = [];
+      updateCartBadge(false);
+      renderProducts();
+
+      orderCompleted = true;
+      checkoutStep = "payment";
+
+      const container = document.getElementById("cartItemsContainer");
+      const detailsStep = document.getElementById("orderDetailsStep");
+      const paymentStep = document.getElementById("paymentStep");
+      container.innerHTML = "";
+      detailsStep.style.display = "none";
+      paymentStep.style.display = "block";
+      animateStepContainer(paymentStep);
+      updatePaymentStepUI();
+
+      // Trigger email client with order details (and copy to customer email)
+      const tempLink = document.createElement("a");
+      tempLink.href = mailHref;
+      tempLink.style.display = "none";
+      document.body.appendChild(tempLink);
+      tempLink.click();
+      document.body.removeChild(tempLink);
+    });
+
+    document.getElementById("startNewOrderBtn").addEventListener("click", () => {
+      orderCompleted = false;
+      checkoutStep = "details";
+      closeCart();
+    });
 
     document.getElementById("backToOrderDetailsBtn").addEventListener("click", () => {
+      orderCompleted = false;
       checkoutStep = "details";
       renderCartDrawer();
     });
