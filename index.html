@@ -1721,7 +1721,7 @@
         PayPal: ""
       },
       paymentDetails: {
-        Revolut: 'Revolut Tag: @strawhatblue\nDirect Link: <a href="https://revolut.me/strawhatblue" target="_blank" rel="noopener noreferrer">https://revolut.me/strawhatblue</a>',
+        Revolut: 'Direct Link: <a href="https://revolut.me/strawhatblue" target="_blank" rel="noopener noreferrer">https://revolut.me/strawhatblue</a>',
         IRIS: "IRIS / Bank Transfer: Add your IBAN / IRIS details here",
         PayPal: "PayPal: Add your PayPal email or link here"
       }
@@ -2283,10 +2283,10 @@
         o.classList.toggle("active", o.dataset.pay === selectedPayment);
       });
 
+      const extraInfo = STORE_CONFIG.paymentDetails[selectedPayment] || "";
       document.getElementById("paymentDetailsBox").innerHTML =
-        "<strong>" + selectedPayment + " Details:</strong>\n" +
-        STORE_CONFIG.paymentDetails[selectedPayment] +
-        "\n<strong>Total to Send: €" + lastOrderTotal.toFixed(2) + "</strong>";
+        (extraInfo ? extraInfo + "\n" : "") +
+        "<strong>Total to Send: €" + lastOrderTotal.toFixed(2) + "</strong>";
 
       const updatedOrderText = lastOrderText.replace(/Payment Method: .*\n/, "Payment Method: " + selectedPayment + "\n");
       document.getElementById("sendOrderMailLink").href = buildMailtoHref(updatedOrderText);
