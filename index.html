@@ -7,19 +7,18 @@
   <link rel="icon" type="image/png" href="StrawHatMart-icon-Photoroom.png" />
   <style>
     :root {
-      --bg: #040812;
-      --surface: rgba(8, 18, 40, 0.88);
-      --surface-solid: #09142c;
-      --surface-2: #11244d;
-      --border: rgba(96, 165, 250, 0.18);
+      --bg: #040406;
+      --surface: rgba(12, 12, 16, 0.9);
+      --surface-solid: #0b0b0e;
+      --surface-2: #16161c;
+      --border: rgba(255, 255, 255, 0.14);
       --gold-border: rgba(250, 204, 21, 0.34);
       --gold-outline-subtle: rgba(250, 204, 21, 0.42);
-      --gold-outline-hover: rgba(250, 204, 21, 0.72);
-      --text: #f8fafc;
-      --text-muted: #a8bddc;
+      --gold-outline-hover: rgba(250, 204, 21, 0.78);
+      --text: #ffffff;
+      --text-muted: #b8bcc6;
       --gold: #eab308;
       --gold-bright: #facc15;
-      --cyan: #38bdf8;
       --crimson: #e11d48;
       --green: #10b981;
     }
@@ -35,9 +34,9 @@
 
     body {
       background:
-        radial-gradient(circle at 18% 12%, rgba(234, 179, 8, 0.08), transparent 40%),
-        radial-gradient(circle at 82% 20%, rgba(56, 189, 248, 0.08), transparent 42%),
-        linear-gradient(180deg, #050c1d 0%, #040812 55%, #03060e 100%);
+        radial-gradient(circle at 18% 12%, rgba(250, 204, 21, 0.06), transparent 40%),
+        radial-gradient(circle at 82% 20%, rgba(255, 255, 255, 0.04), transparent 42%),
+        linear-gradient(180deg, #070709 0%, #040406 55%, #020203 100%);
       color: var(--text);
       line-height: 1.5;
       min-height: 100vh;
@@ -47,13 +46,13 @@
 
     /* Static Top Utility Bar */
     .top-utility {
-      background: #030712;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      background: #020203;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
       padding: 8px 28px;
       font-size: 0.82rem;
       font-weight: 700;
       letter-spacing: 0.5px;
-      color: #dbeafe;
+      color: #ffffff;
       min-height: 34px;
     }
     .top-utility-inner {
@@ -66,9 +65,9 @@
     /* Single-Row Header */
     header {
       padding: 12px 28px;
-      background: rgba(6, 15, 34, 0.92);
+      background: rgba(5, 5, 7, 0.94);
       backdrop-filter: blur(8px);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
       position: sticky;
       top: 0;
       z-index: 95;
@@ -107,7 +106,7 @@
     .nav-btn {
       background: none;
       border: none;
-      color: #e2e8f0;
+      color: #ffffff;
       font-size: 0.84rem;
       font-weight: 800;
       letter-spacing: 0.5px;
@@ -115,11 +114,18 @@
       cursor: pointer;
       padding: 6px 4px;
       white-space: nowrap;
-      transition: color 0.2s;
+      transition: color 0.2s, text-shadow 0.2s;
     }
-    .nav-btn:hover, .nav-btn.active { color: var(--gold-bright); }
+    .nav-btn:hover {
+      color: var(--gold-bright);
+      text-shadow: 0 0 12px rgba(250, 204, 21, 0.35);
+    }
+    .nav-btn.active {
+      color: var(--gold-bright);
+      text-shadow: 0 0 14px rgba(250, 204, 21, 0.45);
+    }
 
-    /* Minimal Outline Icons matching reference */
+    /* Minimal Outline Icons */
     .header-right {
       display: flex;
       align-items: center;
@@ -139,7 +145,7 @@
       outline: none;
       padding: 4px;
       cursor: pointer;
-      color: #f8fafc;
+      color: #ffffff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -168,7 +174,7 @@
       border: none;
       border-bottom: 1.5px solid transparent;
       background: transparent;
-      color: var(--text);
+      color: #ffffff;
       font-size: 0.88rem;
       transition: width 0.22s ease, opacity 0.2s ease, padding 0.22s ease, border-color 0.22s ease;
     }
@@ -178,7 +184,7 @@
       width: 170px;
       opacity: 1;
       padding: 4px 6px;
-      border-bottom-color: rgba(248, 250, 252, 0.45);
+      border-bottom-color: rgba(255, 255, 255, 0.45);
     }
     .header-search:focus {
       outline: none;
@@ -195,7 +201,7 @@
       line-height: 1;
     }
 
-    /* Hero Banner ONLY has the background image */
+    /* Hero Banner */
     .hero-vault {
       width: 100%;
       padding: 20px 24px 0;
@@ -210,9 +216,9 @@
       overflow: hidden;
       border: none;
       outline: none;
-      background-color: #061128;
+      background-color: #050507;
       background-image:
-        linear-gradient(90deg, rgba(4, 10, 24, 0.72) 0%, rgba(4, 10, 24, 0.18) 50%, rgba(4, 10, 24, 0.48) 100%),
+        linear-gradient(90deg, rgba(2, 2, 4, 0.78) 0%, rgba(2, 2, 4, 0.22) 50%, rgba(2, 2, 4, 0.52) 100%),
         url("background.jpg");
       background-position: center center;
       background-size: cover;
@@ -222,7 +228,7 @@
       align-items: center;
       gap: 14px;
       padding: 36px 20px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75);
     }
 
     .hero-left-clean {
@@ -241,7 +247,7 @@
       line-height: 1.08;
       text-transform: uppercase;
       letter-spacing: 1.5px;
-      color: var(--text);
+      color: #ffffff;
       font-weight: 900;
       border: none;
       outline: none;
@@ -249,12 +255,17 @@
     }
     .hero-subline span {
       display: block;
-      color: var(--gold-bright);
+      background: linear-gradient(180deg, #09090b 0%, #6b7280 55%, #d1d5db 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: none;
+      filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.9));
     }
     .shop-now-hero-btn {
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #050b18;
-      border: none;
+      background: #111115;
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
       outline: none;
       padding: 16px 36px;
       border-radius: 12px;
@@ -263,12 +274,15 @@
       letter-spacing: 1.5px;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
-      transition: transform 0.2s, filter 0.2s;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.75);
+      transition: transform 0.2s, background 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
     }
     .shop-now-hero-btn:hover {
       transform: translateY(-2px) scale(1.03);
-      filter: brightness(1.07);
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
+      color: #050507;
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 22px rgba(250, 204, 21, 0.45), 0 14px 32px rgba(0, 0, 0, 0.75);
     }
 
     .showcase-rack {
@@ -282,7 +296,7 @@
       align-items: end;
     }
 
-    /* Uniform Visual Height & Balanced Gold Product Glow Without Box Border */
+    /* Uniform Visual Height & Gold Glow on Items */
     .showcase-slot {
       min-width: 0;
       background: transparent;
@@ -338,14 +352,14 @@
       width: 100%;
       padding: 9px 10px;
       border-radius: 10px;
-      background: rgba(5, 11, 24, 0.92);
-      border: 1px solid rgba(250, 204, 21, 0.45);
-      box-shadow: 0 0 10px rgba(250, 204, 21, 0.12), 0 8px 18px rgba(0, 0, 0, 0.85);
+      background: rgba(8, 8, 11, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.85);
       font-size: 1.05rem;
       font-weight: 900;
       letter-spacing: 0.4px;
       text-transform: uppercase;
-      color: var(--gold-bright);
+      color: #ffffff;
       line-height: 1.2;
       text-align: center;
       outline: none;
@@ -353,10 +367,10 @@
       transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
     }
     .showcase-slot:hover .showcase-name {
-      background: rgba(11, 22, 48, 0.98);
-      border-color: rgba(250, 204, 21, 0.78);
-      color: #fef08a;
-      box-shadow: 0 0 15px rgba(250, 204, 21, 0.25), 0 10px 22px rgba(0, 0, 0, 0.9);
+      background: rgba(18, 16, 8, 0.98);
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+      box-shadow: 0 0 16px rgba(250, 204, 21, 0.32), 0 10px 22px rgba(0, 0, 0, 0.9);
     }
 
     /* Full-Width Marquee */
@@ -368,7 +382,7 @@
     }
     .marquee-box {
       width: 100%;
-      background: rgba(8, 18, 40, 0.82);
+      background: rgba(10, 10, 14, 0.9);
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
       overflow: hidden;
@@ -389,7 +403,7 @@
       font-weight: 800;
       letter-spacing: 0.8px;
       text-transform: uppercase;
-      color: #f8fafc;
+      color: #ffffff;
     }
     .marquee-item {
       display: inline-flex;
@@ -428,11 +442,9 @@
       min-width: 0;
       height: 180px;
       border-radius: 14px;
-      border: 1px solid rgba(250, 204, 21, 0.28);
-      background:
-        radial-gradient(circle at 80% 50%, rgba(250, 204, 21, 0.08), transparent 64%),
-        rgba(8, 18, 40, 0.86);
-      box-shadow: 0 0 12px rgba(250, 204, 21, 0.09), inset 0 0 10px rgba(250, 204, 21, 0.03), 0 10px 24px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(10, 10, 14, 0.92);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
       padding: 12px 14px 12px 22px;
       display: flex;
       justify-content: space-between;
@@ -445,10 +457,10 @@
     .cat-banner-card:hover {
       transform: translateY(-3px);
       background:
-        radial-gradient(circle at 80% 50%, rgba(250, 204, 21, 0.13), transparent 66%),
-        rgba(12, 29, 66, 0.96);
-      border-color: rgba(250, 204, 21, 0.52);
-      box-shadow: 0 0 18px rgba(250, 204, 21, 0.18), inset 0 0 12px rgba(250, 204, 21, 0.05), 0 14px 28px rgba(0, 0, 0, 0.65);
+        radial-gradient(circle at 80% 50%, rgba(250, 204, 21, 0.1), transparent 66%),
+        rgba(14, 14, 19, 0.98);
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.22), 0 14px 28px rgba(0, 0, 0, 0.75);
     }
     .cat-banner-text {
       position: relative;
@@ -458,18 +470,31 @@
     .cat-banner-card h3 {
       font-size: 1.32rem;
       font-weight: 900;
-      color: var(--text);
+      color: #ffffff;
       line-height: 1.15;
+      transition: color 0.2s;
     }
-    .cat-banner-card h3 span { color: var(--gold-bright); display: block; font-size: 0.86rem; margin-top: 4px; }
+    .cat-banner-card h3 span {
+      color: var(--text-muted);
+      display: block;
+      font-size: 0.86rem;
+      margin-top: 4px;
+      transition: color 0.2s;
+    }
     .cat-banner-cta {
       margin-top: 12px;
       display: inline-block;
-      color: var(--gold-bright);
+      color: #ffffff;
       font-size: 0.82rem;
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.6px;
+      transition: color 0.2s;
+    }
+    .cat-banner-card:hover h3,
+    .cat-banner-card:hover h3 span,
+    .cat-banner-card:hover .cat-banner-cta {
+      color: var(--gold-bright);
     }
     .cat-banner-media-wrap {
       width: 165px;
@@ -538,21 +563,27 @@
     }
     .filters { display: flex; gap: 8px; flex-wrap: wrap; }
     .filter-btn {
-      background: rgba(8, 18, 40, 0.85);
-      color: var(--text);
+      background: rgba(10, 10, 14, 0.92);
+      color: #ffffff;
       border: 1px solid var(--border);
       padding: 8px 14px;
       border-radius: 9px;
       cursor: pointer;
       font-size: 0.86rem;
       font-weight: 700;
+      transition: border-color 0.2s, color 0.2s, background 0.2s, box-shadow 0.2s;
     }
-    .filter-btn:hover { border-color: var(--gold); color: var(--gold-bright); }
+    .filter-btn:hover {
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.22);
+    }
     .filter-btn.active {
       background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #050b18;
+      color: #050507;
       border-color: var(--gold-bright);
       font-weight: 900;
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.35);
     }
 
     .grid {
@@ -562,24 +593,24 @@
     }
     .card {
       background: var(--surface);
-      border: 1px solid var(--gold-outline-subtle);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 14px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 0 14px rgba(250, 204, 21, 0.11), inset 0 0 10px rgba(250, 204, 21, 0.04), 0 10px 24px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
       transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
       position: relative;
     }
     .card:hover {
       transform: translateY(-3px);
       border-color: var(--gold-outline-hover);
-      box-shadow: 0 0 20px rgba(250, 204, 21, 0.22), inset 0 0 14px rgba(250, 204, 21, 0.07), 0 14px 28px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 0 20px rgba(250, 204, 21, 0.22), 0 14px 28px rgba(0, 0, 0, 0.75);
     }
     .card-img-wrap {
       background:
         radial-gradient(circle at 50% 50%, rgba(250, 204, 21, 0.1), transparent 72%),
-        rgba(4, 9, 23, 0.72);
+        rgba(5, 5, 8, 0.85);
       height: 270px;
       display: flex;
       align-items: center;
@@ -608,18 +639,18 @@
       font-weight: 800;
       text-transform: uppercase;
     }
-    .badge-grade { background: var(--gold); color: #050b18; }
+    .badge-grade { background: var(--gold); color: #050507; }
     .badge-sold { background: var(--crimson); color: #fff; right: 10px; left: auto; }
 
     .card-body { padding: 16px; display: flex; flex-direction: column; flex-grow: 1; }
     .card-cat {
       font-size: 0.72rem;
-      color: var(--cyan);
+      color: var(--gold-bright);
       text-transform: uppercase;
       font-weight: 800;
       letter-spacing: 0.5px;
     }
-    .card-title { font-size: 1.02rem; font-weight: 700; margin: 4px 0; }
+    .card-title { font-size: 1.02rem; font-weight: 700; margin: 4px 0; color: #ffffff; }
     .card-desc { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 14px; flex-grow: 1; }
     .card-footer {
       display: flex;
@@ -627,13 +658,13 @@
       align-items: center;
       gap: 8px;
       padding-top: 12px;
-      border-top: 1px solid rgba(250, 204, 21, 0.16);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
     }
     .price { font-size: 1.18rem; font-weight: 800; color: var(--gold-bright); }
     .card-btns { display: flex; gap: 6px; align-items: center; }
     .ask-btn {
       background: transparent;
-      color: var(--text-muted);
+      color: #ffffff;
       border: 1px solid var(--border);
       padding: 7px 9px;
       border-radius: 8px;
@@ -641,10 +672,10 @@
       font-size: 0.78rem;
       font-weight: 600;
     }
-    .ask-btn:hover { border-color: var(--gold); color: var(--gold-bright); }
+    .ask-btn:hover { border-color: var(--gold-bright); color: var(--gold-bright); }
     .buy-btn {
       background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #050b18;
+      color: #050507;
       border: none;
       padding: 8px 13px;
       border-radius: 8px;
@@ -659,7 +690,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(3, 6, 14, 0.82);
+      background: rgba(2, 2, 4, 0.85);
       z-index: 1000;
       justify-content: flex-end;
     }
@@ -682,7 +713,7 @@
       padding-bottom: 14px;
       margin-bottom: 16px;
     }
-    .drawer-header h2 { color: var(--gold-bright); }
+    .drawer-header h2 { color: #ffffff; }
     .close-x {
       background: none;
       border: none;
@@ -690,6 +721,7 @@
       font-size: 1.6rem;
       cursor: pointer;
     }
+    .close-x:hover { color: var(--gold-bright); }
     .cart-item {
       display: flex;
       justify-content: space-between;
@@ -701,7 +733,7 @@
       padding: 10px 12px;
       margin-bottom: 10px;
     }
-    .cart-item-title { font-size: 0.9rem; font-weight: 700; }
+    .cart-item-title { font-size: 0.9rem; font-weight: 700; color: #ffffff; }
     .cart-item-meta { font-size: 0.78rem; color: var(--text-muted); }
     .remove-btn {
       background: none;
@@ -720,16 +752,21 @@
       width: 100%;
       background: var(--bg);
       border: 1px solid var(--border);
-      color: var(--text);
+      color: #ffffff;
       padding: 9px 11px;
       border-radius: 8px;
       font-size: 0.88rem;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--gold-bright);
     }
 
     .payment-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 4px; }
     .pay-option {
       background: var(--bg);
       border: 1px solid var(--border);
+      color: #ffffff;
       border-radius: 8px;
       padding: 9px 6px;
       text-align: center;
@@ -739,7 +776,7 @@
     }
     .pay-option.active {
       border-color: var(--gold-bright);
-      background: rgba(234, 179, 8, 0.15);
+      background: rgba(250, 204, 21, 0.14);
       color: var(--gold-bright);
     }
 
@@ -767,7 +804,7 @@
     .submit-btn {
       width: 100%;
       background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #050b18;
+      color: #050507;
       border: none;
       padding: 12px;
       border-radius: 8px;
@@ -795,7 +832,7 @@
     .action-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
     .btn-email {
       background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #050b18;
+      color: #050507;
       text-decoration: none;
       text-align: center;
       padding: 10px;
@@ -805,7 +842,7 @@
     }
     .btn-secondary {
       background: var(--surface-2);
-      color: var(--text);
+      color: #ffffff;
       border: 1px solid var(--border);
       padding: 9px 12px;
       border-radius: 8px;
@@ -818,7 +855,7 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(3, 6, 14, 0.84);
+      background: rgba(2, 2, 4, 0.86);
       justify-content: center;
       align-items: center;
       padding: 16px;
@@ -845,8 +882,8 @@
       padding: 24px 28px;
       color: var(--text-muted);
       font-size: 0.86rem;
-      background: #030712;
-      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      background: #020203;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
     .footer-inner {
       display: flex;
@@ -856,11 +893,12 @@
       gap: 10px;
     }
     .footer-contact-link {
-      color: var(--gold-bright);
+      color: #ffffff;
       text-decoration: none;
       font-weight: 700;
+      transition: color 0.2s;
     }
-    .footer-contact-link:hover { text-decoration: underline; }
+    .footer-contact-link:hover { color: var(--gold-bright); text-decoration: underline; }
 
     @media (max-width: 1260px) {
       .showcase-rack { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1127,7 +1165,7 @@
   <div class="modal-overlay" id="profileModal">
     <div class="modal">
       <button type="button" class="close-x" style="position:absolute; top:12px; right:16px;" id="closeProfileBtn">&times;</button>
-      <h2 style="color: var(--gold-bright);">User Profile</h2>
+      <h2 style="color: #ffffff;">User Profile</h2>
       <p style="color: var(--text-muted); font-size: 0.88rem; margin: 6px 0 14px;">
         Save your details for faster checkout on StrawHatMart.
       </p>
@@ -1150,7 +1188,7 @@
   <div class="modal-overlay" id="questionModal">
     <div class="modal">
       <button type="button" class="close-x" style="position:absolute; top:12px; right:16px;" id="closeQuestionBtn">&times;</button>
-      <h2 id="qTitle" style="color: var(--gold-bright);">Ask About: General Inquiry</h2>
+      <h2 id="qTitle" style="color: #ffffff;">Ask About: General Inquiry</h2>
       <p style="color: var(--text-muted); font-size: 0.88rem; margin: 6px 0 14px;">
         Send your message directly via Email.
       </p>
