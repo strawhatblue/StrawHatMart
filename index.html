@@ -663,46 +663,6 @@
     .badge-grade { background: var(--gold); color: #050507; }
     .badge-sold { background: var(--crimson); color: #fff; right: 10px; left: auto; }
 
-    /* Top-right Quick Add (+) Button on Card Border */
-    .card-plus-btn {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      z-index: 3;
-      min-width: 34px;
-      height: 34px;
-      padding: 0 10px;
-      border-radius: 9px;
-      background: rgba(11, 11, 14, 0.92);
-      border: 1.5px solid var(--gold-bright);
-      color: var(--gold-bright);
-      font-size: 1.05rem;
-      font-weight: 900;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.8);
-      transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    .card-plus-btn:hover {
-      background: var(--gold-bright);
-      color: #050507;
-      transform: scale(1.06);
-      box-shadow: 0 0 14px rgba(250, 204, 21, 0.45);
-    }
-    .card-plus-btn.in-cart {
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #050507;
-      font-size: 0.82rem;
-      padding: 0 11px;
-    }
-    .card-plus-btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
     .card-body { padding: 16px; display: flex; flex-direction: column; flex-grow: 1; }
     .card-top-meta {
       display: flex;
@@ -739,31 +699,119 @@
     }
     .card-title { font-size: 1.02rem; font-weight: 700; margin: 5px 0; color: #ffffff; }
     .card-desc { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 14px; flex-grow: 1; }
-    .card-footer {
+
+    /* Collector-style Footer: quantity: N bottom-left, - / + spinner bottom-right */
+    .card-footer-collector {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+      align-items: flex-end;
+      gap: 10px;
       padding-top: 12px;
       border-top: 1px solid rgba(255, 255, 255, 0.12);
+      min-height: 52px;
     }
-    .price { font-size: 1.2rem; font-weight: 800; color: var(--gold-bright); }
-    .buy-btn {
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #050507;
-      border: none;
-      padding: 8px 16px;
-      border-radius: 8px;
+    .card-left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .price {
+      font-size: 1.18rem;
       font-weight: 800;
+      color: var(--gold-bright);
+      line-height: 1.1;
+    }
+    .collector-qty-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      color: var(--text-muted);
+      line-height: 1.2;
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity 0.2s ease, max-height 0.2s ease, color 0.2s ease;
+    }
+    .collector-qty-label.visible {
+      opacity: 1;
+      max-height: 20px;
+      color: #d4d8e2;
+    }
+
+    .collector-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .collector-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-bright);
+      background: rgba(250, 204, 21, 0.12);
+      color: var(--gold-bright);
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      font-size: 0.86rem;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      position: relative;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
     }
-    .buy-btn:hover:not(:disabled) {
-      transform: translateY(-1px);
-      box-shadow: 0 0 12px rgba(250, 204, 21, 0.35);
+    .collector-btn:hover:not(:disabled) {
+      background: var(--gold-bright);
+      color: #050507;
+      transform: scale(1.06);
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.4);
     }
-    .buy-btn:disabled { background: var(--surface-2); color: var(--text-muted); cursor: not-allowed; }
+    .collector-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      border-color: rgba(255, 255, 255, 0.25);
+      color: var(--text-muted);
+      background: transparent;
+    }
+    .collector-minus-btn {
+      border-color: rgba(255, 255, 255, 0.34);
+      background: rgba(22, 22, 28, 0.9);
+      color: #ffffff;
+      opacity: 0;
+      transform: scale(0.82);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+    .collector-minus-btn.visible {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+    }
+    .collector-minus-btn:hover:not(:disabled) {
+      border-color: var(--crimson);
+      background: rgba(225, 29, 72, 0.18);
+      color: #ff6b86;
+    }
+
+    @keyframes collectorSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .collector-btn.adding {
+      color: transparent !important;
+      pointer-events: none;
+    }
+    .collector-btn.adding::after {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border: 2px solid transparent;
+      border-top-color: var(--gold-bright);
+      border-right-color: var(--gold-bright);
+      border-radius: 50%;
+      animation: collectorSpin 0.42s linear infinite;
+    }
 
     /* Cart Drawer */
     .drawer-backdrop {
@@ -862,6 +910,15 @@
       margin-left: 4px;
     }
 
+    .drawer-section-title {
+      font-size: 0.86rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--gold-bright);
+      margin: 14px 0 10px;
+    }
+
     .form-group { margin-bottom: 12px; }
     .form-group label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px; font-weight: 600; }
     .form-group input, .form-group select {
@@ -895,7 +952,7 @@
       margin-bottom: 0;
     }
 
-    /* Payment Method Cards with Brand Icons */
+    /* Payment Method Cards with Uploaded Brand Icons */
     .payment-options {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -907,7 +964,7 @@
       border: 1.5px solid var(--border);
       color: #ffffff;
       border-radius: 10px;
-      padding: 12px 8px;
+      padding: 10px 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -929,18 +986,23 @@
       box-shadow: 0 0 14px rgba(250, 204, 21, 0.22);
     }
     .pay-brand-icon {
-      width: 34px;
-      height: 34px;
+      width: 100%;
+      height: 44px;
       border-radius: 8px;
+      background: #ffffff;
+      padding: 4px 6px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       flex-shrink: 0;
     }
-    .pay-brand-icon svg {
-      width: 100%;
-      height: 100%;
+    .pay-brand-icon img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
       display: block;
     }
 
@@ -999,15 +1061,15 @@
       border: 1px solid var(--gold);
       border-radius: 10px;
       padding: 16px;
-      margin-top: 12px;
+      margin-top: 8px;
     }
-    .order-box h3 { color: var(--gold-bright); font-size: 1.05rem; margin-bottom: 8px; }
+    .order-box h3 { color: var(--gold-bright); font-size: 1.05rem; margin-bottom: 6px; }
     .pay-instructions {
       background: var(--surface-2);
       border-radius: 8px;
       padding: 10px;
       font-size: 0.84rem;
-      margin: 10px 0;
+      margin: 10px 0 14px;
       white-space: pre-line;
     }
     .pay-instructions a {
@@ -1035,6 +1097,10 @@
       cursor: pointer;
       font-size: 0.85rem;
       font-weight: 700;
+    }
+    .btn-secondary:hover {
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
     }
 
     .modal-overlay {
@@ -1097,6 +1163,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .marquee-track { animation: none; }
+      .collector-btn.adding::after { animation: none; }
     }
 
     @media (max-width: 1260px) {
@@ -1300,7 +1367,10 @@
 
       <div id="cartItemsContainer"></div>
 
-      <div id="checkoutSection" style="display: none;">
+      <!-- Step 1: Order Details -->
+      <div id="orderDetailsStep" style="display: none;">
+        <div class="drawer-section-title">Order Details</div>
+
         <div class="form-group">
           <label for="shippingZone">Shipping Region (GR €3 • EU €25 • US/World €40)</label>
           <select id="shippingZone">
@@ -1309,44 +1379,6 @@
             <option value="america">America — USA / Canada (€40.00)</option>
             <option value="world">Rest of World (€40.00)</option>
           </select>
-        </div>
-
-        <div class="form-group">
-          <label>Payment Method (Direct Transfer)</label>
-          <div class="payment-options">
-            <div class="pay-option active" data-pay="Revolut" title="Revolut">
-              <div class="pay-brand-icon">
-                <svg viewBox="0 0 40 40" aria-hidden="true">
-                  <rect width="40" height="40" rx="9" fill="#191C1F"/>
-                  <path d="M13 10h9.2c4.1 0 6.8 2.2 6.8 5.7 0 2.7-1.6 4.6-4.2 5.3L29.5 30h-4.7l-4.2-8.4h-3.4V30H13V10zm4.2 3.5v4.9h4.6c1.9 0 3.1-0.9 3.1-2.5 0-1.5-1.2-2.4-3.1-2.4h-4.6z" fill="#FFFFFF"/>
-                </svg>
-              </div>
-              <span>Revolut</span>
-            </div>
-
-            <div class="pay-option" data-pay="IRIS" title="IRIS Payments">
-              <div class="pay-brand-icon">
-                <svg viewBox="0 0 40 40" aria-hidden="true">
-                  <rect width="40" height="40" rx="9" fill="#0B2545"/>
-                  <circle cx="20" cy="14" r="3.2" fill="#38BDF8"/>
-                  <path d="M11 25.5c2.4-3.8 5.6-5.5 9-5.5s6.6 1.7 9 5.5" stroke="#38BDF8" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-                  <text x="20" y="34" text-anchor="middle" fill="#FFFFFF" font-size="7.5" font-weight="800" font-family="sans-serif">IRIS</text>
-                </svg>
-              </div>
-              <span>IRIS</span>
-            </div>
-
-            <div class="pay-option" data-pay="PayPal" title="PayPal">
-              <div class="pay-brand-icon">
-                <svg viewBox="0 0 40 40" aria-hidden="true">
-                  <rect width="40" height="40" rx="9" fill="#003087"/>
-                  <path d="M25.6 11.5c1.5 1 2.1 2.7 1.7 5.1-.6 3.7-3.1 5.6-6.9 5.6h-2.1l-1.2 7.3h-3.6l2.7-17h6.6c1.1 0 2.1.3 2.8 1z" fill="#0079C1"/>
-                  <path d="M22.8 9.5c1.5 1 2.1 2.7 1.7 5.1-.6 3.7-3.1 5.6-6.9 5.6h-2.1l-1.2 7.3h-3.6l2.7-17h6.6c1.1 0 2.1.3 2.8 1z" fill="#FFFFFF"/>
-                </svg>
-              </div>
-              <span>PayPal</span>
-            </div>
-          </div>
         </div>
 
         <div class="form-group">
@@ -1408,10 +1440,49 @@
           <div class="summary-total"><span>Total to Pay:</span><span id="totalText">€0.00</span></div>
         </div>
 
-        <button type="button" class="submit-btn" id="submitOrderBtn">Submit Order & Get Payment Details</button>
+        <button type="button" class="submit-btn" id="submitOrderBtn">Submit Order &amp; Get Payment Details</button>
       </div>
 
-      <div id="orderConfirmation" style="display: none;"></div>
+      <!-- Step 2: Payment Method & Payment Details (Shown after Submit Order) -->
+      <div id="paymentStep" style="display: none;">
+        <div class="order-box">
+          <h3>Order Submitted — Select Payment Method</h3>
+          <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 10px;">
+            Choose how you want to pay and view the payment details below:
+          </p>
+
+          <div class="payment-options">
+            <div class="pay-option active" data-pay="Revolut" title="Revolut">
+              <div class="pay-brand-icon">
+                <img src="revolut.png" alt="Revolut" />
+              </div>
+              <span>Revolut</span>
+            </div>
+
+            <div class="pay-option" data-pay="IRIS" title="IRIS Payments">
+              <div class="pay-brand-icon">
+                <img src="iris.png" alt="IRIS" />
+              </div>
+              <span>IRIS</span>
+            </div>
+
+            <div class="pay-option" data-pay="PayPal" title="PayPal">
+              <div class="pay-brand-icon">
+                <img src="Paypal.png" alt="PayPal" />
+              </div>
+              <span>PayPal</span>
+            </div>
+          </div>
+
+          <div class="pay-instructions" id="paymentDetailsBox"></div>
+
+          <div class="action-stack">
+            <a class="btn-email" id="sendOrderMailLink" href="#">✉ Send Order via Email</a>
+            <button type="button" class="btn-secondary" id="copyOrderBtn">📋 Copy Order Text</button>
+            <button type="button" class="btn-secondary" id="backToOrderDetailsBtn">← Edit Order Details</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1519,9 +1590,9 @@
         grade: "PSA 10",
         isSlab: true,
         price: 10.00,
-        stock: 3,
+        stock: 4,
         image: "one-piece-singles.png",
-        description: "Sample listing to test cart quantity, shipping rates, and Revolut checkout flow.",
+        description: "Sample listing to test collector +/- controls, order details, and payment flow.",
         sold: false
       }
     ];
@@ -1531,6 +1602,9 @@
     let currentFilter = "all";
     let packSearchMode = false;
     let lastOrderText = "";
+    let lastOrderTotal = 0;
+    let lastOrderName = "";
+    let checkoutStep = "details"; // "details" | "payment"
 
     const grid = document.getElementById("productGrid");
     const searchInput = document.getElementById("searchInput");
@@ -1634,24 +1708,11 @@
           gradeBadge.textContent = item.grade;
           imgWrap.appendChild(gradeBadge);
         }
-
         if (isOut) {
           const soldBadge = document.createElement("span");
           soldBadge.className = "badge badge-sold";
           soldBadge.textContent = "SOLD";
           imgWrap.appendChild(soldBadge);
-        } else {
-          const plusBtn = document.createElement("button");
-          plusBtn.type = "button";
-          plusBtn.className = "card-plus-btn" + (inCartQty > 0 ? " in-cart" : "");
-          plusBtn.title = inCartQty >= availableStock ? "Max available stock in cart" : "Add 1 to cart";
-          plusBtn.disabled = inCartQty >= availableStock;
-          plusBtn.textContent = inCartQty > 0 ? String(inCartQty) : "+";
-          plusBtn.addEventListener("click", e => {
-            e.stopPropagation();
-            addToCart(item.id, false);
-          });
-          imgWrap.appendChild(plusBtn);
         }
 
         const img = document.createElement("img");
@@ -1694,21 +1755,45 @@
         desc.textContent = item.description;
 
         const footer = document.createElement("div");
-        footer.className = "card-footer";
+        footer.className = "card-footer-collector";
+
+        const leftCol = document.createElement("div");
+        leftCol.className = "card-left-col";
 
         const price = document.createElement("div");
         price.className = "price";
         price.textContent = "€" + item.price.toFixed(2);
 
-        const buyBtn = document.createElement("button");
-        buyBtn.type = "button";
-        buyBtn.className = "buy-btn";
-        buyBtn.disabled = isOut;
-        buyBtn.textContent = isOut ? "Sold" : "Buy";
-        buyBtn.addEventListener("click", () => addToCart(item.id, true));
+        const qtyLabel = document.createElement("div");
+        qtyLabel.className = "collector-qty-label" + (inCartQty > 0 ? " visible" : "");
+        qtyLabel.textContent = "quantity: " + inCartQty;
 
-        footer.appendChild(price);
-        footer.appendChild(buyBtn);
+        leftCol.appendChild(price);
+        leftCol.appendChild(qtyLabel);
+
+        const stepper = document.createElement("div");
+        stepper.className = "collector-stepper";
+
+        const minusBtn = document.createElement("button");
+        minusBtn.type = "button";
+        minusBtn.className = "collector-btn collector-minus-btn" + (inCartQty > 0 ? " visible" : "");
+        minusBtn.setAttribute("aria-label", "Decrease quantity");
+        minusBtn.textContent = "−";
+        minusBtn.addEventListener("click", () => changeCartQty(item.id, -1));
+
+        const plusBtn = document.createElement("button");
+        plusBtn.type = "button";
+        plusBtn.className = "collector-btn";
+        plusBtn.setAttribute("aria-label", "Add quantity");
+        plusBtn.disabled = isOut || inCartQty >= availableStock;
+        plusBtn.textContent = "+";
+        plusBtn.addEventListener("click", () => triggerCollectorAdd(item.id, plusBtn));
+
+        stepper.appendChild(minusBtn);
+        stepper.appendChild(plusBtn);
+
+        footer.appendChild(leftCol);
+        footer.appendChild(stepper);
 
         body.appendChild(topMeta);
         body.appendChild(title);
@@ -1719,6 +1804,19 @@
         card.appendChild(body);
         grid.appendChild(card);
       });
+    }
+
+    function triggerCollectorAdd(id, btnEl) {
+      const product = PRODUCTS.find(p => p.id === id);
+      if (!product) return;
+      const availableStock = getProductStock(product);
+      if (availableStock <= 0 || getCartQty(id) >= availableStock) return;
+
+      btnEl.classList.add("adding");
+      setTimeout(() => {
+        btnEl.classList.remove("adding");
+        addToCart(id, false);
+      }, 240);
     }
 
     function setActiveFilter(filterVal, isPacks = false) {
@@ -1829,7 +1927,7 @@
       closeProfileModal();
     });
 
-    function addToCart(id, openDrawerAfter = true) {
+    function addToCart(id, openDrawerAfter = false) {
       const product = PRODUCTS.find(p => p.id === id);
       if (!product) return;
       const availableStock = getProductStock(product);
@@ -1842,6 +1940,9 @@
         }
       } else {
         cart.push({ ...product, qty: 1 });
+      }
+      if (checkoutStep === "payment") {
+        checkoutStep = "details";
       }
       updateCartBadge();
       renderProducts();
@@ -1866,6 +1967,9 @@
       if (nextQty <= maxStock) {
         item.qty = nextQty;
       }
+      if (checkoutStep === "payment") {
+        checkoutStep = "details";
+      }
       updateCartBadge();
       renderProducts();
       renderCartDrawer();
@@ -1873,6 +1977,9 @@
 
     function removeFromCart(id) {
       cart = cart.filter(c => c.id !== id);
+      if (!cart.length) {
+        checkoutStep = "details";
+      }
       updateCartBadge();
       renderProducts();
       renderCartDrawer();
@@ -1885,7 +1992,6 @@
 
     function openCart() {
       loadProfileIntoForms();
-      document.getElementById("orderConfirmation").style.display = "none";
       renderCartDrawer();
       document.getElementById("cartDrawer").style.display = "flex";
     }
@@ -1902,7 +2008,8 @@
 
     function renderCartDrawer() {
       const container = document.getElementById("cartItemsContainer");
-      const checkout = document.getElementById("checkoutSection");
+      const detailsStep = document.getElementById("orderDetailsStep");
+      const paymentStep = document.getElementById("paymentStep");
       container.innerHTML = "";
 
       if (!cart.length) {
@@ -1910,11 +2017,11 @@
         p.style.cssText = "color: var(--text-muted); padding: 24px 0;";
         p.textContent = "Your cart is currently empty.";
         container.appendChild(p);
-        checkout.style.display = "none";
+        detailsStep.style.display = "none";
+        paymentStep.style.display = "none";
         return;
       }
 
-      checkout.style.display = "block";
       cart.forEach(item => {
         const product = PRODUCTS.find(p => p.id === item.id);
         const maxStock = product ? getProductStock(product) : item.qty;
@@ -1971,14 +2078,38 @@
         container.appendChild(row);
       });
 
-      updateSummary();
+      if (checkoutStep === "payment") {
+        detailsStep.style.display = "none";
+        paymentStep.style.display = "block";
+        updatePaymentStepUI();
+      } else {
+        detailsStep.style.display = "block";
+        paymentStep.style.display = "none";
+        updateSummary();
+      }
+    }
+
+    function updatePaymentStepUI() {
+      document.querySelectorAll(".pay-option").forEach(o => {
+        o.classList.toggle("active", o.dataset.pay === selectedPayment);
+      });
+
+      document.getElementById("paymentDetailsBox").innerHTML =
+        "<strong>" + selectedPayment + " Details:</strong>\n" +
+        STORE_CONFIG.paymentDetails[selectedPayment] +
+        "\n<strong>Total to Send: €" + lastOrderTotal.toFixed(2) + "</strong>";
+
+      const updatedOrderText = lastOrderText.replace(/Payment Method: .*\n/, "Payment Method: " + selectedPayment + "\n");
+      const mailSubject = encodeURIComponent("StrawHatMart Order - " + lastOrderName + " (€" + lastOrderTotal.toFixed(2) + ")");
+      const mailBody = encodeURIComponent(updatedOrderText);
+      document.getElementById("sendOrderMailLink").href =
+        "mailto:" + STORE_CONFIG.email + "?subject=" + mailSubject + "&body=" + mailBody;
     }
 
     document.querySelectorAll(".pay-option").forEach(opt => {
       opt.addEventListener("click", () => {
         selectedPayment = opt.dataset.pay;
-        document.querySelectorAll(".pay-option").forEach(o => o.classList.remove("active"));
-        opt.classList.add("active");
+        updatePaymentStepUI();
       });
     });
 
@@ -2009,7 +2140,7 @@
 
     document.getElementById("shippingZone").addEventListener("change", updateSummary);
 
-    function generateOrder() {
+    function submitOrderDetails() {
       const name = document.getElementById("custName").value.trim();
       const email = document.getElementById("custEmail").value.trim();
       const phone = document.getElementById("custPhone").value.trim();
@@ -2033,6 +2164,8 @@
       const total = subtotal + shipping;
 
       const itemsList = cart.map(i => "- " + i.title + " (" + i.grade + ") x" + i.qty + " = €" + (i.price * i.qty).toFixed(2)).join("\n");
+      lastOrderName = name;
+      lastOrderTotal = total;
       lastOrderText =
         "NEW ORDER - StrawHatMart\n" +
         "Customer: " + name + "\n" +
@@ -2047,29 +2180,21 @@
         "Shipping: " + (shipping === 0 ? "FREE (€0.00)" : "€" + shipping.toFixed(2)) + "\n" +
         "TOTAL: €" + total.toFixed(2);
 
-      const mailSubject = encodeURIComponent("StrawHatMart Order - " + name + " (€" + total.toFixed(2) + ")");
-      const mailBody = encodeURIComponent(lastOrderText);
-      const mailHref = "mailto:" + STORE_CONFIG.email + "?subject=" + mailSubject + "&body=" + mailBody;
-
-      const confirmDiv = document.getElementById("orderConfirmation");
-      confirmDiv.innerHTML =
-        '<div class="order-box">' +
-          '<h3>Order Summary Ready!</h3>' +
-          '<p style="font-size: 0.85rem; color: var(--text-muted);">Send your order via Email and complete payment via <strong>' + selectedPayment + '</strong>:</p>' +
-          '<div class="pay-instructions"><strong>' + selectedPayment + ' Details:</strong>\n' + STORE_CONFIG.paymentDetails[selectedPayment] + '\n<strong>Total to Send: €' + total.toFixed(2) + '</strong></div>' +
-          '<div class="action-stack">' +
-            '<a class="btn-email" href="' + mailHref + '">✉ Send Order via Email</a>' +
-            '<button type="button" class="btn-secondary" id="copyOrderBtn">📋 Copy Order Text</button>' +
-          '</div>' +
-        '</div>';
-      confirmDiv.style.display = "block";
-
-      document.getElementById("copyOrderBtn").addEventListener("click", () => {
-        navigator.clipboard.writeText(lastOrderText).then(() => alert("Order summary copied to clipboard!"));
-      });
+      checkoutStep = "payment";
+      renderCartDrawer();
     }
 
-    document.getElementById("submitOrderBtn").addEventListener("click", generateOrder);
+    document.getElementById("submitOrderBtn").addEventListener("click", submitOrderDetails);
+
+    document.getElementById("backToOrderDetailsBtn").addEventListener("click", () => {
+      checkoutStep = "details";
+      renderCartDrawer();
+    });
+
+    document.getElementById("copyOrderBtn").addEventListener("click", () => {
+      const textToCopy = lastOrderText.replace(/Payment Method: .*\n/, "Payment Method: " + selectedPayment + "\n");
+      navigator.clipboard.writeText(textToCopy).then(() => alert("Order summary copied to clipboard!"));
+    });
 
     function openQuestionModal(topic) {
       document.getElementById("qTitle").textContent = "Ask About: " + topic;
