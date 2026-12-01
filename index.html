@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>StrawHatMart | Pokémon TCG, One Piece TCG & 3D Products</title>
-  <link rel="icon" type="image/png" href="StrawHatMart-icon-Photoroom.png" />
+  <link id="faviconLink" rel="icon" type="image/png" href="images/StrawHatMart-icon-Photoroom.png" />
   <style>
     :root {
       --bg: #040406;
@@ -226,7 +226,7 @@
       background-color: #050507;
       background-image:
         linear-gradient(90deg, rgba(2, 2, 4, 0.78) 0%, rgba(2, 2, 4, 0.22) 50%, rgba(2, 2, 4, 0.52) 100%),
-        url("background.jpg");
+        url("images/background.jpg");
       background-position: center center;
       background-size: cover;
       background-repeat: no-repeat;
@@ -1254,18 +1254,47 @@
       flex-wrap: wrap;
       gap: 10px;
     }
+    .footer-social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: #ffffff;
+      opacity: 0.88;
+      transform: translateY(0);
+      transition: opacity 0.2s ease, transform 0.2s ease, filter 0.2s ease;
+    }
+    .footer-social-link:hover,
+    .footer-social-link:focus-visible {
+      opacity: 1;
+      transform: translateY(-1px);
+      filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.28));
+    }
+    .footer-social-icon {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+      display: block;
+    }
     .footer-contact-link {
       color: #ffffff;
       text-decoration: none;
       font-weight: 700;
-      transition: color 0.2s;
+      transition: color 0.2s ease, transform 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
-    .footer-contact-link:hover { color: var(--gold-bright); text-decoration: underline; }
+    .footer-contact-link:hover {
+      color: var(--gold-bright);
+      text-decoration: underline;
+      transform: translateY(-1px);
+    }
 
     @media (prefers-reduced-motion: reduce) {
       .marquee-track { animation: none; }
       .collector-btn.adding::after { animation: none; }
-      .drawer-backdrop, .drawer, .cart-item, .step-anim, .pay-option, .success-banner {
+      .drawer-backdrop, .drawer, .cart-item, .step-anim, .pay-option, .success-banner, .footer-social-link, .footer-contact-link {
         animation: none !important;
         transition: none !important;
       }
@@ -1305,7 +1334,7 @@
   <header>
     <div class="header-inner">
       <a href="#top" class="brand-link" id="top">
-        <img src="StrawHatMart-icon-Photoroom.png" alt="StrawHatMart Logo" class="brand-icon-raw" id="brandIcon" />
+        <img data-img-src="StrawHatMart-icon-Photoroom.png" src="images/StrawHatMart-icon-Photoroom.png" alt="StrawHatMart Logo" class="brand-icon-raw" id="brandIcon" />
       </a>
 
       <nav class="nav-links">
@@ -1356,7 +1385,7 @@
   </header>
 
   <section class="hero-vault">
-    <div class="vault-stage">
+    <div class="vault-stage" id="vaultStage">
       <div class="hero-left-clean">
         <div class="hero-subline">Collector <span>Showcase</span></div>
         <button type="button" class="shop-now-hero-btn" id="heroShopNowBtn">SHOP NOW</button>
@@ -1365,35 +1394,35 @@
       <div class="showcase-rack" id="showcaseRack">
         <div class="showcase-slot" data-showcase-filter="sealed">
           <div class="showcase-media-box">
-            <img src="sealed-products.png" alt="Browse Sealed Products" />
+            <img data-img-src="sealed-products.png" src="images/sealed-products.png" alt="Browse Sealed Products" />
           </div>
           <div class="showcase-name">Browse Sealed Products</div>
         </div>
 
         <div class="showcase-slot tall-item" data-showcase-filter="one-piece">
           <div class="showcase-media-box">
-            <img src="op05 booster pack.jpg" alt="Browse One Piece Products" />
+            <img data-img-src="op05 booster pack.jpg" src="images/op05 booster pack.jpg" alt="Browse One Piece Products" />
           </div>
           <div class="showcase-name">Browse One Piece Products</div>
         </div>
 
         <div class="showcase-slot tall-item" data-showcase-filter="slabs">
           <div class="showcase-media-box">
-            <img src="oda-sig-10.jpg" alt="Browse PSA Beckett Slabs" />
+            <img data-img-src="oda-sig-10.jpg" src="images/oda-sig-10.jpg" alt="Browse PSA Beckett Slabs" />
           </div>
           <div class="showcase-name">Browse PSA Beckett Slabs</div>
         </div>
 
         <div class="showcase-slot" data-showcase-filter="one-piece">
           <div class="showcase-media-box">
-            <img src="one-piece-singles.png" alt="Browse One Piece Single Cards" />
+            <img data-img-src="one-piece-singles.png" src="images/one-piece-singles.png" alt="Browse One Piece Single Cards" />
           </div>
           <div class="showcase-name">Browse One Piece Single Cards</div>
         </div>
 
         <div class="showcase-slot" data-showcase-filter="pokemon">
           <div class="showcase-media-box">
-            <img src="pokemon-singles.png" alt="Browse Pokémon Single Cards" />
+            <img data-img-src="pokemon-singles.png" src="images/pokemon-singles.png" alt="Browse Pokémon Single Cards" />
           </div>
           <div class="showcase-name">Browse Pokémon Single Cards</div>
         </div>
@@ -1405,12 +1434,12 @@
     <div class="marquee-box">
       <div class="marquee-track" id="marqueeTrack">
         <div class="marquee-group" id="marqueeSourceGroup">
-          <span class="marquee-item"><span class="sb-emblem"><img src="sb.png" alt="SB" class="sb-badge-img" /></span> <span class="marquee-highlight">FREE SHIPPING ON ORDERS OVER €1,000</span></span>
-          <span class="marquee-item"><span class="sb-emblem"><img src="sb.png" alt="SB" class="sb-badge-img" /></span> <span class="marquee-highlight">SHIPS IN UNDER 24H</span></span>
-          <span class="marquee-item"><span class="sb-emblem"><img src="sb.png" alt="SB" class="sb-badge-img" /></span> <span class="marquee-highlight">FREE PACK EVERY €250 SPENT</span></span>
-          <span class="marquee-item"><span class="sb-emblem"><img src="sb.png" alt="SB" class="sb-badge-img" /></span> BUNDLE DEALS: <span class="marquee-highlight">10% OFF MULTI-ITEMS</span></span>
-          <span class="marquee-item"><span class="sb-emblem"><img src="sb.png" alt="SB" class="sb-badge-img" /></span> <span class="marquee-highlight">FREE GIFT WITH EVERY ORDER</span></span>
-          <span class="marquee-item"><span class="sb-emblem"><img src="sb.png" alt="SB" class="sb-badge-img" /></span> JOIN THE <span class="marquee-highlight">STRAW HAT CREW MEMBERSHIP</span></span>
+          <span class="marquee-item"><span class="sb-emblem"><img data-img-src="sb.png" src="images/sb.png" alt="SB" class="sb-badge-img" /></span> <span class="marquee-highlight">FREE SHIPPING ON ORDERS OVER €1,000</span></span>
+          <span class="marquee-item"><span class="sb-emblem"><img data-img-src="sb.png" src="images/sb.png" alt="SB" class="sb-badge-img" /></span> <span class="marquee-highlight">SHIPS IN UNDER 24H</span></span>
+          <span class="marquee-item"><span class="sb-emblem"><img data-img-src="sb.png" src="images/sb.png" alt="SB" class="sb-badge-img" /></span> <span class="marquee-highlight">FREE PACK EVERY €250 SPENT</span></span>
+          <span class="marquee-item"><span class="sb-emblem"><img data-img-src="sb.png" src="images/sb.png" alt="SB" class="sb-badge-img" /></span> BUNDLE DEALS: <span class="marquee-highlight">10% OFF MULTI-ITEMS</span></span>
+          <span class="marquee-item"><span class="sb-emblem"><img data-img-src="sb.png" src="images/sb.png" alt="SB" class="sb-badge-img" /></span> <span class="marquee-highlight">FREE GIFT WITH EVERY ORDER</span></span>
+          <span class="marquee-item"><span class="sb-emblem"><img data-img-src="sb.png" src="images/sb.png" alt="SB" class="sb-badge-img" /></span> JOIN THE <span class="marquee-highlight">STRAW HAT CREW MEMBERSHIP</span></span>
         </div>
       </div>
     </div>
@@ -1423,7 +1452,7 @@
         <span class="cat-banner-cta">SHOP NOW →</span>
       </div>
       <div class="cat-banner-media-wrap">
-        <img src="base set pack.jpg" alt="Pokémon TCG" class="cat-banner-visual" />
+        <img data-img-src="base set pack.jpg" src="images/base set pack.jpg" alt="Pokémon TCG" class="cat-banner-visual" />
       </div>
     </div>
 
@@ -1433,7 +1462,7 @@
         <span class="cat-banner-cta">SHOP NOW →</span>
       </div>
       <div class="cat-banner-media-wrap">
-        <img src="slabs.png" alt="One Piece TCG" class="cat-banner-visual cat-banner-visual-op" />
+        <img data-img-src="slabs.png" src="images/slabs.png" alt="One Piece TCG" class="cat-banner-visual cat-banner-visual-op" />
       </div>
     </div>
 
@@ -1443,7 +1472,7 @@
         <span class="cat-banner-cta">SHOP NOW →</span>
       </div>
       <div class="cat-banner-media-wrap">
-        <img src="3d-products.png" alt="3D Products" class="cat-banner-visual cat-banner-visual-3d" />
+        <img data-img-src="3d-products.png" src="images/3d-products.png" alt="3D Products" class="cat-banner-visual cat-banner-visual-3d" />
       </div>
     </div>
   </section>
@@ -1565,19 +1594,19 @@
           <div class="payment-options">
             <a href="https://revolut.me/strawhatblue" target="_blank" rel="noopener noreferrer" class="pay-option active" data-pay="Revolut" aria-label="Revolut">
               <span class="pay-brand-icon">
-                <img src="revolut.png" alt="Revolut" />
+                <img data-img-src="revolut.png" src="images/revolut.png" alt="Revolut" />
               </span>
             </a>
 
             <a href="#iris-payment" target="_blank" rel="noopener noreferrer" class="pay-option" data-pay="IRIS" aria-label="IRIS">
               <span class="pay-brand-icon">
-                <img src="iris.png" alt="IRIS" />
+                <img data-img-src="iris.png" src="images/iris.png" alt="IRIS" />
               </span>
             </a>
 
             <a href="#paypal-payment" target="_blank" rel="noopener noreferrer" class="pay-option" data-pay="PayPal" aria-label="PayPal">
               <span class="pay-brand-icon">
-                <img src="Paypal.png" alt="PayPal" />
+                <img data-img-src="Paypal.png" src="images/Paypal.png" alt="PayPal" />
               </span>
             </a>
           </div>
@@ -1675,19 +1704,27 @@
 
   <footer>
     <div class="footer-inner">
-      <span>&copy; 2026 StrawHatMart</span>
-      <span>•</span>
+      <span>&copy; 2026</span>
+      <a href="https://www.instagram.com/strawhatmart/" target="_blank" rel="noopener noreferrer" class="footer-social-link" id="footerInstagramLink" aria-label="StrawHatMart Instagram">
+        <img data-img-src="instagram.png" src="images/instagram.png" alt="Instagram" class="footer-social-icon" />
+      </a>
       <span>Contact Us:</span>
       <strong>StrawHatMart</strong>
-      <span>•</span>
-      <a href="mailto:strawhatmart@gmail.com" class="footer-contact-link">strawhatmart@gmail.com</a>
+      <a href="mailto:strawhatmart@gmail.com" class="footer-contact-link" id="footerGmailLink" aria-label="Email StrawHatMart">
+        <img data-img-src="gmail.png" src="images/gmail.png" alt="Gmail" class="footer-social-icon" />
+        <span>strawhatmart@gmail.com</span>
+      </a>
     </div>
   </footer>
 
   <script>
     const STORE_CONFIG = {
       email: "strawhatmart@gmail.com",
+      instagramUrl: "https://www.instagram.com/strawhatmart/",
+      imageFolder: "images/",
       logoUrl: "StrawHatMart-icon-Photoroom.png",
+      instagramIconUrl: "instagram.png",
+      gmailIconUrl: "gmail.png",
       heroBackgroundUrl: "background.jpg",
       freeShippingThreshold: 1000.00,
       shippingRates: {
@@ -1703,6 +1740,39 @@
         PayPal: ""
       }
     };
+
+    function imgPath(file) {
+      if (!file) return "";
+      if (/^(https?:\/\/|data:|blob:)/i.test(file)) return file;
+      const cleanFile = String(file).replace(/^\/+/, "");
+      const cleanFolder = (STORE_CONFIG.imageFolder || "").replace(/^\/+|\/+$/g, "");
+      if (!cleanFolder) return cleanFile;
+      if (cleanFile === cleanFolder || cleanFile.startsWith(cleanFolder + "/")) return cleanFile;
+      return cleanFolder + "/" + cleanFile;
+    }
+
+    function applyImageFolderToStaticAssets() {
+      const favicon = document.getElementById("faviconLink");
+      if (favicon) favicon.href = imgPath(STORE_CONFIG.logoUrl);
+
+      const vaultStage = document.getElementById("vaultStage");
+      if (vaultStage) {
+        const bgUrl = imgPath(STORE_CONFIG.heroBackgroundUrl);
+        vaultStage.style.backgroundImage =
+          'linear-gradient(90deg, rgba(2, 2, 4, 0.78) 0%, rgba(2, 2, 4, 0.22) 50%, rgba(2, 2, 4, 0.52) 100%), url("' + bgUrl + '")';
+      }
+
+      const igLink = document.getElementById("footerInstagramLink");
+      if (igLink && STORE_CONFIG.instagramUrl) igLink.href = STORE_CONFIG.instagramUrl;
+
+      const gmLink = document.getElementById("footerGmailLink");
+      if (gmLink && STORE_CONFIG.email) gmLink.href = "mailto:" + STORE_CONFIG.email;
+
+      document.querySelectorAll("img[data-img-src]").forEach(img => {
+        const raw = img.getAttribute("data-img-src");
+        if (raw) img.src = imgPath(raw);
+      });
+    }
 
     const PRODUCTS = [
       {
@@ -1773,6 +1843,7 @@
     }
 
     window.addEventListener("load", () => {
+      applyImageFolderToStaticAssets();
       initSeamlessMarquee();
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(initSeamlessMarquee);
@@ -1820,13 +1891,14 @@
         const availableStock = getProductStock(item);
         const inCartQty = getCartQty(item.id);
         const isOut = availableStock === 0;
+        const resolvedImg = imgPath(item.image);
 
         const card = document.createElement("div");
         card.className = "card";
 
         const imgWrap = document.createElement("div");
         imgWrap.className = "card-img-wrap";
-        imgWrap.addEventListener("click", () => zoomImage(item.image));
+        imgWrap.addEventListener("click", () => zoomImage(resolvedImg));
 
         if (item.grade) {
           const gradeBadge = document.createElement("span");
@@ -1842,7 +1914,7 @@
         }
 
         const img = document.createElement("img");
-        img.src = item.image;
+        img.src = resolvedImg;
         img.alt = item.title;
         img.loading = "lazy";
         imgWrap.appendChild(img);
@@ -2477,6 +2549,7 @@
       document.getElementById("zoomModal").style.display = "none";
     });
 
+    applyImageFolderToStaticAssets();
     loadProfileIntoForms();
     renderProducts();
   </script>
