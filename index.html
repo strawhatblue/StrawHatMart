@@ -44,10 +44,10 @@
     .studio-backdrop {
       position: fixed;
       inset: 0;
-      z-index: -1;
+      z-index: -2;
       pointer-events: none;
       background:
-        linear-gradient(180deg, rgba(4, 10, 24, 0.68) 0%, rgba(5, 13, 31, 0.78) 58%, rgba(3, 7, 17, 0.9) 100%),
+        linear-gradient(180deg, rgba(4, 10, 24, 0.45) 0%, rgba(5, 13, 31, 0.65) 60%, rgba(3, 7, 17, 0.85) 100%),
         url("background.jpg") center / cover no-repeat,
         linear-gradient(180deg, #061024 0%, #040916 60%, #03060f 100%);
     }
@@ -88,7 +88,7 @@
     /* Single-Row Header */
     header {
       padding: 12px 28px;
-      background: rgba(6, 15, 34, 0.84);
+      background: rgba(6, 15, 34, 0.88);
       backdrop-filter: blur(10px);
       position: sticky;
       top: 0;
@@ -206,26 +206,31 @@
     /* Full-Width Hero Banner with Custom Background */
     .hero-vault {
       width: 100%;
+      position: relative;
+      z-index: 1;
     }
     .vault-stage {
       position: relative;
       width: 100%;
       min-height: 640px;
-      overflow: hidden;
-      background:
-        linear-gradient(90deg, rgba(4, 10, 24, 0.78) 0%, rgba(7, 20, 48, 0.42) 48%, rgba(4, 10, 24, 0.68) 100%),
-        url("background.jpg") center / cover no-repeat,
-        linear-gradient(135deg, #071530 0%, #050e21 55%, #040917 100%);
+      background-color: #071530;
+      background-image:
+        linear-gradient(90deg, rgba(4, 10, 24, 0.68) 0%, rgba(7, 20, 48, 0.25) 50%, rgba(4, 10, 24, 0.55) 100%),
+        url("background.jpg");
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
       display: grid;
-      grid-template-columns: 340px 1fr;
+      grid-template-columns: 300px minmax(0, 1fr);
       align-items: center;
-      gap: 32px;
+      gap: 28px;
       padding: 52px 44px;
     }
 
     .hero-left-clean {
       position: relative;
       z-index: 2;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
@@ -237,6 +242,7 @@
       letter-spacing: 2.2px;
       color: var(--cyan);
       font-weight: 900;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
     }
     .shop-now-hero-btn {
       background: linear-gradient(135deg, var(--gold-bright), var(--gold));
@@ -249,7 +255,7 @@
       letter-spacing: 1.5px;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 14px 34px rgba(234, 179, 8, 0.36);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
       transition: transform 0.2s, filter 0.2s;
     }
     .shop-now-hero-btn:hover {
@@ -260,32 +266,33 @@
     .showcase-rack {
       position: relative;
       z-index: 2;
+      min-width: 0;
+      width: 100%;
       display: grid;
-      grid-template-columns: repeat(4, minmax(175px, 1fr));
-      gap: 24px;
-      align-items: center;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
     }
 
     /* Frameless / Outline-Free Showcase Items */
     .showcase-slot {
-      background: rgba(6, 15, 35, 0.58);
+      min-width: 0;
+      background: rgba(6, 15, 35, 0.68);
       border-radius: 14px;
-      padding: 8px;
+      padding: 10px;
       cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       transition: transform 0.3s ease, background 0.25s ease;
     }
-    .showcase-slot:nth-child(1) { transform: rotate(-2.5deg) translateY(8px); }
-    .showcase-slot:nth-child(2) { transform: rotate(2deg) translateY(-6px); }
-    .showcase-slot:nth-child(3) { transform: rotate(-1.5deg) translateY(6px); }
-    .showcase-slot:nth-child(4) { transform: rotate(2.5deg) translateY(-4px); }
-
     .showcase-slot:hover {
-      transform: rotate(0deg) translateY(-8px) scale(1.03);
-      background: rgba(9, 22, 50, 0.82);
+      transform: translateY(-8px) scale(1.02);
+      background: rgba(9, 22, 50, 0.88);
     }
     .showcase-slot img {
       width: 100%;
-      height: 360px;
+      height: 340px;
       object-fit: contain;
       border-radius: 10px;
       display: block;
@@ -310,6 +317,8 @@
     .marquee-band {
       width: 100%;
       margin-top: 6px;
+      position: relative;
+      z-index: 1;
     }
     .marquee-box {
       width: 100%;
@@ -362,11 +371,14 @@
       margin-top: 12px;
       padding: 0 28px;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 24px;
+      position: relative;
+      z-index: 1;
     }
     .cat-banner-card {
       position: relative;
+      min-width: 0;
       min-height: 170px;
       border-radius: 14px;
       background: rgba(9, 22, 52, 0.72);
@@ -410,6 +422,8 @@
     .container {
       width: 100%;
       padding: 32px 28px 80px;
+      position: relative;
+      z-index: 1;
     }
     .controls {
       display: flex;
@@ -727,15 +741,14 @@
 
     @media (max-width: 1120px) {
       .header-inner { flex-wrap: wrap; }
-      .vault-stage { grid-template-columns: 1fr; min-height: auto; padding: 36px 24px; }
-      .showcase-rack { grid-template-columns: repeat(2, 1fr); }
-      .three-cats-section { grid-template-columns: 1fr; padding: 0 20px; }
+      .vault-stage { grid-template-columns: minmax(0, 1fr); min-height: auto; padding: 36px 24px; }
+      .showcase-rack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .three-cats-section { grid-template-columns: minmax(0, 1fr); padding: 0 20px; }
     }
     @media (max-width: 640px) {
       .brand-icon-raw { width: 96px; height: 96px; }
       .header-search { width: 150px; }
-      .showcase-rack { grid-template-columns: 1fr 1fr; }
-      .showcase-slot:nth-child(n) { transform: none; }
+      .showcase-rack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .showcase-slot img { height: 220px; }
     }
   </style>
@@ -752,161 +765,4 @@
       </div>
       <div class="utility-group">
         <a href="mailto:strawhatmart@gmail.com" class="utility-item utility-link">✉ strawhatmart@gmail.com</a>
-        <a href="https://ig.me/m/StrawHatMart" target="_blank" rel="noopener noreferrer" class="utility-item utility-link">@StrawHatMart</a>
-      </div>
-    </div>
-  </div>
-
-  <header>
-    <div class="header-inner">
-      <a href="#top" class="brand-link" id="top">
-        <img src="StrawHatMart-icon-Photoroom.png" alt="StrawHatMart Logo" class="brand-icon-raw" id="brandIcon" />
-      </a>
-
-      <nav class="nav-links">
-        <button class="nav-btn active" data-nav-filter="all">NEW ARRIVALS</button>
-        <button class="nav-btn" data-nav-filter="slabs">BEST SELLERS</button>
-        <button class="nav-btn" data-nav-filter="sealed">WEEKLY DEALS</button>
-        <button class="nav-btn" data-nav-filter="pokemon">POKÉMON TCG</button>
-        <button class="nav-btn" data-nav-filter="one-piece">ONE PIECE TCG</button>
-        <button class="nav-btn" data-nav-filter="3d-prints">3D PRODUCTS</button>
-        <button class="nav-btn" data-nav-filter="all">STRAWHAT PRODUCTS</button>
-      </nav>
-
-      <div class="header-right">
-        <div class="search-box-wrap">
-          <span class="search-lens" aria-hidden="true">🔍</span>
-          <input type="text" id="searchInput" class="header-search" placeholder="Search" aria-label="Search" />
-        </div>
-        <button class="icon-btn" id="openQuestionBtn" title="Ask via Email or IG">✉</button>
-        <button class="cart-trigger" id="openCartBtn">
-          🛒 <span class="cart-count" id="cartCount">0</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <section class="hero-vault">
-    <div class="vault-stage">
-      <div class="hero-left-clean">
-        <div class="hero-subline">Collector Showcase</div>
-        <button class="shop-now-hero-btn" id="heroShopNowBtn">SHOP NOW</button>
-      </div>
-
-      <div class="showcase-rack" id="showcaseRack"></div>
-    </div>
-  </section>
-
-  <section class="marquee-band">
-    <div class="marquee-box">
-      <div class="marquee-track">
-        <div class="marquee-group">
-          <span class="marquee-item"><span class="skull-emblem">☠</span> <span class="marquee-highlight">FREE PACK EVERY €250 SPENT</span></span>
-          <span class="marquee-item"><span class="skull-emblem">☠</span> BUNDLE DEALS: <span class="marquee-highlight">10% OFF MULTI-ITEMS</span></span>
-          <span class="marquee-item"><span class="skull-emblem">☠</span> <span class="marquee-highlight">FREE GIFT WITH EVERY ORDER</span></span>
-          <span class="marquee-item"><span class="skull-emblem">☠</span> JOIN THE <span class="marquee-highlight">STRAW HAT CREW</span></span>
-        </div>
-        <div class="marquee-group" aria-hidden="true">
-          <span class="marquee-item"><span class="skull-emblem">☠</span> <span class="marquee-highlight">FREE PACK EVERY €250 SPENT</span></span>
-          <span class="marquee-item"><span class="skull-emblem">☠</span> BUNDLE DEALS: <span class="marquee-highlight">10% OFF MULTI-ITEMS</span></span>
-          <span class="marquee-item"><span class="skull-emblem">☠</span> <span class="marquee-highlight">FREE GIFT WITH EVERY ORDER</span></span>
-          <span class="marquee-item"><span class="skull-emblem">☠</span> JOIN THE <span class="marquee-highlight">STRAW HAT CREW</span></span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="three-cats-section">
-    <div class="cat-banner-card" data-cat-filter="pokemon">
-      <div>
-        <h3>POKÉMON TCG <span>Vintage & Modern</span></h3>
-        <span class="cat-banner-cta">SHOP NOW →</span>
-      </div>
-      <img src="base set pack.jpg" alt="Pokémon TCG" class="cat-banner-visual" />
-    </div>
-
-    <div class="cat-banner-card" data-cat-filter="one-piece">
-      <div>
-        <h3>ONE PIECE TCG <span>Leaders, SPs & Manga</span></h3>
-        <span class="cat-banner-cta">SHOP NOW →</span>
-      </div>
-      <img src="oda-sig-10.jpg" alt="One Piece TCG" class="cat-banner-visual" />
-    </div>
-
-    <div class="cat-banner-card" data-cat-filter="3d-prints">
-      <div>
-        <h3>3D PRODUCTS <span>Props, Frames & Trays</span></h3>
-        <span class="cat-banner-cta">SHOP NOW →</span>
-      </div>
-      <img src="gear5 beckett 10.jpg" alt="3D Products" class="cat-banner-visual" />
-    </div>
-  </section>
-
-  <main class="container" id="catalogSection">
-    <div class="controls">
-      <div class="filters">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="one-piece">One Piece</button>
-        <button class="filter-btn" data-filter="pokemon">Pokémon</button>
-        <button class="filter-btn" data-filter="slabs">Slabs</button>
-        <button class="filter-btn" data-filter="sealed">Sealed</button>
-        <button class="filter-btn" data-filter="3d-prints">3D Products</button>
-      </div>
-    </div>
-
-    <div class="grid" id="productGrid"></div>
-  </main>
-
-  <div class="drawer-backdrop" id="cartDrawer">
-    <div class="drawer">
-      <div class="drawer-header">
-        <h2>Your Order Cart</h2>
-        <button class="close-x" id="closeCartBtn">&times;</button>
-      </div>
-
-      <div id="cartItemsContainer"></div>
-
-      <div id="checkoutSection" style="display: none;">
-        <div class="form-group">
-          <label for="shippingZone">Shipping Region (GR €3 • EU €25 • US/World €40)</label>
-          <select id="shippingZone">
-            <option value="greece">Greece (€3.00)</option>
-            <option value="europe">Europe — All Countries (€25.00)</option>
-            <option value="america">America — USA / Canada (€40.00)</option>
-            <option value="world">Rest of World (€40.00)</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label>Payment Method (Direct Transfer)</label>
-          <div class="payment-options">
-            <div class="pay-option active" data-pay="Revolut">Revolut</div>
-            <div class="pay-option" data-pay="IRIS">IRIS</div>
-            <div class="pay-option" data-pay="PayPal">PayPal</div>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="custName">Full Name *</label>
-          <input type="text" id="custName" placeholder="Your name" required />
-        </div>
-
-        <div class="form-group">
-          <label for="custContact">Your Email or Instagram handle *</label>
-          <input type="text" id="custContact" placeholder="name@email.com or @yourhandle" required />
-        </div>
-
-        <div class="form-group">
-          <label for="custAddress">Shipping Address & Postal Code *</label>
-          <textarea id="custAddress" rows="2" placeholder="Street, Number, City, Postal Code, Country" required></textarea>
-        </div>
-
-        <div class="form-group">
-          <label for="custNotes">Notes / Promo Code (optional)</label>
-          <input type="text" id="custNotes" placeholder="e.g. STRAWHAT5 or preferred delivery notes" />
-        </div>
-
-        <div class="summary-box">
-          <div class="summary-row"><span>Items Subtotal:</span><span id="subtotalText">€0.00</span></div>
-          <div class="summary-row"><span>Shipping:</span><span id="shippingText">€0.00</span></div>
-          <div class="free
+        <a
