@@ -206,22 +206,23 @@
     .vault-stage {
       position: relative;
       width: 100%;
-      min-height: 540px;
+      min-height: 620px;
       border-radius: 18px;
       overflow: hidden;
-      border: 1px solid var(--gold-border);
+      border: none;
+      outline: none;
       background-color: #061128;
       background-image:
-        linear-gradient(90deg, rgba(4, 10, 24, 0.78) 0%, rgba(4, 10, 24, 0.35) 50%, rgba(4, 10, 24, 0.65) 100%),
+        linear-gradient(90deg, rgba(4, 10, 24, 0.72) 0%, rgba(4, 10, 24, 0.22) 50%, rgba(4, 10, 24, 0.52) 100%),
         url("background.jpg");
       background-position: center center;
       background-size: cover;
       background-repeat: no-repeat;
       display: grid;
-      grid-template-columns: 280px minmax(0, 1fr);
+      grid-template-columns: 270px minmax(0, 1fr);
       align-items: center;
-      gap: 24px;
-      padding: 40px 32px;
+      gap: 20px;
+      padding: 40px 28px;
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
     }
 
@@ -229,65 +230,46 @@
       position: relative;
       z-index: 2;
       min-width: 0;
+      align-self: flex-start;
+      padding-top: 8px;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 16px;
+      gap: 20px;
     }
     .hero-subline {
-      font-size: 1.02rem;
+      font-size: 2rem;
+      line-height: 1.08;
       text-transform: uppercase;
-      letter-spacing: 2px;
-      color: var(--cyan);
+      letter-spacing: 1.5px;
+      color: var(--text);
       font-weight: 900;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+      border: none;
+      outline: none;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.95);
+    }
+    .hero-subline span {
+      display: block;
+      color: var(--gold-bright);
     }
     .shop-now-hero-btn {
       background: linear-gradient(135deg, var(--gold-bright), var(--gold));
       color: #050b18;
       border: none;
-      padding: 16px 38px;
+      outline: none;
+      padding: 16px 36px;
       border-radius: 12px;
       font-size: 1.15rem;
       font-weight: 900;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
       transition: transform 0.2s, filter 0.2s;
     }
     .shop-now-hero-btn:hover {
       transform: translateY(-2px) scale(1.03);
       filter: brightness(1.07);
-    }
-
-    .browse-packs-group {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      width: 100%;
-      max-width: 270px;
-      margin-top: 4px;
-    }
-    .browse-pack-btn {
-      background: rgba(6, 15, 35, 0.85);
-      color: var(--text);
-      border: 1px solid var(--gold-border);
-      padding: 12px 16px;
-      border-radius: 10px;
-      font-size: 0.86rem;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      cursor: pointer;
-      text-align: left;
-      transition: transform 0.2s, border-color 0.2s, color 0.2s, background 0.2s;
-    }
-    .browse-pack-btn:hover {
-      transform: translateX(4px);
-      border-color: var(--gold-bright);
-      color: var(--gold-bright);
-      background: rgba(11, 28, 66, 0.95);
     }
 
     .showcase-rack {
@@ -297,43 +279,47 @@
       width: 100%;
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 14px;
+      gap: 12px;
       align-items: stretch;
     }
 
+    /* Outline-Free Showcase Items with Shadow Effect Preserved */
     .showcase-slot {
       min-width: 0;
-      background: rgba(6, 14, 30, 0.45);
-      border: 1px solid rgba(250, 204, 21, 0.16);
+      background: transparent;
+      border: none;
+      outline: none;
       border-radius: 14px;
-      padding: 10px;
+      padding: 4px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+      transition: transform 0.28s ease;
     }
     .showcase-slot:hover {
-      transform: translateY(-6px);
-      border-color: var(--gold-bright);
-      background: rgba(9, 20, 44, 0.72);
+      transform: translateY(-8px) scale(1.03);
     }
     .showcase-slot img {
       width: 100%;
-      height: 270px;
+      height: 365px;
       object-fit: contain;
+      border: none;
+      outline: none;
       border-radius: 10px;
       display: block;
-      margin-bottom: 10px;
-      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.75));
+      margin-bottom: 12px;
+      filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.85));
     }
     .showcase-name {
-      font-size: 0.9rem;
+      font-size: 0.96rem;
       font-weight: 800;
       color: var(--text);
       line-height: 1.25;
       text-align: center;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
+      border: none;
+      outline: none;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.98);
     }
 
     /* Full-Width Marquee */
@@ -772,6 +758,7 @@
     @media (max-width: 1120px) {
       .header-inner { flex-wrap: wrap; }
       .vault-stage { grid-template-columns: minmax(0, 1fr); min-height: auto; padding: 32px 22px; }
+      .hero-left-clean { align-self: auto; padding-top: 0; }
       .showcase-rack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .three-cats-section { grid-template-columns: minmax(0, 1fr); padding: 0 20px; }
     }
@@ -779,8 +766,9 @@
       .hero-vault { padding: 14px 16px 0; }
       .brand-icon-raw { width: 96px; height: 96px; }
       .header-search { width: 150px; }
+      .hero-subline { font-size: 1.55rem; }
       .showcase-rack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .showcase-slot img { height: 190px; }
+      .showcase-slot img { height: 220px; }
     }
   </style>
 </head>
@@ -831,13 +819,8 @@
   <section class="hero-vault">
     <div class="vault-stage">
       <div class="hero-left-clean">
-        <div class="hero-subline">Collector Showcase</div>
+        <div class="hero-subline">Collector <span>Showcase</span></div>
         <button class="shop-now-hero-btn" id="heroShopNowBtn">SHOP NOW</button>
-
-        <div class="browse-packs-group">
-          <button class="browse-pack-btn" id="browsePokemonPacksBtn" data-pack-filter="pokemon">Browse Pokémon Packs →</button>
-          <button class="browse-pack-btn" id="browseOnePiecePacksBtn" data-pack-filter="one-piece">Browse One Piece Packs →</button>
-        </div>
       </div>
 
       <div class="showcase-rack" id="showcaseRack">
@@ -856,9 +839,9 @@
         </div>
 
         <div class="showcase-slot" data-showcase-filter="slabs">
-          <img src="oda-sig-10.jpg" alt="Browse PSA and Beckett Slabs" />
+          <img src="oda-sig-10.jpg" alt="Browse PSA Beckett Slabs" />
           <div>
-            <div class="showcase-name">Browse PSA and Beckett Slabs</div>
+            <div class="showcase-name">Browse PSA Beckett Slabs</div>
           </div>
         </div>
 
@@ -870,9 +853,9 @@
         </div>
 
         <div class="showcase-slot" data-showcase-filter="pokemon">
-          <img src="pokemon-singles.png" alt="Browse Pokémon Single Cards" />
+          <img src="pokemon-singles.png" alt="Browse Pokémon Singles" />
           <div>
-            <div class="showcase-name">Browse Pokémon Single Cards</div>
+            <div class="showcase-name">Browse Pokémon Singles</div>
           </div>
         </div>
       </div>
@@ -1188,10 +1171,6 @@
         btn.classList.add("active");
         scrollToCatalog(btn.dataset.navFilter, false);
       });
-    });
-
-    document.querySelectorAll(".browse-pack-btn").forEach(btn => {
-      btn.addEventListener("click", () => scrollToCatalog(btn.dataset.packFilter, true));
     });
 
     document.querySelectorAll(".showcase-slot").forEach(slot => {
