@@ -412,7 +412,7 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* 3 Categories Strip - Lowered Gold RGB Glow & Edge-to-Edge Balanced Visuals */
+    /* 3 Categories Strip - Clean Right Alignment & Balanced Height */
     .three-cats-section {
       width: 100%;
       margin-top: 20px;
@@ -426,19 +426,18 @@
     .cat-banner-card {
       position: relative;
       min-width: 0;
-      height: 180px;
+      min-height: 172px;
       border-radius: 14px;
       border: 1px solid rgba(250, 204, 21, 0.28);
       background:
         radial-gradient(circle at 80% 50%, rgba(250, 204, 21, 0.08), transparent 64%),
         rgba(8, 18, 40, 0.86);
       box-shadow: 0 0 12px rgba(250, 204, 21, 0.09), inset 0 0 10px rgba(250, 204, 21, 0.03), 0 10px 24px rgba(0, 0, 0, 0.55);
-      padding: 12px 18px 12px 22px;
+      padding: 16px 20px 16px 22px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      overflow: hidden;
+      gap: 14px;
       cursor: pointer;
       transition: transform 0.22s, background 0.22s, border-color 0.22s, box-shadow 0.22s;
     }
@@ -449,11 +448,6 @@
         rgba(12, 29, 66, 0.96);
       border-color: rgba(250, 204, 21, 0.52);
       box-shadow: 0 0 18px rgba(250, 204, 21, 0.18), inset 0 0 12px rgba(250, 204, 21, 0.05), 0 14px 28px rgba(0, 0, 0, 0.65);
-    }
-    .cat-banner-text {
-      position: relative;
-      z-index: 2;
-      flex-shrink: 0;
     }
     .cat-banner-card h3 {
       font-size: 1.32rem;
@@ -471,20 +465,13 @@
       text-transform: uppercase;
       letter-spacing: 0.6px;
     }
-    .cat-banner-media-wrap {
-      width: 170px;
-      height: 162px;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      flex-shrink: 0;
-      position: relative;
-    }
     .cat-banner-visual {
       width: 132px;
-      height: 152px;
+      height: 146px;
       object-fit: contain;
       border-radius: 10px;
+      flex-shrink: 0;
+      margin-left: auto;
       filter:
         drop-shadow(0 0 9px rgba(250, 204, 21, 0.42))
         drop-shadow(0 0 18px rgba(234, 179, 8, 0.22))
@@ -492,32 +479,15 @@
       transition: filter 0.25s ease, transform 0.25s ease;
     }
     .cat-banner-visual.cat-banner-visual-op {
-      width: 240px;
-      height: 220px;
-      max-width: none;
-      max-height: none;
-      transform: scale(1.68);
-      transform-origin: center right;
-    }
-    .cat-banner-visual.cat-banner-visual-3d {
-      width: 156px;
-      height: 158px;
-      max-width: none;
-      max-height: none;
-      transform: scale(1.16);
-      transform-origin: center right;
+      width: 138px;
+      height: 148px;
     }
     .cat-banner-card:hover .cat-banner-visual {
       filter:
         drop-shadow(0 0 13px rgba(250, 204, 21, 0.62))
         drop-shadow(0 0 24px rgba(234, 179, 8, 0.36))
         drop-shadow(0 10px 20px rgba(0, 0, 0, 0.8));
-    }
-    .cat-banner-card:hover .cat-banner-visual.cat-banner-visual-op {
-      transform: scale(1.74);
-    }
-    .cat-banner-card:hover .cat-banner-visual.cat-banner-visual-3d {
-      transform: scale(1.2);
+      transform: scale(1.03);
     }
 
     /* Catalog Grid */
@@ -1015,33 +985,27 @@
 
   <section class="three-cats-section">
     <div class="cat-banner-card" data-cat-filter="pokemon">
-      <div class="cat-banner-text">
+      <div>
         <h3>POKÉMON TCG <span>Vintage & Modern</span></h3>
         <span class="cat-banner-cta">SHOP NOW →</span>
       </div>
-      <div class="cat-banner-media-wrap">
-        <img src="base set pack.jpg" alt="Pokémon TCG" class="cat-banner-visual" />
-      </div>
+      <img src="base set pack.jpg" alt="Pokémon TCG" class="cat-banner-visual" />
     </div>
 
     <div class="cat-banner-card" data-cat-filter="one-piece">
-      <div class="cat-banner-text">
+      <div>
         <h3>ONE PIECE TCG <span>Leaders, SPs & Manga</span></h3>
         <span class="cat-banner-cta">SHOP NOW →</span>
       </div>
-      <div class="cat-banner-media-wrap">
-        <img src="slabs.png" alt="One Piece TCG" class="cat-banner-visual cat-banner-visual-op" />
-      </div>
+      <img src="slabs.png" alt="One Piece TCG" class="cat-banner-visual cat-banner-visual-op" />
     </div>
 
     <div class="cat-banner-card" data-cat-filter="3d-prints">
-      <div class="cat-banner-text">
+      <div>
         <h3>3D PRODUCTS <span>Props, Frames & Trays</span></h3>
         <span class="cat-banner-cta">SHOP NOW →</span>
       </div>
-      <div class="cat-banner-media-wrap">
-        <img src="3d-products.png" alt="3D Products" class="cat-banner-visual cat-banner-visual-3d" />
-      </div>
+      <img src="3d-products.png" alt="3D Products" class="cat-banner-visual" />
     </div>
   </section>
 
