@@ -8,7 +8,7 @@
   <style>
     :root {
       --bg: #040812;
-      --surface: rgba(8, 18, 40, 0.72);
+      --surface: rgba(8, 18, 40, 0.88);
       --surface-solid: #09142c;
       --surface-2: #11244d;
       --border: rgba(96, 165, 250, 0.18);
@@ -32,7 +32,10 @@
     html { scroll-behavior: smooth; }
 
     body {
-      background: transparent;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(234, 179, 8, 0.08), transparent 40%),
+        radial-gradient(circle at 82% 20%, rgba(56, 189, 248, 0.08), transparent 42%),
+        linear-gradient(180deg, #050c1d 0%, #040812 55%, #03060e 100%);
       color: var(--text);
       line-height: 1.5;
       min-height: 100vh;
@@ -40,22 +43,10 @@
       position: relative;
     }
 
-    /* Full-page Custom Background Image */
-    .studio-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      pointer-events: none;
-      background-color: #050d20;
-      background-image: url("background.jpg");
-      background-position: center center;
-      background-size: cover;
-      background-repeat: no-repeat;
-    }
-
     /* Static Top Utility Bar */
     .top-utility {
-      background: rgba(3, 7, 18, 0.72);
+      background: #030712;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
       padding: 8px 28px;
       font-size: 0.82rem;
       font-weight: 700;
@@ -89,8 +80,9 @@
     /* Single-Row Header */
     header {
       padding: 12px 28px;
-      background: rgba(6, 15, 34, 0.52);
-      backdrop-filter: blur(6px);
+      background: rgba(6, 15, 34, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
       position: sticky;
       top: 0;
       z-index: 95;
@@ -138,7 +130,6 @@
       padding: 6px 4px;
       white-space: nowrap;
       transition: color 0.2s;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
     }
     .nav-btn:hover, .nav-btn.active { color: var(--gold-bright); }
 
@@ -162,7 +153,7 @@
       opacity: 0.85;
     }
     .header-search {
-      background: rgba(4, 10, 24, 0.75);
+      background: #040a18;
       border: 1px solid var(--border);
       color: var(--text);
       padding: 9px 12px 9px 34px;
@@ -173,7 +164,7 @@
     .header-search:focus { outline: none; border-color: var(--gold-bright); }
 
     .icon-btn {
-      background: rgba(17, 36, 77, 0.78);
+      background: var(--surface-2);
       color: var(--text);
       border: 1px solid var(--border);
       padding: 9px 12px;
@@ -205,22 +196,33 @@
       font-size: 0.78rem;
     }
 
-    /* Full-Width Hero Banner with Transparent Backdrop */
+    /* Hero Banner ONLY has the background image */
     .hero-vault {
       width: 100%;
+      padding: 20px 28px 0;
       position: relative;
       z-index: 1;
     }
     .vault-stage {
       position: relative;
       width: 100%;
-      min-height: 620px;
-      background: transparent;
+      min-height: 540px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--gold-border);
+      background-color: #061128;
+      background-image:
+        linear-gradient(90deg, rgba(4, 10, 24, 0.78) 0%, rgba(4, 10, 24, 0.35) 50%, rgba(4, 10, 24, 0.65) 100%),
+        url("background.jpg");
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
       display: grid;
       grid-template-columns: 280px minmax(0, 1fr);
       align-items: center;
       gap: 24px;
-      padding: 48px 34px;
+      padding: 40px 32px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
     }
 
     .hero-left-clean {
@@ -233,25 +235,25 @@
       gap: 16px;
     }
     .hero-subline {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       text-transform: uppercase;
-      letter-spacing: 2.2px;
+      letter-spacing: 2px;
       color: var(--cyan);
       font-weight: 900;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
     }
     .shop-now-hero-btn {
       background: linear-gradient(135deg, var(--gold-bright), var(--gold));
       color: #050b18;
       border: none;
-      padding: 18px 42px;
+      padding: 16px 38px;
       border-radius: 12px;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       font-weight: 900;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
       transition: transform 0.2s, filter 0.2s;
     }
     .shop-now-hero-btn:hover {
@@ -268,14 +270,14 @@
       margin-top: 4px;
     }
     .browse-pack-btn {
-      background: rgba(6, 15, 35, 0.68);
+      background: rgba(6, 15, 35, 0.85);
       color: var(--text);
       border: 1px solid var(--gold-border);
       padding: 12px 16px;
       border-radius: 10px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 800;
-      letter-spacing: 0.6px;
+      letter-spacing: 0.5px;
       text-transform: uppercase;
       cursor: pointer;
       text-align: left;
@@ -285,7 +287,7 @@
       transform: translateX(4px);
       border-color: var(--gold-bright);
       color: var(--gold-bright);
-      background: rgba(11, 28, 66, 0.82);
+      background: rgba(11, 28, 66, 0.95);
     }
 
     .showcase-rack {
@@ -295,67 +297,65 @@
       width: 100%;
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 16px;
+      gap: 14px;
       align-items: stretch;
     }
 
-    /* Frameless / Outline-Free Showcase Items */
     .showcase-slot {
       min-width: 0;
-      background: transparent;
+      background: rgba(6, 14, 30, 0.45);
+      border: 1px solid rgba(250, 204, 21, 0.16);
       border-radius: 14px;
-      padding: 6px;
+      padding: 10px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.3s ease;
+      transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
     }
     .showcase-slot:hover {
-      transform: translateY(-8px) scale(1.02);
+      transform: translateY(-6px);
+      border-color: var(--gold-bright);
+      background: rgba(9, 20, 44, 0.72);
     }
     .showcase-slot img {
       width: 100%;
-      height: 310px;
+      height: 270px;
       object-fit: contain;
       border-radius: 10px;
       display: block;
       margin-bottom: 10px;
-      filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.72));
-    }
-    /* Drops black studio backgrounds cleanly over the gold/blue backdrop */
-    .showcase-slot img.black-bg-blend {
-      mix-blend-mode: lighten;
-      filter: contrast(1.06) brightness(1.04) drop-shadow(0 12px 22px rgba(0, 0, 0, 0.75));
+      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.75));
     }
     .showcase-name {
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       font-weight: 800;
       color: var(--text);
       line-height: 1.25;
-      margin-top: 3px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+      text-align: center;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
     }
 
-    /* Full-Width Outline-Free Marquee */
+    /* Full-Width Marquee */
     .marquee-band {
       width: 100%;
-      margin-top: 6px;
+      margin-top: 16px;
       position: relative;
       z-index: 1;
     }
     .marquee-box {
       width: 100%;
-      background: rgba(6, 15, 35, 0.42);
+      background: rgba(8, 18, 40, 0.78);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
       overflow: hidden;
-      padding: 13px 0;
+      padding: 12px 0;
     }
     .marquee-track {
       display: flex;
       width: max-content;
       animation: scrollLeft 28s linear infinite;
     }
-
     .marquee-group {
       display: flex;
       align-items: center;
@@ -389,10 +389,10 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* Full-Width Outline-Free 3 Categories Strip */
+    /* 3 Categories Strip */
     .three-cats-section {
       width: 100%;
-      margin-top: 12px;
+      margin-top: 20px;
       padding: 0 28px;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -403,30 +403,32 @@
     .cat-banner-card {
       position: relative;
       min-width: 0;
-      min-height: 170px;
+      min-height: 165px;
       border-radius: 14px;
-      background: rgba(6, 15, 35, 0.42);
-      padding: 24px;
+      border: 1px solid var(--border);
+      background: rgba(8, 18, 40, 0.82);
+      padding: 22px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 16px;
       cursor: pointer;
-      transition: transform 0.22s, background 0.22s;
+      transition: transform 0.22s, background 0.22s, border-color 0.22s;
     }
     .cat-banner-card:hover {
       transform: translateY(-3px);
-      background: rgba(11, 28, 66, 0.62);
+      background: rgba(12, 29, 66, 0.95);
+      border-color: var(--gold-border);
     }
     .cat-banner-card h3 {
-      font-size: 1.38rem;
+      font-size: 1.32rem;
       font-weight: 900;
       color: var(--text);
       line-height: 1.15;
     }
-    .cat-banner-card h3 span { color: var(--gold-bright); display: block; font-size: 0.88rem; margin-top: 4px; }
+    .cat-banner-card h3 span { color: var(--gold-bright); display: block; font-size: 0.86rem; margin-top: 4px; }
     .cat-banner-cta {
-      margin-top: 14px;
+      margin-top: 12px;
       display: inline-block;
       color: var(--gold-bright);
       font-size: 0.82rem;
@@ -440,9 +442,6 @@
       object-fit: contain;
       border-radius: 10px;
       flex-shrink: 0;
-    }
-    .cat-banner-visual.black-bg-blend {
-      mix-blend-mode: lighten;
     }
 
     /* Catalog Grid */
@@ -462,7 +461,7 @@
     }
     .filters { display: flex; gap: 8px; flex-wrap: wrap; }
     .filter-btn {
-      background: rgba(8, 18, 40, 0.62);
+      background: rgba(8, 18, 40, 0.85);
       color: var(--text);
       border: 1px solid var(--border);
       padding: 8px 14px;
@@ -485,7 +484,7 @@
       gap: 20px;
     }
     .card {
-      background: rgba(8, 18, 40, 0.68);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       overflow: hidden;
@@ -496,7 +495,7 @@
     }
     .card:hover { transform: translateY(-3px); border-color: var(--gold); }
     .card-img-wrap {
-      background: rgba(4, 9, 23, 0.45);
+      background: rgba(4, 9, 23, 0.65);
       height: 270px;
       display: flex;
       align-items: center;
@@ -763,7 +762,8 @@
       padding: 24px;
       color: var(--text-muted);
       font-size: 0.84rem;
-      background: rgba(5, 13, 30, 0.58);
+      background: #030712;
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
     }
 
     @media (max-width: 1260px) {
@@ -771,21 +771,20 @@
     }
     @media (max-width: 1120px) {
       .header-inner { flex-wrap: wrap; }
-      .vault-stage { grid-template-columns: minmax(0, 1fr); min-height: auto; padding: 36px 24px; }
+      .vault-stage { grid-template-columns: minmax(0, 1fr); min-height: auto; padding: 32px 22px; }
       .showcase-rack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .three-cats-section { grid-template-columns: minmax(0, 1fr); padding: 0 20px; }
     }
     @media (max-width: 640px) {
+      .hero-vault { padding: 14px 16px 0; }
       .brand-icon-raw { width: 96px; height: 96px; }
       .header-search { width: 150px; }
       .showcase-rack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .showcase-slot img { height: 210px; }
+      .showcase-slot img { height: 190px; }
     }
   </style>
 </head>
 <body>
-
-  <div class="studio-backdrop"></div>
 
   <div class="top-utility">
     <div class="top-utility-inner">
@@ -843,7 +842,7 @@
 
       <div class="showcase-rack" id="showcaseRack">
         <div class="showcase-slot" data-showcase-filter="sealed">
-          <img src="sealed-products.jpg" alt="Browse Sealed Products" class="black-bg-blend" />
+          <img src="sealed-products.png" alt="Browse Sealed Products" />
           <div>
             <div class="showcase-name">Browse Sealed Products</div>
           </div>
@@ -864,14 +863,14 @@
         </div>
 
         <div class="showcase-slot" data-showcase-filter="one-piece">
-          <img src="one-piece-singles.jpg" alt="Browse Single One Piece Cards" class="black-bg-blend" />
+          <img src="one-piece-singles.png" alt="Browse Single One Piece Cards" />
           <div>
             <div class="showcase-name">Browse Single One Piece Cards</div>
           </div>
         </div>
 
         <div class="showcase-slot" data-showcase-filter="pokemon">
-          <img src="pokemon-singles.jpg" alt="Browse Pokémon Single Cards" class="black-bg-blend" />
+          <img src="pokemon-singles.png" alt="Browse Pokémon Single Cards" />
           <div>
             <div class="showcase-name">Browse Pokémon Single Cards</div>
           </div>
@@ -905,7 +904,7 @@
         <h3>POKÉMON TCG <span>Vintage & Modern</span></h3>
         <span class="cat-banner-cta">SHOP NOW →</span>
       </div>
-      <img src="sealed-products.jpg" alt="Pokémon TCG" class="cat-banner-visual black-bg-blend" />
+      <img src="base set pack.jpg" alt="Pokémon TCG" class="cat-banner-visual" />
     </div>
 
     <div class="cat-banner-card" data-cat-filter="one-piece">
@@ -913,7 +912,7 @@
         <h3>ONE PIECE TCG <span>Leaders, SPs & Manga</span></h3>
         <span class="cat-banner-cta">SHOP NOW →</span>
       </div>
-      <img src="one-piece-singles.jpg" alt="One Piece TCG" class="cat-banner-visual black-bg-blend" />
+      <img src="oda-signature-one piece-card-game.jpg" alt="One Piece TCG" class="cat-banner-visual" />
     </div>
 
     <div class="cat-banner-card" data-cat-filter="3d-prints">
@@ -921,7 +920,7 @@
         <h3>3D PRODUCTS <span>Props, Frames & Trays</span></h3>
         <span class="cat-banner-cta">SHOP NOW →</span>
       </div>
-      <img src="pokemon-singles.jpg" alt="3D Products" class="cat-banner-visual black-bg-blend" />
+      <img src="gear5 beckett 10.jpg" alt="3D Products" class="cat-banner-visual" />
     </div>
   </section>
 
