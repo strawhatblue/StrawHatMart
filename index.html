@@ -1015,12 +1015,12 @@
       margin-bottom: 0;
     }
 
-    /* Payment Method Icons — Pure Icons Without Outline, Equal Smooth Enlarge on Hover */
+    /* Payment Method Hyperlink Icons — Pure Icons Without Outline, Equal Smooth Enlarge on Hover */
     .payment-options {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 14px;
-      margin: 12px 0 14px;
+      margin: 14px 0 16px;
       align-items: center;
     }
     .pay-option {
@@ -1028,12 +1028,13 @@
       border: none !important;
       outline: none !important;
       box-shadow: none !important;
+      text-decoration: none;
       padding: 8px 4px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      opacity: 0.82;
+      opacity: 0.84;
       transform: scale(1);
       will-change: transform;
       transition: transform 0.24s var(--ease-smooth), opacity 0.22s ease;
@@ -1052,7 +1053,7 @@
     }
     .pay-brand-icon {
       width: 100%;
-      height: 48px;
+      height: 50px;
       border: none !important;
       outline: none !important;
       box-shadow: none !important;
@@ -1141,23 +1142,6 @@
     .order-box h3 { color: #ffffff; font-size: 1.05rem; margin-bottom: 6px; }
     .payment-step-heading { color: #ffffff; font-size: 0.92rem; font-weight: 800; margin-bottom: 4px; }
     .payment-step-sub { font-size: 0.83rem; color: var(--text-muted); margin-bottom: 8px; }
-    .pay-instructions {
-      background: var(--surface-2);
-      border-radius: 8px;
-      padding: 10px;
-      font-size: 0.84rem;
-      margin: 10px 0 14px;
-      white-space: pre-line;
-      color: #ffffff;
-    }
-    .pay-instructions a {
-      color: #ffffff;
-      font-weight: 700;
-      text-decoration: underline;
-    }
-    .pay-instructions a:hover {
-      color: var(--gold-bright);
-    }
     .paid-note {
       font-size: 0.79rem;
       color: var(--text-muted);
@@ -1569,39 +1553,37 @@
         <button type="button" class="submit-btn" id="goToPaymentBtn">Payment Details</button>
       </div>
 
-      <!-- Step 2: Payment Details & Final Submit Order -->
+      <!-- Step 2: Payment Hyperlink Icons & Final Submit Order -->
       <div id="paymentStep" style="display: none;">
         <div class="order-box" id="paymentActivePanel">
           <h3>Payment Details</h3>
           <div class="payment-step-heading">Select Payment Method</div>
           <p class="payment-step-sub">
-            Click an icon to open its payment page, complete the payment, then press Submit Order.
+            Click a payment icon to open its payment link, complete the payment, then press Submit Order.
           </p>
 
           <div class="payment-options">
-            <button type="button" class="pay-option active" data-pay="Revolut" aria-label="Revolut">
+            <a href="https://revolut.me/strawhatblue" target="_blank" rel="noopener noreferrer" class="pay-option active" data-pay="Revolut" aria-label="Revolut">
               <span class="pay-brand-icon">
                 <img src="revolut.png" alt="Revolut" />
               </span>
-            </button>
+            </a>
 
-            <button type="button" class="pay-option" data-pay="IRIS" aria-label="IRIS">
+            <a href="#iris-payment" target="_blank" rel="noopener noreferrer" class="pay-option" data-pay="IRIS" aria-label="IRIS">
               <span class="pay-brand-icon">
                 <img src="iris.png" alt="IRIS" />
               </span>
-            </button>
+            </a>
 
-            <button type="button" class="pay-option" data-pay="PayPal" aria-label="PayPal">
+            <a href="#paypal-payment" target="_blank" rel="noopener noreferrer" class="pay-option" data-pay="PayPal" aria-label="PayPal">
               <span class="pay-brand-icon">
                 <img src="Paypal.png" alt="PayPal" />
               </span>
-            </button>
+            </a>
           </div>
 
-          <div class="pay-instructions" id="paymentDetailsBox"></div>
-
           <p class="paid-note">
-            After sending the payment, click Submit Order below to complete your order.
+            Once payment is sent, click Submit Order below to finalize your order.
           </p>
 
           <button type="button" class="submit-btn" id="finalSubmitOrderBtn">Submit Order</button>
@@ -1719,11 +1701,6 @@
         Revolut: "https://revolut.me/strawhatblue",
         IRIS: "",
         PayPal: ""
-      },
-      paymentDetails: {
-        Revolut: 'Direct Link: <a href="https://revolut.me/strawhatblue" target="_blank" rel="noopener noreferrer">https://revolut.me/strawhatblue</a>',
-        IRIS: "IRIS / Bank Transfer: Add your IBAN / IRIS details here",
-        PayPal: "PayPal: Add your PayPal email or link here"
       }
     };
 
@@ -1752,6 +1729,7 @@
     let lastOrderEmail = "";
     let checkoutStep = "details"; // "details" | "payment"
     let orderCompleted = false;
+    let pendingPaymentReturn = false;
     let drawerCloseTimer = null;
 
     const grid = document.getElementById("productGrid");
@@ -2090,6 +2068,7 @@
         cart.push({ ...product, qty: 1 });
       }
       orderCompleted = false;
+      pendingPaymentReturn = false;
       if (checkoutStep === "payment") {
         checkoutStep = "details";
       }
@@ -2117,6 +2096,7 @@
         item.qty = nextQty;
       }
       orderCompleted = false;
+      pendingPaymentReturn = false;
       if (checkoutStep === "payment") {
         checkoutStep = "details";
       }
@@ -2130,6 +2110,7 @@
       if (!cart.length) {
         checkoutStep = "details";
         orderCompleted = false;
+        pendingPaymentReturn = false;
       }
       updateCartBadge(false);
       renderProducts();
@@ -2185,13 +2166,28 @@
       el.classList.add("step-anim");
     }
 
+    function syncPaymentHref(linkEl, method) {
+      const configured = (STORE_CONFIG.paymentUrls[method] || "").trim();
+      if (configured) {
+        linkEl.href = configured;
+        return;
+      }
+      if (method === "Revolut") {
+        linkEl.href = "https://revolut.me/strawhatblue";
+      } else if (method === "PayPal") {
+        linkEl.href = "https://www.paypal.com/myaccount/transfer/send";
+      } else {
+        linkEl.href = "mailto:" + STORE_CONFIG.email + "?subject=" + encodeURIComponent("IRIS Payment - StrawHatMart");
+      }
+    }
+
     function renderCartDrawer() {
       const container = document.getElementById("cartItemsContainer");
       const detailsStep = document.getElementById("orderDetailsStep");
       const paymentStep = document.getElementById("paymentStep");
       container.innerHTML = "";
 
-      if (!cart.length) {
+      if (!cart.length && !orderCompleted) {
         const p = document.createElement("p");
         p.style.cssText = "color: var(--text-muted); padding: 24px 0;";
         p.textContent = "Your cart is currently empty.";
@@ -2280,13 +2276,10 @@
 
     function updatePaymentStepUI() {
       document.querySelectorAll(".pay-option").forEach(o => {
-        o.classList.toggle("active", o.dataset.pay === selectedPayment);
+        const method = o.dataset.pay;
+        o.classList.toggle("active", method === selectedPayment);
+        syncPaymentHref(o, method);
       });
-
-      const extraInfo = STORE_CONFIG.paymentDetails[selectedPayment] || "";
-      document.getElementById("paymentDetailsBox").innerHTML =
-        (extraInfo ? extraInfo + "\n" : "") +
-        "<strong>Total to Send: €" + lastOrderTotal.toFixed(2) + "</strong>";
 
       const updatedOrderText = lastOrderText.replace(/Payment Method: .*\n/, "Payment Method: " + selectedPayment + "\n");
       document.getElementById("sendOrderMailLink").href = buildMailtoHref(updatedOrderText);
@@ -2306,15 +2299,56 @@
       }
     }
 
+    function finalizeOrderSubmission() {
+      if (!lastOrderText) return;
+      const updatedOrderText = lastOrderText.replace(/Payment Method: .*\n/, "Payment Method: " + selectedPayment + "\n");
+      const mailHref = buildMailtoHref(updatedOrderText);
+
+      cart.forEach(cartItem => {
+        const prod = PRODUCTS.find(p => p.id === cartItem.id);
+        if (prod && typeof prod.stock === "number") {
+          prod.stock = Math.max(0, prod.stock - cartItem.qty);
+          if (prod.stock === 0) prod.sold = true;
+        }
+      });
+      cart = [];
+      pendingPaymentReturn = false;
+      updateCartBadge(false);
+      renderProducts();
+
+      orderCompleted = true;
+      checkoutStep = "payment";
+
+      const container = document.getElementById("cartItemsContainer");
+      const detailsStep = document.getElementById("orderDetailsStep");
+      const paymentStep = document.getElementById("paymentStep");
+      container.innerHTML = "";
+      detailsStep.style.display = "none";
+      paymentStep.style.display = "block";
+      animateStepContainer(paymentStep);
+      updatePaymentStepUI();
+
+      const tempLink = document.createElement("a");
+      tempLink.href = mailHref;
+      tempLink.style.display = "none";
+      document.body.appendChild(tempLink);
+      tempLink.click();
+      document.body.removeChild(tempLink);
+    }
+
     document.querySelectorAll(".pay-option").forEach(opt => {
       opt.addEventListener("click", () => {
         selectedPayment = opt.dataset.pay;
+        syncPaymentHref(opt, selectedPayment);
+        pendingPaymentReturn = true;
         updatePaymentStepUI();
-        const targetUrl = STORE_CONFIG.paymentUrls[selectedPayment];
-        if (targetUrl) {
-          window.open(targetUrl, "_blank", "noopener,noreferrer");
-        }
       });
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && pendingPaymentReturn && checkoutStep === "payment" && !orderCompleted && cart.length > 0) {
+        finalizeOrderSubmission();
+      }
     });
 
     function calculateShipping(subtotal, zone) {
@@ -2386,55 +2420,24 @@
         "TOTAL: €" + total.toFixed(2);
 
       orderCompleted = false;
+      pendingPaymentReturn = false;
       checkoutStep = "payment";
       renderCartDrawer();
     }
 
     document.getElementById("goToPaymentBtn").addEventListener("click", preparePaymentDetails);
-
-    document.getElementById("finalSubmitOrderBtn").addEventListener("click", () => {
-      const updatedOrderText = lastOrderText.replace(/Payment Method: .*\n/, "Payment Method: " + selectedPayment + "\n");
-      const mailHref = buildMailtoHref(updatedOrderText);
-
-      cart.forEach(cartItem => {
-        const prod = PRODUCTS.find(p => p.id === cartItem.id);
-        if (prod && typeof prod.stock === "number") {
-          prod.stock = Math.max(0, prod.stock - cartItem.qty);
-          if (prod.stock === 0) prod.sold = true;
-        }
-      });
-      cart = [];
-      updateCartBadge(false);
-      renderProducts();
-
-      orderCompleted = true;
-      checkoutStep = "payment";
-
-      const container = document.getElementById("cartItemsContainer");
-      const detailsStep = document.getElementById("orderDetailsStep");
-      const paymentStep = document.getElementById("paymentStep");
-      container.innerHTML = "";
-      detailsStep.style.display = "none";
-      paymentStep.style.display = "block";
-      animateStepContainer(paymentStep);
-      updatePaymentStepUI();
-
-      const tempLink = document.createElement("a");
-      tempLink.href = mailHref;
-      tempLink.style.display = "none";
-      document.body.appendChild(tempLink);
-      tempLink.click();
-      document.body.removeChild(tempLink);
-    });
+    document.getElementById("finalSubmitOrderBtn").addEventListener("click", finalizeOrderSubmission);
 
     document.getElementById("startNewOrderBtn").addEventListener("click", () => {
       orderCompleted = false;
+      pendingPaymentReturn = false;
       checkoutStep = "details";
       closeCart();
     });
 
     document.getElementById("backToOrderDetailsBtn").addEventListener("click", () => {
       orderCompleted = false;
+      pendingPaymentReturn = false;
       checkoutStep = "details";
       renderCartDrawer();
     });
