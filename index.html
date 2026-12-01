@@ -426,7 +426,7 @@
     .cat-banner-card {
       position: relative;
       min-width: 0;
-      min-height: 165px;
+      min-height: 174px;
       border-radius: 14px;
       border: 1px solid rgba(250, 204, 21, 0.28);
       background:
@@ -466,8 +466,8 @@
       letter-spacing: 0.6px;
     }
     .cat-banner-visual {
-      width: 124px;
-      height: 124px;
+      width: 128px;
+      height: 128px;
       object-fit: contain;
       border-radius: 10px;
       flex-shrink: 0;
@@ -475,13 +475,22 @@
         drop-shadow(0 0 9px rgba(250, 204, 21, 0.42))
         drop-shadow(0 0 18px rgba(234, 179, 8, 0.22))
         drop-shadow(0 8px 16px rgba(0, 0, 0, 0.7));
-      transition: filter 0.25s ease;
+      transition: filter 0.25s ease, transform 0.25s ease;
+    }
+    .cat-banner-visual.cat-banner-visual-op {
+      width: 156px;
+      height: 156px;
+      transform: scale(1.2);
+      transform-origin: center right;
     }
     .cat-banner-card:hover .cat-banner-visual {
       filter:
         drop-shadow(0 0 13px rgba(250, 204, 21, 0.62))
         drop-shadow(0 0 24px rgba(234, 179, 8, 0.36))
         drop-shadow(0 10px 20px rgba(0, 0, 0, 0.8));
+    }
+    .cat-banner-card:hover .cat-banner-visual.cat-banner-visual-op {
+      transform: scale(1.24);
     }
 
     /* Catalog Grid */
@@ -991,7 +1000,7 @@
         <h3>ONE PIECE TCG <span>Leaders, SPs & Manga</span></h3>
         <span class="cat-banner-cta">SHOP NOW →</span>
       </div>
-      <img src="slabs.png" alt="One Piece TCG" class="cat-banner-visual" />
+      <img src="slabs.png" alt="One Piece TCG" class="cat-banner-visual cat-banner-visual-op" />
     </div>
 
     <div class="cat-banner-card" data-cat-filter="3d-prints">
