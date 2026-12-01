@@ -1254,18 +1254,49 @@
       flex-wrap: wrap;
       gap: 10px;
     }
+    .footer-social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      opacity: 0.88;
+      transform: translateY(0);
+      transition: opacity 0.2s ease, transform 0.2s ease, filter 0.2s ease;
+    }
+    .footer-social-link:hover,
+    .footer-social-link:focus-visible {
+      opacity: 1;
+      transform: translateY(-1px);
+      filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.28));
+      outline: none;
+    }
+    .footer-social-icon {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+      display: block;
+    }
     .footer-contact-link {
       color: #ffffff;
       text-decoration: none;
       font-weight: 700;
-      transition: color 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: color 0.2s ease, transform 0.2s ease;
     }
-    .footer-contact-link:hover { color: var(--gold-bright); text-decoration: underline; }
+    .footer-contact-link:hover,
+    .footer-contact-link:focus-visible {
+      color: var(--gold-bright);
+      text-decoration: underline;
+      transform: translateY(-1px);
+      outline: none;
+    }
 
     @media (prefers-reduced-motion: reduce) {
       .marquee-track { animation: none; }
       .collector-btn.adding::after { animation: none; }
-      .drawer-backdrop, .drawer, .cart-item, .step-anim, .pay-option, .success-banner {
+      .drawer-backdrop, .drawer, .cart-item, .step-anim, .pay-option, .success-banner, .footer-social-link, .footer-contact-link {
         animation: none !important;
         transition: none !important;
       }
@@ -1676,11 +1707,27 @@
   <footer>
     <div class="footer-inner">
       <span>&copy; 2026 StrawHatMart</span>
-      <span>•</span>
+      <a
+        href="https://www.instagram.com/strawhatmart/"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="footer-social-link"
+        aria-label="StrawHatMart Instagram"
+        title="Instagram"
+      >
+        <img src="instagram.png" alt="Instagram" class="footer-social-icon" />
+      </a>
       <span>Contact Us:</span>
       <strong>StrawHatMart</strong>
-      <span>•</span>
-      <a href="mailto:strawhatmart@gmail.com" class="footer-contact-link">strawhatmart@gmail.com</a>
+      <a
+        href="mailto:strawhatmart@gmail.com"
+        class="footer-contact-link"
+        aria-label="Email StrawHatMart"
+        title="Gmail"
+      >
+        <img src="gmail.png" alt="Gmail" class="footer-social-icon" />
+        <span>strawhatmart@gmail.com</span>
+      </a>
     </div>
   </footer>
 
