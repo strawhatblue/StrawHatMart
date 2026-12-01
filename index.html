@@ -849,6 +849,11 @@
       margin: 10px 0;
       white-space: pre-line;
     }
+    .pay-instructions a {
+      color: var(--gold-bright);
+      font-weight: 700;
+      text-decoration: underline;
+    }
     .action-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
     .btn-email {
       background: linear-gradient(135deg, var(--gold-bright), var(--gold));
@@ -1244,13 +1249,25 @@
         world: 40.00
       },
       paymentDetails: {
-        Revolut: "Revolut: @strawhatblue",
+        Revolut: 'Revolut Tag: @strawhatblue\nDirect Link: <a href="https://revolut.me/strawhatblue" target="_blank" rel="noopener noreferrer">https://revolut.me/strawhatblue</a>',
         IRIS: "IRIS / Bank Transfer: Add your IBAN / IRIS details here",
         PayPal: "PayPal: Add your PayPal email or link here"
       }
     };
 
-    const PRODUCTS = [];
+    const PRODUCTS = [
+      {
+        id: "test-luffy-01",
+        title: "Monkey D. Luffy Promo (TEST ITEM)",
+        category: "one-piece",
+        grade: "PSA 10",
+        isSlab: true,
+        price: 10.00,
+        image: "one-piece-singles.png",
+        description: "Sample listing to test cart, shipping rates, and Revolut checkout flow.",
+        sold: false
+      }
+    ];
 
     let cart = [];
     let selectedPayment = "Revolut";
