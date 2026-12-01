@@ -1015,50 +1015,48 @@
       margin-bottom: 0;
     }
 
-    /* Payment Method Icons — No Outline, Smooth Enlarge on Hover */
+    /* Payment Method Icons — Pure Icons Without Outline, Equal Smooth Enlarge on Hover */
     .payment-options {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin: 10px 0 14px;
+      gap: 14px;
+      margin: 12px 0 14px;
       align-items: center;
     }
     .pay-option {
-      background: transparent;
-      border: none;
-      outline: none;
-      box-shadow: none;
-      color: #ffffff;
-      padding: 6px 4px;
+      background: transparent !important;
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+      padding: 8px 4px;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
       cursor: pointer;
-      font-size: 0.84rem;
-      font-weight: 800;
-      opacity: 0.78;
+      opacity: 0.82;
       transform: scale(1);
-      transition: transform 0.24s var(--ease-smooth), opacity 0.22s ease, color 0.2s ease;
+      will-change: transform;
+      transition: transform 0.24s var(--ease-smooth), opacity 0.22s ease;
     }
-    .pay-option:hover {
+    .pay-option:hover,
+    .pay-option:focus-visible {
       opacity: 1;
-      transform: scale(1.08);
-      color: #ffffff;
+      transform: scale(1.1);
     }
     .pay-option.active {
       opacity: 1;
       transform: scale(1.06);
-      color: #ffffff;
+    }
+    .pay-option.active:hover {
+      transform: scale(1.12);
     }
     .pay-brand-icon {
       width: 100%;
-      height: 46px;
-      border: none;
-      outline: none;
-      box-shadow: none;
-      background: transparent;
+      height: 48px;
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1072,9 +1070,9 @@
       height: auto;
       object-fit: contain;
       display: block;
-      border: none;
-      outline: none;
-      box-shadow: none;
+      border: none !important;
+      outline: none !important;
+      box-shadow: none !important;
     }
 
     .customs-notice {
@@ -1577,42 +1575,38 @@
           <h3>Payment Details</h3>
           <div class="payment-step-heading">Select Payment Method</div>
           <p class="payment-step-sub">
-            Send the total amount using one of the options below, then press Submit Order.
+            Click an icon to open its payment page, complete the payment, then press Submit Order.
           </p>
 
           <div class="payment-options">
-            <div class="pay-option active" data-pay="Revolut" title="Revolut">
-              <div class="pay-brand-icon">
+            <button type="button" class="pay-option active" data-pay="Revolut" aria-label="Revolut">
+              <span class="pay-brand-icon">
                 <img src="revolut.png" alt="Revolut" />
-              </div>
-              <span>Revolut</span>
-            </div>
+              </span>
+            </button>
 
-            <div class="pay-option" data-pay="IRIS" title="IRIS Payments">
-              <div class="pay-brand-icon">
+            <button type="button" class="pay-option" data-pay="IRIS" aria-label="IRIS">
+              <span class="pay-brand-icon">
                 <img src="iris.png" alt="IRIS" />
-              </div>
-              <span>IRIS</span>
-            </div>
+              </span>
+            </button>
 
-            <div class="pay-option" data-pay="PayPal" title="PayPal">
-              <div class="pay-brand-icon">
+            <button type="button" class="pay-option" data-pay="PayPal" aria-label="PayPal">
+              <span class="pay-brand-icon">
                 <img src="Paypal.png" alt="PayPal" />
-              </div>
-              <span>PayPal</span>
-            </div>
+              </span>
+            </button>
           </div>
 
           <div class="pay-instructions" id="paymentDetailsBox"></div>
 
           <p class="paid-note">
-            Once you have sent the payment, click Submit Order below to finalize your order and send the confirmation email.
+            After sending the payment, click Submit Order below to complete your order.
           </p>
 
           <button type="button" class="submit-btn" id="finalSubmitOrderBtn">Submit Order</button>
 
           <div class="action-stack">
-            <button type="button" class="btn-secondary" id="copyOrderBtn">📋 Copy Order Text</button>
             <button type="button" class="btn-secondary" id="backToOrderDetailsBtn">← Back to Order Details</button>
           </div>
         </div>
@@ -1720,6 +1714,11 @@
         gr_elta_tracked: 12.00,
         eu_elta_tracked: 25.00,
         us_elta_tracked: 40.00
+      },
+      paymentUrls: {
+        Revolut: "https://revolut.me/strawhatblue",
+        IRIS: "",
+        PayPal: ""
       },
       paymentDetails: {
         Revolut: 'Revolut Tag: @strawhatblue\nDirect Link: <a href="https://revolut.me/strawhatblue" target="_blank" rel="noopener noreferrer">https://revolut.me/strawhatblue</a>',
@@ -2311,6 +2310,10 @@
       opt.addEventListener("click", () => {
         selectedPayment = opt.dataset.pay;
         updatePaymentStepUI();
+        const targetUrl = STORE_CONFIG.paymentUrls[selectedPayment];
+        if (targetUrl) {
+          window.open(targetUrl, "_blank", "noopener,noreferrer");
+        }
       });
     });
 
@@ -2393,7 +2396,6 @@
       const updatedOrderText = lastOrderText.replace(/Payment Method: .*\n/, "Payment Method: " + selectedPayment + "\n");
       const mailHref = buildMailtoHref(updatedOrderText);
 
-      // Deduct ordered quantities from stock and clear cart
       cart.forEach(cartItem => {
         const prod = PRODUCTS.find(p => p.id === cartItem.id);
         if (prod && typeof prod.stock === "number") {
@@ -2417,7 +2419,6 @@
       animateStepContainer(paymentStep);
       updatePaymentStepUI();
 
-      // Trigger email client with order details (and copy to customer email)
       const tempLink = document.createElement("a");
       tempLink.href = mailHref;
       tempLink.style.display = "none";
@@ -2436,11 +2437,6 @@
       orderCompleted = false;
       checkoutStep = "details";
       renderCartDrawer();
-    });
-
-    document.getElementById("copyOrderBtn").addEventListener("click", () => {
-      const textToCopy = lastOrderText.replace(/Payment Method: .*\n/, "Payment Method: " + selectedPayment + "\n");
-      navigator.clipboard.writeText(textToCopy).then(() => alert("Order summary copied to clipboard!"));
     });
 
     function openQuestionModal(topic) {
