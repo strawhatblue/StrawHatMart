@@ -448,10 +448,136 @@
       100% { transform: translate3d(calc(-1 * var(--marquee-shift)), 0, 0); }
     }
 
+    /* Video Reels Showcase Section */
+    .reels-section {
+      width: 100%;
+      margin-top: 22px;
+      padding: 0 28px;
+      position: relative;
+      z-index: 1;
+    }
+    .reels-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .reels-header h2 {
+      font-size: 1.22rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #ffffff;
+    }
+    .reels-header span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+    .reels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .reel-card {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
+    }
+    .reel-media-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 14;
+      max-height: 440px;
+      background: #060609;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .reel-media-box video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .reel-placeholder {
+      padding: 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .reel-placeholder strong {
+      color: var(--gold-bright);
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .reel-footer {
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .reel-title-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .reel-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .reel-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+    .reel-audio-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .reel-mute-btn {
+      background: var(--surface-2);
+      color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+    .reel-mute-btn:hover {
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+    }
+    .reel-volume-slider {
+      flex: 1;
+      accent-color: var(--gold-bright);
+      cursor: pointer;
+    }
+
     /* 3 Categories Strip */
     .three-cats-section {
       width: 100%;
-      margin-top: 20px;
+      margin-top: 24px;
       padding: 0 28px;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1294,10 +1420,12 @@
       .vault-stage { grid-template-columns: minmax(0, 1fr); min-height: auto; padding: 32px 22px; }
       .hero-left-clean { align-self: auto; padding-top: 0; }
       .showcase-rack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .reels-grid { grid-template-columns: minmax(0, 1fr); }
       .three-cats-section { grid-template-columns: minmax(0, 1fr); padding: 0 20px; }
     }
     @media (max-width: 640px) {
       .hero-vault { padding: 14px 16px 0; }
+      .reels-section { padding: 0 20px; }
       .brand-icon-raw { width: 118px; height: 118px; }
       .header-right { gap: 14px; }
       .search-action-group.open .header-search,
@@ -1426,6 +1554,75 @@
           <span class="marquee-item"><span class="sb-emblem"><img src="sb.png" alt="SB" class="sb-badge-img" /></span> BUNDLE DEALS: <span class="marquee-highlight">10% OFF MULTI-ITEMS</span></span>
           <span class="marquee-item"><span class="sb-emblem"><img src="sb.png" alt="SB" class="sb-badge-img" /></span> <span class="marquee-highlight">FREE GIFT WITH EVERY ORDER</span></span>
           <span class="marquee-item"><span class="sb-emblem"><img src="sb.png" alt="SB" class="sb-badge-img" /></span> JOIN THE <span class="marquee-highlight">STRAW HAT CREW MEMBERSHIP</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reels-section" id="reelsSection">
+    <div class="reels-header">
+      <h2>Collector Reels</h2>
+      <span>Muted by default — click unmute or slide volume to listen</span>
+    </div>
+    <div class="reels-grid">
+      <div class="reel-card">
+        <div class="reel-media-box">
+          <video
+            src="instavideo.mp4"
+            autoplay
+            loop
+            muted
+            playsinline
+            preload="metadata"
+          ></video>
+        </div>
+        <div class="reel-footer">
+          <div class="reel-title-row">
+            <span class="reel-title">Expedition Dragonite Slab</span>
+            <span class="reel-tag">Instagram Reel</span>
+          </div>
+          <div class="reel-audio-bar">
+            <button type="button" class="reel-mute-btn" data-muted="true">Unmute</button>
+            <input type="range" class="reel-volume-slider" min="0" max="1" step="0.05" value="0" aria-label="Volume" />
+          </div>
+        </div>
+      </div>
+
+      <div class="reel-card">
+        <div class="reel-media-box">
+          <div class="reel-placeholder">
+            <strong>Next Reel Slot</strong>
+            <span>Add another .mp4 file later (e.g. pulls, One Piece SPs, or 3D prints)</span>
+          </div>
+        </div>
+        <div class="reel-footer">
+          <div class="reel-title-row">
+            <span class="reel-title">Upcoming Showcase Clip</span>
+            <span class="reel-tag">Preview</span>
+          </div>
+          <div class="reel-audio-bar">
+            <button type="button" class="reel-mute-btn" disabled>Muted</button>
+            <input type="range" class="reel-volume-slider" min="0" max="1" step="0.05" value="0" disabled aria-label="Volume" />
+          </div>
+        </div>
+      </div>
+
+      <div class="reel-card">
+        <div class="reel-media-box">
+          <div class="reel-placeholder">
+            <strong>3D &amp; Vault Clip</strong>
+            <span>Add a 3rd .mp4 clip whenever ready</span>
+          </div>
+        </div>
+        <div class="reel-footer">
+          <div class="reel-title-row">
+            <span class="reel-title">Upcoming Showcase Clip</span>
+            <span class="reel-tag">Preview</span>
+          </div>
+          <div class="reel-audio-bar">
+            <button type="button" class="reel-mute-btn" disabled>Muted</button>
+            <input type="range" class="reel-volume-slider" min="0" max="1" step="0.05" value="0" disabled aria-label="Volume" />
+          </div>
         </div>
       </div>
     </div>
@@ -1768,6 +1965,47 @@
     const grid = document.getElementById("productGrid");
     const searchInput = document.getElementById("searchInput");
     const searchActionGroup = document.getElementById("searchActionGroup");
+
+    // Reel audio controls (muted by default)
+    document.querySelectorAll(".reel-card").forEach(card => {
+      const video = card.querySelector("video");
+      const muteBtn = card.querySelector(".reel-mute-btn");
+      const slider = card.querySelector(".reel-volume-slider");
+      if (!video || !muteBtn || !slider) return;
+
+      video.muted = true;
+      video.volume = 0.6;
+      slider.value = "0";
+
+      function syncAudioUI() {
+        if (video.muted || video.volume === 0) {
+          muteBtn.textContent = "Unmute";
+          slider.value = "0";
+        } else {
+          muteBtn.textContent = "Mute";
+          slider.value = String(video.volume);
+        }
+      }
+
+      muteBtn.addEventListener("click", () => {
+        if (video.muted || video.volume === 0) {
+          video.muted = false;
+          if (video.volume === 0) video.volume = 0.6;
+          video.play().catch(() => {});
+        } else {
+          video.muted = true;
+        }
+        syncAudioUI();
+      });
+
+      slider.addEventListener("input", () => {
+        const vol = parseFloat(slider.value);
+        video.volume = vol;
+        video.muted = vol === 0;
+        if (!video.muted) video.play().catch(() => {});
+        syncAudioUI();
+      });
+    });
 
     function getProductStock(item) {
       if (item.sold) return 0;
