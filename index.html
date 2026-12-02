@@ -18,6 +18,9 @@
       --white-outline-soft: rgba(255, 255, 255, 0.28);
       --blue-accent: #38bdf8;
       --blue-deep: #0284c7;
+      --red-deal: #ff4d6d;
+      --red-deal-border: rgba(225, 29, 72, 0.58);
+      --red-deal-glow: rgba(225, 29, 72, 0.26);
       --text: #ffffff;
       --text-muted: #b8bcc6;
       --gold: #eab308;
@@ -123,12 +126,12 @@
       transition: color 0.2s, text-shadow 0.2s;
     }
     .nav-btn:hover {
-      color: var(--gold-bright);
-      text-shadow: 0 0 12px rgba(250, 204, 21, 0.35);
+      color: var(--blue-accent);
+      text-shadow: 0 0 12px rgba(56, 189, 248, 0.38);
     }
     .nav-btn.active {
-      color: var(--gold-bright);
-      text-shadow: 0 0 14px rgba(250, 204, 21, 0.45);
+      color: var(--blue-accent);
+      text-shadow: 0 0 14px rgba(56, 189, 248, 0.48);
     }
 
     /* Minimal Outline Icons — Crisp White with Gentle White Outline on Hover */
@@ -430,6 +433,15 @@
       gap: 12px;
       flex-shrink: 0;
     }
+    .marquee-item.bundle-deal-item {
+      padding: 5px 14px 5px 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(58, 9, 19, 0.82) 0%, rgba(26, 6, 11, 0.88) 55%, rgba(10, 10, 14, 0.92) 100%);
+      border: 1px solid var(--red-deal-border);
+      box-shadow:
+        0 0 12px var(--red-deal-glow),
+        inset 0 0 10px rgba(225, 29, 72, 0.14);
+    }
     .sb-emblem {
       display: inline-flex;
       align-items: center;
@@ -452,6 +464,10 @@
       box-shadow: none;
     }
     .marquee-highlight { color: var(--gold-bright); }
+    .marquee-deal-red {
+      color: var(--red-deal);
+      text-shadow: 0 0 10px rgba(255, 77, 109, 0.32);
+    }
 
     @keyframes seamlessScroll {
       0% { transform: translate3d(0, 0, 0); }
@@ -1600,7 +1616,7 @@
           <span class="marquee-item"><span class="sb-emblem"><img src="sb.png" alt="SB" class="sb-badge-img" /></span> <span class="marquee-highlight">FREE SHIPPING ON ORDERS OVER €1,000</span></span>
           <span class="marquee-item"><span class="sb-emblem"><img src="sb.png" alt="SB" class="sb-badge-img" /></span> <span class="marquee-highlight">SHIPS IN UNDER 24H</span></span>
           <span class="marquee-item"><span class="sb-emblem"><img src="sb.png" alt="SB" class="sb-badge-img" /></span> <span class="marquee-highlight">FREE PACK EVERY €250 SPENT</span></span>
-          <span class="marquee-item"><span class="sb-emblem"><img src="sb.png" alt="SB" class="sb-badge-img" /></span> BUNDLE DEALS: <span class="marquee-highlight">10% OFF MULTI-ITEMS</span></span>
+          <span class="marquee-item bundle-deal-item"><span class="sb-emblem"><img src="sb.png" alt="SB" class="sb-badge-img" /></span> BUNDLE DEALS: <span class="marquee-deal-red">10% OFF MULTI-ITEMS</span></span>
           <span class="marquee-item"><span class="sb-emblem"><img src="sb.png" alt="SB" class="sb-badge-img" /></span> <span class="marquee-highlight">FREE GIFT WITH EVERY ORDER</span></span>
           <span class="marquee-item"><span class="sb-emblem"><img src="sb.png" alt="SB" class="sb-badge-img" /></span> JOIN THE <span class="marquee-highlight">STRAW HAT CREW MEMBERSHIP</span></span>
         </div>
