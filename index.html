@@ -18,9 +18,8 @@
       --white-outline-soft: rgba(255, 255, 255, 0.28);
       --blue-accent: #38bdf8;
       --blue-deep: #0284c7;
-      --red-pure: #ef233c;
-      --red-bright: #ff2a3c;
-      --red-deep-border: rgba(220, 38, 38, 0.85);
+      --red-dark-accent: #ef4444;
+      --red-dark-border: rgba(185, 28, 28, 0.88);
       --text: #ffffff;
       --text-muted: #b8bcc6;
       --gold: #eab308;
@@ -94,6 +93,7 @@
       align-items: center;
       text-decoration: none;
       flex-shrink: 0;
+      cursor: pointer;
     }
     .brand-icon-raw {
       width: 156px;
@@ -230,7 +230,7 @@
     .vault-stage {
       position: relative;
       width: 100%;
-      min-height: 650px;
+      min-height: 620px;
       border-radius: 18px;
       overflow: hidden;
       border: none;
@@ -335,16 +335,16 @@
     }
     .showcase-media-box {
       width: 100%;
-      height: 360px;
+      height: 340px;
       display: flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 16px;
     }
-    /* Uniform sizing across all 5 Collector Showcase items + gold image glow */
+    /* Balanced & uniform sizing across all 5 Collector Showcase items */
     .showcase-slot img {
-      max-width: 90%;
-      max-height: 90%;
+      max-width: 82%;
+      max-height: 82%;
       width: auto;
       height: auto;
       object-fit: contain;
@@ -393,7 +393,7 @@
       box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.08), 0 10px 22px rgba(0, 0, 0, 0.9);
     }
 
-    /* Seamless Continuous Marquee — Deep Pure Red Glowing Border Across the Whole Moving Bar */
+    /* Seamless Continuous Marquee — Darker Crimson Outline & Glow Across the Moving Bar */
     .marquee-band {
       width: 100%;
       margin-top: 20px;
@@ -402,13 +402,13 @@
     }
     .marquee-box {
       width: 100%;
-      background: rgba(14, 3, 6, 0.94);
-      border-top: 1.5px solid var(--red-deep-border);
-      border-bottom: 1.5px solid var(--red-deep-border);
+      background: rgba(11, 2, 4, 0.95);
+      border-top: 2px solid var(--red-dark-border);
+      border-bottom: 2px solid var(--red-dark-border);
       box-shadow:
-        0 0 14px rgba(220, 38, 38, 0.48),
-        0 0 30px rgba(185, 28, 28, 0.28),
-        inset 0 0 18px rgba(153, 27, 27, 0.22);
+        0 0 16px rgba(153, 27, 27, 0.62),
+        0 0 34px rgba(127, 29, 29, 0.36),
+        inset 0 0 22px rgba(127, 29, 29, 0.26);
       overflow: hidden;
       padding: 15px 0;
     }
@@ -464,12 +464,12 @@
       box-shadow: none;
     }
     .marquee-highlight {
-      color: var(--red-bright);
-      text-shadow: 0 0 12px rgba(239, 35, 60, 0.42);
+      color: var(--red-dark-accent);
+      text-shadow: 0 0 12px rgba(185, 28, 28, 0.52);
     }
     .marquee-deal-red {
-      color: var(--red-bright);
-      text-shadow: 0 0 12px rgba(239, 35, 60, 0.48);
+      color: var(--red-dark-accent);
+      text-shadow: 0 0 12px rgba(185, 28, 28, 0.58);
     }
 
     @keyframes seamlessScroll {
@@ -1482,7 +1482,7 @@
 
     @media (max-width: 1260px) {
       .showcase-rack { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .showcase-media-box { height: 290px; }
+      .showcase-media-box { height: 280px; }
     }
     @media (max-width: 1120px) {
       .header-inner { flex-wrap: wrap; }
@@ -1501,7 +1501,7 @@
       .header-search:not(:placeholder-shown) { width: 120px; }
       .hero-subline { font-size: 1.55rem; }
       .showcase-rack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .showcase-media-box { height: 210px; }
+      .showcase-media-box { height: 200px; }
       .showcase-name { font-size: 0.9rem; padding: 8px 8px; min-height: 46px; }
       .featured-reel-frame { width: min(360px, 100%); max-height: 580px; }
       .address-row-split, .address-row-half { grid-template-columns: 1fr; }
@@ -1516,7 +1516,7 @@
 
   <header>
     <div class="header-inner">
-      <a href="#top" class="brand-link" id="top">
+      <a href="#top" class="brand-link" id="top" title="Refresh StrawHatMart">
         <img src="StrawHatMart-icon-Photoroom.png" alt="StrawHatMart Logo" class="brand-icon-raw" id="brandIcon" />
       </a>
 
@@ -2041,6 +2041,12 @@
     const grid = document.getElementById("productGrid");
     const searchInput = document.getElementById("searchInput");
     const searchActionGroup = document.getElementById("searchActionGroup");
+
+    // Reload page when clicking StrawHatMart top-left brand icon
+    document.getElementById("top").addEventListener("click", e => {
+      e.preventDefault();
+      window.location.reload();
+    });
 
     // TikTok-style top-left speaker + volume drag/slider + foreground lightbox
     const featuredReelFrame = document.getElementById("featuredReelFrame");
