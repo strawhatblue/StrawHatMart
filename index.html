@@ -15,6 +15,7 @@
       --gold-border: rgba(250, 204, 21, 0.34);
       --gold-outline-subtle: rgba(250, 204, 21, 0.42);
       --gold-outline-hover: rgba(250, 204, 21, 0.78);
+      --white-outline-soft: rgba(255, 255, 255, 0.28);
       --text: #ffffff;
       --text-muted: #b8bcc6;
       --gold: #eab308;
@@ -37,7 +38,7 @@
 
     body {
       background:
-        radial-gradient(circle at 18% 12%, rgba(250, 204, 21, 0.06), transparent 40%),
+        radial-gradient(circle at 18% 12%, rgba(255, 255, 255, 0.04), transparent 40%),
         radial-gradient(circle at 82% 20%, rgba(255, 255, 255, 0.04), transparent 42%),
         linear-gradient(180deg, #070709 0%, #040406 55%, #020203 100%);
       color: var(--text);
@@ -90,8 +91,8 @@
       flex-shrink: 0;
     }
     .brand-icon-raw {
-      width: 152px;
-      height: 152px;
+      width: 156px;
+      height: 156px;
       object-fit: contain;
       display: block;
       border: none;
@@ -128,11 +129,11 @@
       text-shadow: 0 0 14px rgba(250, 204, 21, 0.45);
     }
 
-    /* Minimal Outline Icons */
+    /* Minimal Outline Icons — Crisp White with Gentle White Outline on Hover */
     .header-right {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 14px;
       flex-shrink: 0;
     }
 
@@ -144,19 +145,24 @@
 
     .bare-icon-btn {
       background: transparent;
-      border: none;
+      border: 1px solid transparent;
+      border-radius: 10px;
       outline: none;
-      padding: 4px;
+      padding: 6px;
       cursor: pointer;
       color: #ffffff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       position: relative;
-      transition: color 0.18s ease, transform 0.18s ease;
+      transition: color 0.18s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, transform 0.18s ease;
     }
-    .bare-icon-btn:hover {
-      color: var(--gold-bright);
+    .bare-icon-btn:hover,
+    .bare-icon-btn:focus-visible {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--white-outline-soft);
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.06);
       transform: translateY(-1px);
     }
     .bare-icon-btn svg {
@@ -164,7 +170,7 @@
       height: 24px;
       stroke: currentColor;
       fill: none;
-      stroke-width: 2.1;
+      stroke-width: 2.25;
       stroke-linecap: round;
       stroke-linejoin: round;
       display: block;
@@ -191,16 +197,17 @@
     }
     .header-search:focus {
       outline: none;
-      border-bottom-color: var(--gold-bright);
+      border-bottom-color: #ffffff;
     }
 
     .cart-icon-btn {
-      gap: 5px;
+      gap: 6px;
+      padding: 6px 9px;
     }
     .cart-count-inline {
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 800;
-      color: var(--gold-bright);
+      color: #ffffff;
       line-height: 1;
       transition: transform 0.25s var(--ease-smooth);
     }
@@ -208,23 +215,17 @@
       transform: translateY(-2px);
     }
 
-    /* Hero Banner + Right Portrait Reel Split */
+    /* Hero Banner */
     .hero-vault {
       width: 100%;
       padding: 18px 24px 0;
       position: relative;
       z-index: 1;
     }
-    .hero-split-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 280px;
-      gap: 18px;
-      align-items: stretch;
-    }
     .vault-stage {
       position: relative;
       width: 100%;
-      height: 500px;
+      min-height: 520px;
       border-radius: 18px;
       overflow: hidden;
       border: none;
@@ -237,10 +238,10 @@
       background-size: cover;
       background-repeat: no-repeat;
       display: grid;
-      grid-template-columns: 190px minmax(0, 1fr);
+      grid-template-columns: 215px minmax(0, 1fr);
       align-items: center;
-      gap: 12px;
-      padding: 24px 18px;
+      gap: 14px;
+      padding: 28px 20px;
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75);
     }
 
@@ -253,13 +254,13 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 16px;
+      gap: 18px;
     }
     .hero-subline {
-      font-size: 1.65rem;
+      font-size: 1.85rem;
       line-height: 1.08;
       text-transform: uppercase;
-      letter-spacing: 1.3px;
+      letter-spacing: 1.4px;
       color: #ffffff;
       font-weight: 900;
       border: none;
@@ -280,22 +281,22 @@
       color: #ffffff;
       border: 1.5px solid rgba(255, 255, 255, 0.35);
       outline: none;
-      padding: 13px 26px;
+      padding: 14px 30px;
       border-radius: 12px;
-      font-size: 1rem;
+      font-size: 1.05rem;
       font-weight: 900;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.5px;
       text-transform: uppercase;
       cursor: pointer;
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.75);
       transition: transform 0.2s, background 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
     }
     .shop-now-hero-btn:hover {
-      transform: translateY(-2px) scale(1.03);
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #050507;
-      border-color: var(--gold-bright);
-      box-shadow: 0 0 22px rgba(250, 204, 21, 0.45), 0 14px 32px rgba(0, 0, 0, 0.75);
+      transform: translateY(-2px) scale(1.02);
+      background: #18181f;
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.65);
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1), 0 14px 32px rgba(0, 0, 0, 0.85);
     }
 
     .showcase-rack {
@@ -303,10 +304,9 @@
       z-index: 2;
       min-width: 0;
       width: 100%;
-      height: 100%;
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 10px;
+      gap: 12px;
       align-items: end;
     }
 
@@ -325,11 +325,11 @@
       transition: transform 0.28s ease;
     }
     .showcase-slot:hover {
-      transform: translateY(-6px) scale(1.02);
+      transform: translateY(-7px) scale(1.02);
     }
     .showcase-media-box {
       width: 100%;
-      height: 270px;
+      height: 295px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -346,15 +346,15 @@
       border-radius: 10px;
       display: block;
       filter:
-        drop-shadow(0 0 11px rgba(250, 204, 21, 0.56))
-        drop-shadow(0 0 24px rgba(234, 179, 8, 0.34))
-        drop-shadow(0 18px 30px rgba(0, 0, 0, 0.9));
+        drop-shadow(0 0 10px rgba(255, 255, 255, 0.26))
+        drop-shadow(0 0 22px rgba(255, 255, 255, 0.14))
+        drop-shadow(0 18px 30px rgba(0, 0, 0, 0.92));
       transition: filter 0.25s ease;
     }
     .showcase-slot:hover img {
       filter:
-        drop-shadow(0 0 16px rgba(250, 204, 21, 0.78))
-        drop-shadow(0 0 32px rgba(234, 179, 8, 0.48))
+        drop-shadow(0 0 14px rgba(255, 255, 255, 0.42))
+        drop-shadow(0 0 28px rgba(255, 255, 255, 0.22))
         drop-shadow(0 20px 36px rgba(0, 0, 0, 0.95));
     }
     .showcase-slot.tall-item img {
@@ -363,14 +363,14 @@
     }
     .showcase-name {
       width: 100%;
-      padding: 8px 8px;
+      padding: 8px 9px;
       border-radius: 10px;
       background: rgba(8, 8, 11, 0.94);
       border: 1px solid rgba(255, 255, 255, 0.28);
       box-shadow: 0 8px 18px rgba(0, 0, 0, 0.85);
-      font-size: 0.92rem;
+      font-size: 0.96rem;
       font-weight: 900;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.35px;
       text-transform: uppercase;
       color: #ffffff;
       line-height: 1.2;
@@ -380,166 +380,10 @@
       transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
     }
     .showcase-slot:hover .showcase-name {
-      background: rgba(18, 16, 8, 0.98);
-      border-color: var(--gold-bright);
-      color: var(--gold-bright);
-      box-shadow: 0 0 16px rgba(250, 204, 21, 0.32), 0 10px 22px rgba(0, 0, 0, 0.9);
-    }
-
-    /* Right-Side Portrait Reel Card Matching Showcase Height */
-    .side-reel-box {
-      position: relative;
-      height: 500px;
-      width: 100%;
-      border-radius: 18px;
-      overflow: hidden;
-      background: #050508;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75);
-      cursor: zoom-in;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: border-color 0.22s ease, box-shadow 0.22s ease;
-    }
-    .side-reel-box:hover {
-      border-color: var(--gold-border);
-      box-shadow: 0 0 22px rgba(250, 204, 21, 0.2), 0 20px 45px rgba(0, 0, 0, 0.85);
-    }
-    .side-reel-box video {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      background: #050508;
-      display: block;
-    }
-
-    /* TikTok-style Top-Left Speaker + Drag/Slide Volume Control */
-    .tt-audio-wrap {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      z-index: 6;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 8px;
-      border-radius: 999px;
-      background: rgba(8, 8, 12, 0.72);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      cursor: default;
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-    .tt-audio-wrap:hover,
-    .tt-audio-wrap.expanded {
-      background: rgba(10, 10, 15, 0.9);
-      border-color: rgba(250, 204, 21, 0.55);
-    }
-    .tt-speaker-btn {
-      background: transparent;
-      border: none;
+      background: rgba(16, 16, 22, 0.98);
+      border-color: rgba(255, 255, 255, 0.65);
       color: #ffffff;
-      width: 24px;
-      height: 24px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      padding: 0;
-      flex-shrink: 0;
-      transition: color 0.18s ease, transform 0.18s ease;
-    }
-    .tt-speaker-btn:hover {
-      color: var(--gold-bright);
-      transform: scale(1.06);
-    }
-    .tt-speaker-btn svg {
-      width: 18px;
-      height: 18px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2.1;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      display: block;
-    }
-    .tt-volume-track-wrap {
-      width: 0;
-      opacity: 0;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      transition: width 0.22s var(--ease-smooth), opacity 0.2s ease;
-    }
-    .tt-audio-wrap:hover .tt-volume-track-wrap,
-    .tt-audio-wrap.expanded .tt-volume-track-wrap,
-    .tt-audio-wrap.dragging .tt-volume-track-wrap {
-      width: 74px;
-      opacity: 1;
-    }
-    .tt-volume-slider {
-      width: 72px;
-      height: 4px;
-      accent-color: var(--gold-bright);
-      cursor: pointer;
-    }
-
-    /* Foreground Video Lightbox Modal */
-    .reel-lightbox-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 2, 4, 0.9);
-      backdrop-filter: blur(6px);
-      z-index: 1200;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
-    .reel-lightbox-stage {
-      position: relative;
-      height: min(86vh, 820px);
-      aspect-ratio: 9 / 16;
-      max-width: 92vw;
-      border-radius: 18px;
-      overflow: hidden;
-      background: #050508;
-      border: 1.5px solid var(--gold-border);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.95), 0 0 32px rgba(250, 204, 21, 0.2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .reel-lightbox-stage video {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-    .reel-lightbox-close {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      z-index: 8;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(10, 10, 14, 0.8);
-      color: #ffffff;
-      font-size: 1.35rem;
-      line-height: 1;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-    }
-    .reel-lightbox-close:hover {
-      border-color: var(--gold-bright);
-      color: var(--gold-bright);
-      transform: rotate(90deg);
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.08), 0 10px 22px rgba(0, 0, 0, 0.9);
     }
 
     /* Seamless Continuous Marquee */
@@ -642,10 +486,10 @@
     .cat-banner-card:hover {
       transform: translateY(-3px);
       background:
-        radial-gradient(circle at 80% 50%, rgba(250, 204, 21, 0.1), transparent 66%),
+        radial-gradient(circle at 80% 50%, rgba(255, 255, 255, 0.06), transparent 66%),
         rgba(14, 14, 19, 0.98);
-      border-color: var(--gold-bright);
-      box-shadow: 0 0 18px rgba(250, 204, 21, 0.22), 0 14px 28px rgba(0, 0, 0, 0.75);
+      border-color: rgba(255, 255, 255, 0.52);
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.08), 0 14px 28px rgba(0, 0, 0, 0.75);
     }
     .cat-banner-text {
       position: relative;
@@ -679,7 +523,7 @@
     .cat-banner-card:hover h3,
     .cat-banner-card:hover h3 span,
     .cat-banner-card:hover .cat-banner-cta {
-      color: var(--gold-bright);
+      color: #ffffff;
     }
     .cat-banner-media-wrap {
       width: 165px;
@@ -698,9 +542,9 @@
       border-radius: 10px;
       transform-origin: center right;
       filter:
-        drop-shadow(0 0 9px rgba(250, 204, 21, 0.42))
-        drop-shadow(0 0 18px rgba(234, 179, 8, 0.22))
-        drop-shadow(0 8px 16px rgba(0, 0, 0, 0.7));
+        drop-shadow(0 0 9px rgba(255, 255, 255, 0.24))
+        drop-shadow(0 0 18px rgba(255, 255, 255, 0.12))
+        drop-shadow(0 8px 16px rgba(0, 0, 0, 0.72));
       transition: filter 0.25s ease, transform 0.25s ease;
     }
     .cat-banner-visual.cat-banner-visual-op {
@@ -721,16 +565,183 @@
     }
     .cat-banner-card:hover .cat-banner-visual {
       filter:
-        drop-shadow(0 0 13px rgba(250, 204, 21, 0.62))
-        drop-shadow(0 0 24px rgba(234, 179, 8, 0.36))
-        drop-shadow(0 10px 20px rgba(0, 0, 0, 0.8));
-      transform: scale(1.08);
+        drop-shadow(0 0 13px rgba(255, 255, 255, 0.38))
+        drop-shadow(0 0 24px rgba(255, 255, 255, 0.18))
+        drop-shadow(0 10px 20px rgba(0, 0, 0, 0.82));
+      transform: scale(1.06);
     }
     .cat-banner-card:hover .cat-banner-visual.cat-banner-visual-op {
-      transform: translateX(34px) scale(1.68);
+      transform: translateX(34px) scale(1.66);
     }
     .cat-banner-card:hover .cat-banner-visual.cat-banner-visual-3d {
-      transform: scale(1.22);
+      transform: scale(1.2);
+    }
+
+    /* Larger Portrait Video Section Below the 3 Categories */
+    .featured-reel-section {
+      width: 100%;
+      margin-top: 28px;
+      padding: 0 28px;
+      display: flex;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+    .featured-reel-frame {
+      position: relative;
+      width: min(430px, 100%);
+      aspect-ratio: 9 / 16;
+      max-height: 700px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #050508;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.8), 0 0 26px rgba(255, 255, 255, 0.08);
+      cursor: zoom-in;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .featured-reel-frame:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.5);
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.08), 0 24px 54px rgba(0, 0, 0, 0.9);
+    }
+    .featured-reel-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #050508;
+      display: block;
+    }
+
+    /* TikTok-style Top-Left Speaker + Drag/Slide Volume Control */
+    .tt-audio-wrap {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 6;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 9px;
+      border-radius: 999px;
+      background: rgba(8, 8, 12, 0.74);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      cursor: default;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .tt-audio-wrap:hover,
+    .tt-audio-wrap.expanded {
+      background: rgba(10, 10, 15, 0.92);
+      border-color: rgba(255, 255, 255, 0.52);
+    }
+    .tt-speaker-btn {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+      transition: color 0.18s ease, transform 0.18s ease;
+    }
+    .tt-speaker-btn:hover {
+      color: #ffffff;
+      transform: scale(1.06);
+    }
+    .tt-speaker-btn svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      display: block;
+    }
+    .tt-volume-track-wrap {
+      width: 0;
+      opacity: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      transition: width 0.22s var(--ease-smooth), opacity 0.2s ease;
+    }
+    .tt-audio-wrap:hover .tt-volume-track-wrap,
+    .tt-audio-wrap.expanded .tt-volume-track-wrap,
+    .tt-audio-wrap.dragging .tt-volume-track-wrap {
+      width: 80px;
+      opacity: 1;
+    }
+    .tt-volume-slider {
+      width: 78px;
+      height: 4px;
+      accent-color: #ffffff;
+      cursor: pointer;
+    }
+
+    /* Foreground Video Lightbox Modal */
+    .reel-lightbox-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 2, 4, 0.9);
+      backdrop-filter: blur(6px);
+      z-index: 1200;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .reel-lightbox-stage {
+      position: relative;
+      height: min(88vh, 840px);
+      aspect-ratio: 9 / 16;
+      max-width: 92vw;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #050508;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.95), 0 0 32px rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .reel-lightbox-stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .reel-lightbox-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 8;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(10, 10, 14, 0.8);
+      color: #ffffff;
+      font-size: 1.35rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+    .reel-lightbox-close:hover {
+      border-color: #ffffff;
+      color: #ffffff;
+      transform: rotate(90deg);
     }
 
     /* Catalog Grid */
@@ -761,16 +772,16 @@
       transition: border-color 0.2s, color 0.2s, background 0.2s, box-shadow 0.2s;
     }
     .filter-btn:hover {
-      border-color: var(--gold-bright);
-      color: var(--gold-bright);
-      box-shadow: 0 0 12px rgba(250, 204, 21, 0.22);
+      border-color: rgba(255, 255, 255, 0.55);
+      color: #ffffff;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.07);
     }
     .filter-btn.active {
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #050507;
-      border-color: var(--gold-bright);
+      background: #1b1b22;
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.68);
       font-weight: 900;
-      box-shadow: 0 0 14px rgba(250, 204, 21, 0.35);
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1);
     }
 
     .grid {
@@ -791,12 +802,12 @@
     }
     .card:hover {
       transform: translateY(-3px);
-      border-color: var(--gold-outline-hover);
-      box-shadow: 0 0 20px rgba(250, 204, 21, 0.22), 0 14px 28px rgba(0, 0, 0, 0.75);
+      border-color: rgba(255, 255, 255, 0.48);
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.06), 0 14px 28px rgba(0, 0, 0, 0.75);
     }
     .card-img-wrap {
       background:
-        radial-gradient(circle at 50% 50%, rgba(250, 204, 21, 0.1), transparent 72%),
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.07), transparent 72%),
         rgba(5, 5, 8, 0.85);
       height: 270px;
       display: flex;
@@ -812,9 +823,9 @@
       object-fit: contain;
       border-radius: 8px;
       filter:
-        drop-shadow(0 0 10px rgba(250, 204, 21, 0.48))
-        drop-shadow(0 0 20px rgba(234, 179, 8, 0.28))
-        drop-shadow(0 8px 16px rgba(0, 0, 0, 0.7));
+        drop-shadow(0 0 10px rgba(255, 255, 255, 0.22))
+        drop-shadow(0 0 20px rgba(255, 255, 255, 0.12))
+        drop-shadow(0 8px 16px rgba(0, 0, 0, 0.72));
     }
     .badge {
       position: absolute;
@@ -867,6 +878,7 @@
     .card-title { font-size: 1.02rem; font-weight: 700; margin: 5px 0; color: #ffffff; }
     .card-desc { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 14px; flex-grow: 1; }
 
+    /* Collector-style Footer: quantity: N bottom-left, - / + spinner bottom-right */
     .card-footer-collector {
       display: flex;
       justify-content: space-between;
@@ -1057,7 +1069,7 @@
       transition: color 0.18s ease, transform 0.2s var(--ease-smooth);
     }
     .close-x:hover {
-      color: var(--gold-bright);
+      color: #ffffff;
       transform: rotate(90deg);
     }
     .cart-item {
@@ -1074,7 +1086,7 @@
       transition: border-color 0.2s ease, background 0.2s ease;
     }
     .cart-item:hover {
-      border-color: rgba(250, 204, 21, 0.28);
+      border-color: rgba(255, 255, 255, 0.34);
     }
     .cart-item-title { font-size: 0.9rem; font-weight: 700; color: #ffffff; }
     .cart-item-meta { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
@@ -1100,8 +1112,8 @@
       transition: border-color 0.18s ease, color 0.18s ease, transform 0.15s ease;
     }
     .qty-step-btn:hover:not(:disabled) {
-      border-color: var(--gold-bright);
-      color: var(--gold-bright);
+      border-color: rgba(255, 255, 255, 0.55);
+      color: #ffffff;
       transform: translateY(-1px);
     }
     .qty-step-btn:disabled {
@@ -1113,7 +1125,7 @@
       text-align: center;
       font-size: 0.88rem;
       font-weight: 800;
-      color: var(--gold-bright);
+      color: #ffffff;
     }
     .remove-btn {
       background: none;
@@ -1155,8 +1167,8 @@
     }
     .form-group input:focus, .form-group select:focus {
       outline: none;
-      border-color: var(--gold-bright);
-      box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.12);
+      border-color: rgba(255, 255, 255, 0.65);
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.08);
     }
 
     .address-row-split {
@@ -1237,8 +1249,8 @@
     }
 
     .customs-notice {
-      background: rgba(250, 204, 21, 0.07);
-      border: 1px solid rgba(250, 204, 21, 0.28);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 9px;
       padding: 10px 12px;
       margin: 12px 0;
@@ -1247,7 +1259,7 @@
       color: #e2e5ec;
     }
     .customs-notice strong {
-      color: var(--gold-bright);
+      color: #ffffff;
       display: block;
       margin-bottom: 2px;
       font-size: 0.8rem;
@@ -1255,7 +1267,7 @@
 
     .summary-box {
       background: var(--bg);
-      border: 1px solid var(--gold-border);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 10px;
       padding: 14px;
       margin: 12px 0;
@@ -1271,25 +1283,26 @@
       border-top: 1px solid var(--border);
       padding-top: 8px;
       margin-top: 6px;
-      color: var(--gold-bright);
+      color: #ffffff;
     }
 
     .submit-btn {
       width: 100%;
-      background: linear-gradient(135deg, var(--gold-bright), var(--gold));
-      color: #050507;
-      border: none;
+      background: #1b1b22;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.45);
       padding: 12px;
       border-radius: 8px;
       font-size: 0.95rem;
       font-weight: 800;
       cursor: pointer;
-      transition: transform 0.18s var(--ease-smooth), box-shadow 0.2s ease, filter 0.2s ease;
+      transition: transform 0.18s var(--ease-smooth), box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
     .submit-btn:hover {
       transform: translateY(-1px) scale(1.01);
-      box-shadow: 0 8px 20px rgba(250, 204, 21, 0.28);
-      filter: brightness(1.04);
+      background: #23232d;
+      border-color: #ffffff;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1), 0 8px 20px rgba(0, 0, 0, 0.55);
     }
 
     .order-box {
@@ -1376,7 +1389,7 @@
     }
     .modal {
       background: var(--surface-solid);
-      border: 1px solid var(--gold-border);
+      border: 1px solid rgba(255, 255, 255, 0.34);
       border-radius: 14px;
       max-width: 440px;
       width: 100%;
@@ -1396,7 +1409,7 @@
       max-width: 90vw;
       max-height: 85vh;
       border-radius: 10px;
-      border: 2px solid var(--gold);
+      border: 2px solid rgba(255, 255, 255, 0.65);
     }
 
     footer {
@@ -1431,7 +1444,7 @@
     }
     .footer-contact-link:hover,
     .footer-contact-link:focus-visible {
-      color: var(--gold-bright);
+      color: #ffffff;
       text-decoration: underline;
       transform: translateY(-1px);
       outline: none;
@@ -1448,30 +1461,27 @@
 
     @media (max-width: 1260px) {
       .showcase-rack { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .vault-stage { height: auto; min-height: 460px; }
-      .side-reel-box { height: 460px; }
     }
     @media (max-width: 1120px) {
       .header-inner { flex-wrap: wrap; }
-      .hero-split-layout { grid-template-columns: minmax(0, 1fr); }
-      .vault-stage { grid-template-columns: minmax(0, 1fr); height: auto; min-height: auto; padding: 28px 20px; }
+      .vault-stage { grid-template-columns: minmax(0, 1fr); min-height: auto; padding: 28px 20px; }
       .hero-left-clean { align-self: auto; padding-top: 0; }
       .showcase-rack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .side-reel-box { height: 520px; max-width: 340px; margin: 0 auto; }
       .three-cats-section { grid-template-columns: minmax(0, 1fr); padding: 0 20px; }
+      .featured-reel-section { padding: 0 20px; }
     }
     @media (max-width: 640px) {
       .hero-vault { padding: 14px 16px 0; }
       .brand-icon-raw { width: 118px; height: 118px; }
-      .header-right { gap: 14px; }
+      .header-right { gap: 10px; }
       .search-action-group.open .header-search,
       .header-search:focus,
       .header-search:not(:placeholder-shown) { width: 120px; }
-      .hero-subline { font-size: 1.45rem; }
+      .hero-subline { font-size: 1.5rem; }
       .showcase-rack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .showcase-media-box { height: 195px; }
-      .showcase-name { font-size: 0.86rem; padding: 7px 8px; }
-      .side-reel-box { height: 440px; max-width: 280px; }
+      .showcase-media-box { height: 210px; }
+      .showcase-name { font-size: 0.88rem; padding: 7px 8px; }
+      .featured-reel-frame { width: min(360px, 100%); max-height: 580px; }
       .address-row-split, .address-row-half { grid-template-columns: 1fr; }
     }
   </style>
@@ -1536,117 +1546,50 @@
   </header>
 
   <section class="hero-vault">
-    <div class="hero-split-layout">
-      <div class="vault-stage">
-        <div class="hero-left-clean">
-          <div class="hero-subline">Collector <span>Showcase</span></div>
-          <button type="button" class="shop-now-hero-btn" id="heroShopNowBtn">SHOP NOW</button>
-        </div>
-
-        <div class="showcase-rack" id="showcaseRack">
-          <div class="showcase-slot" data-showcase-filter="sealed">
-            <div class="showcase-media-box">
-              <img src="sealed-products.png" alt="Browse Sealed Products" />
-            </div>
-            <div class="showcase-name">Browse Sealed Products</div>
-          </div>
-
-          <div class="showcase-slot tall-item" data-showcase-filter="one-piece">
-            <div class="showcase-media-box">
-              <img src="op05 booster pack.jpg" alt="Browse One Piece Products" />
-            </div>
-            <div class="showcase-name">Browse One Piece Products</div>
-          </div>
-
-          <div class="showcase-slot tall-item" data-showcase-filter="slabs">
-            <div class="showcase-media-box">
-              <img src="oda-sig-10.jpg" alt="Browse PSA Beckett Slabs" />
-            </div>
-            <div class="showcase-name">Browse PSA Beckett Slabs</div>
-          </div>
-
-          <div class="showcase-slot" data-showcase-filter="one-piece">
-            <div class="showcase-media-box">
-              <img src="one-piece-singles.png" alt="Browse One Piece Single Cards" />
-            </div>
-            <div class="showcase-name">Browse One Piece Single Cards</div>
-          </div>
-
-          <div class="showcase-slot" data-showcase-filter="pokemon">
-            <div class="showcase-media-box">
-              <img src="pokemon-singles.png" alt="Browse Pokémon Single Cards" />
-            </div>
-            <div class="showcase-name">Browse Pokémon Single Cards</div>
-          </div>
-        </div>
+    <div class="vault-stage">
+      <div class="hero-left-clean">
+        <div class="hero-subline">Collector <span>Showcase</span></div>
+        <button type="button" class="shop-now-hero-btn" id="heroShopNowBtn">SHOP NOW</button>
       </div>
 
-      <div class="side-reel-box" id="sideReelBox" title="Click to enlarge">
-        <div class="tt-audio-wrap" id="sideAudioWrap">
-          <button type="button" class="tt-speaker-btn" id="sideSpeakerBtn" aria-label="Toggle mute">
-            <svg id="sideSpeakerIcon" viewBox="0 0 24 24" aria-hidden="true"></svg>
-          </button>
-          <div class="tt-volume-track-wrap">
-            <input
-              type="range"
-              id="sideVolumeSlider"
-              class="tt-volume-slider"
-              min="0"
-              max="1"
-              step="0.02"
-              value="0"
-              aria-label="Volume"
-            />
+      <div class="showcase-rack" id="showcaseRack">
+        <div class="showcase-slot" data-showcase-filter="sealed">
+          <div class="showcase-media-box">
+            <img src="sealed-products.png" alt="Browse Sealed Products" />
           </div>
+          <div class="showcase-name">Browse Sealed Products</div>
         </div>
 
-        <video
-          id="sideReelVideo"
-          src="instavideo.mp4"
-          autoplay
-          loop
-          muted
-          playsinline
-          preload="metadata"
-        ></video>
+        <div class="showcase-slot tall-item" data-showcase-filter="one-piece">
+          <div class="showcase-media-box">
+            <img src="op05 booster pack.jpg" alt="Browse One Piece Products" />
+          </div>
+          <div class="showcase-name">Browse One Piece Products</div>
+        </div>
+
+        <div class="showcase-slot tall-item" data-showcase-filter="slabs">
+          <div class="showcase-media-box">
+            <img src="oda-sig-10.jpg" alt="Browse PSA Beckett Slabs" />
+          </div>
+          <div class="showcase-name">Browse PSA Beckett Slabs</div>
+        </div>
+
+        <div class="showcase-slot" data-showcase-filter="one-piece">
+          <div class="showcase-media-box">
+            <img src="one-piece-singles.png" alt="Browse One Piece Single Cards" />
+          </div>
+          <div class="showcase-name">Browse One Piece Single Cards</div>
+        </div>
+
+        <div class="showcase-slot" data-showcase-filter="pokemon">
+          <div class="showcase-media-box">
+            <img src="pokemon-singles.png" alt="Browse Pokémon Single Cards" />
+          </div>
+          <div class="showcase-name">Browse Pokémon Single Cards</div>
+        </div>
       </div>
     </div>
   </section>
-
-  <!-- Foreground Enlarged Video Modal -->
-  <div class="reel-lightbox-overlay" id="reelLightbox">
-    <div class="reel-lightbox-stage" id="reelLightboxStage">
-      <button type="button" class="reel-lightbox-close" id="closeReelLightboxBtn" aria-label="Close video">&times;</button>
-
-      <div class="tt-audio-wrap expanded" id="modalAudioWrap">
-        <button type="button" class="tt-speaker-btn" id="modalSpeakerBtn" aria-label="Toggle mute">
-          <svg id="modalSpeakerIcon" viewBox="0 0 24 24" aria-hidden="true"></svg>
-        </button>
-        <div class="tt-volume-track-wrap">
-          <input
-            type="range"
-            id="modalVolumeSlider"
-            class="tt-volume-slider"
-            min="0"
-            max="1"
-            step="0.02"
-            value="0"
-            aria-label="Volume"
-          />
-        </div>
-      </div>
-
-      <video
-        id="modalReelVideo"
-        src="instavideo.mp4"
-        autoplay
-        loop
-        muted
-        playsinline
-        preload="metadata"
-      ></video>
-    </div>
-  </div>
 
   <section class="marquee-band">
     <div class="marquee-box">
@@ -1695,14 +1638,81 @@
     </div>
   </section>
 
+  <!-- Larger Portrait Video Below the 3 Categories -->
+  <section class="featured-reel-section" id="featuredReelSection">
+    <div class="featured-reel-frame" id="featuredReelFrame" title="Click to view in foreground">
+      <div class="tt-audio-wrap" id="reelAudioWrap">
+        <button type="button" class="tt-speaker-btn" id="reelSpeakerBtn" aria-label="Toggle mute">
+          <svg id="reelSpeakerIcon" viewBox="0 0 24 24" aria-hidden="true"></svg>
+        </button>
+        <div class="tt-volume-track-wrap">
+          <input
+            type="range"
+            id="reelVolumeSlider"
+            class="tt-volume-slider"
+            min="0"
+            max="1"
+            step="0.02"
+            value="0"
+            aria-label="Volume"
+          />
+        </div>
+      </div>
+
+      <video
+        id="featuredReelVideo"
+        src="instavideo.mp4"
+        autoplay
+        loop
+        muted
+        playsinline
+        preload="metadata"
+      ></video>
+    </div>
+  </section>
+
+  <!-- Foreground Enlarged Video Modal -->
+  <div class="reel-lightbox-overlay" id="reelLightbox">
+    <div class="reel-lightbox-stage" id="reelLightboxStage">
+      <button type="button" class="reel-lightbox-close" id="closeReelLightboxBtn" aria-label="Close video">&times;</button>
+
+      <div class="tt-audio-wrap expanded" id="modalAudioWrap">
+        <button type="button" class="tt-speaker-btn" id="modalSpeakerBtn" aria-label="Toggle mute">
+          <svg id="modalSpeakerIcon" viewBox="0 0 24 24" aria-hidden="true"></svg>
+        </button>
+        <div class="tt-volume-track-wrap">
+          <input
+            type="range"
+            id="modalVolumeSlider"
+            class="tt-volume-slider"
+            min="0"
+            max="1"
+            step="0.02"
+            value="0"
+            aria-label="Volume"
+          />
+        </div>
+      </div>
+
+      <video
+        id="modalReelVideo"
+        src="instavideo.mp4"
+        autoplay
+        loop
+        muted
+        playsinline
+        preload="metadata"
+      ></video>
+    </div>
+  </div>
+
   <main class="container" id="catalogSection">
     <div class="controls">
       <div class="filters">
         <button type="button" class="filter-btn active" data-filter="all">All</button>
         <button type="button" class="filter-btn" data-filter="one-piece">One Piece</button>
         <button type="button" class="filter-btn" data-filter="pokemon">Pokémon</button>
-        <button type="button" class="filter-btn" data-filter="slabs">Slabs</button>
-        <button type="button" class="filter-btn" data-filter="sealed">Sealed</button>
+        <button type="button" class="filter-btn" data-filter="slabs">Slab Shields</button>
         <button type="button" class="filter-btn" data-filter="3d-prints">3D Products</button>
       </div>
     </div>
@@ -1966,6 +1976,16 @@
         Revolut: "https://revolut.me/strawhatblue",
         IRIS: "",
         PayPal: ""
+      },
+      // Όταν ετοιμάσεις ξεχωριστά HTML αρχεία ανά κατηγορία, μπορείς να τα συνδέσεις εδώ
+      useExternalCategoryPages: false,
+      categoryPages: {
+        all: "index.html",
+        pokemon: "pokemon.html",
+        "one-piece": "one-piece.html",
+        slabs: "slab-shields.html",
+        "3d-prints": "3d-products.html",
+        sealed: "sealed.html"
       }
     };
 
@@ -2002,12 +2022,12 @@
     const searchActionGroup = document.getElementById("searchActionGroup");
 
     // TikTok-style top-left speaker + volume drag/slider + foreground lightbox
-    const sideReelBox = document.getElementById("sideReelBox");
-    const sideReelVideo = document.getElementById("sideReelVideo");
-    const sideAudioWrap = document.getElementById("sideAudioWrap");
-    const sideSpeakerBtn = document.getElementById("sideSpeakerBtn");
-    const sideSpeakerIcon = document.getElementById("sideSpeakerIcon");
-    const sideVolumeSlider = document.getElementById("sideVolumeSlider");
+    const featuredReelFrame = document.getElementById("featuredReelFrame");
+    const featuredReelVideo = document.getElementById("featuredReelVideo");
+    const reelAudioWrap = document.getElementById("reelAudioWrap");
+    const reelSpeakerBtn = document.getElementById("reelSpeakerBtn");
+    const reelSpeakerIcon = document.getElementById("reelSpeakerIcon");
+    const reelVolumeSlider = document.getElementById("reelVolumeSlider");
 
     const reelLightbox = document.getElementById("reelLightbox");
     const closeReelLightboxBtn = document.getElementById("closeReelLightboxBtn");
@@ -2033,15 +2053,15 @@
 
     function applyAudioState(syncTimeFromSource = null) {
       const effectiveVol = sharedMuted ? 0 : sharedVolume;
-      [sideReelVideo, modalReelVideo].forEach(vid => {
+      [featuredReelVideo, modalReelVideo].forEach(vid => {
         if (!vid) return;
         vid.muted = sharedMuted || effectiveVol === 0;
         vid.volume = Math.max(0, Math.min(1, sharedVolume));
       });
 
       if (syncTimeFromSource) {
-        const targetVid = syncTimeFromSource === "side" ? modalReelVideo : sideReelVideo;
-        const srcVid = syncTimeFromSource === "side" ? sideReelVideo : modalReelVideo;
+        const targetVid = syncTimeFromSource === "featured" ? modalReelVideo : featuredReelVideo;
+        const srcVid = syncTimeFromSource === "featured" ? featuredReelVideo : modalReelVideo;
         if (targetVid && srcVid && !isNaN(srcVid.currentTime)) {
           try { targetVid.currentTime = srcVid.currentTime; } catch (_) {}
           targetVid.play().catch(() => {});
@@ -2049,15 +2069,15 @@
       }
 
       const sliderVal = String(sharedMuted ? 0 : sharedVolume);
-      sideVolumeSlider.value = sliderVal;
+      reelVolumeSlider.value = sliderVal;
       modalVolumeSlider.value = sliderVal;
 
       const svgMarkup = getSpeakerSvg(sharedMuted || effectiveVol === 0, sharedMuted ? 0 : sharedVolume);
-      sideSpeakerIcon.innerHTML = svgMarkup;
+      reelSpeakerIcon.innerHTML = svgMarkup;
       modalSpeakerIcon.innerHTML = svgMarkup;
 
       const isActiveSound = !sharedMuted && effectiveVol > 0;
-      sideAudioWrap.classList.toggle("expanded", isActiveSound);
+      reelAudioWrap.classList.toggle("expanded", isActiveSound);
       modalAudioWrap.classList.toggle("expanded", isActiveSound);
     }
 
@@ -2100,12 +2120,12 @@
       });
     }
 
-    bindVolumeControl(sideAudioWrap, sideSpeakerBtn, sideVolumeSlider);
+    bindVolumeControl(reelAudioWrap, reelSpeakerBtn, reelVolumeSlider);
     bindVolumeControl(modalAudioWrap, modalSpeakerBtn, modalVolumeSlider);
 
     function openReelLightbox() {
       reelLightbox.style.display = "flex";
-      applyAudioState("side");
+      applyAudioState("featured");
     }
 
     function closeReelLightbox() {
@@ -2113,7 +2133,7 @@
       applyAudioState("modal");
     }
 
-    sideReelBox.addEventListener("click", openReelLightbox);
+    featuredReelFrame.addEventListener("click", openReelLightbox);
     closeReelLightboxBtn.addEventListener("click", closeReelLightbox);
     reelLightbox.addEventListener("click", e => {
       if (e.target === reelLightbox) closeReelLightbox();
@@ -2335,41 +2355,61 @@
       }, 240);
     }
 
-    function setActiveFilter(filterVal, isPacks = false) {
-      currentFilter = filterVal;
-      packSearchMode = isPacks;
-      document.querySelectorAll(".filter-btn").forEach(b => {
-        b.classList.toggle("active", b.dataset.filter === filterVal);
-      });
-      renderProducts();
-    }
+    function navigateToCategory(filterVal, shouldScroll = false, isPacks = false) {
+      const normalized = filterVal || "all";
+      if (STORE_CONFIG.useExternalCategoryPages && STORE_CONFIG.categoryPages[normalized]) {
+        window.location.href = STORE_CONFIG.categoryPages[normalized];
+        return;
+      }
 
-    function scrollToCatalog(filterVal, isPacks = false) {
-      setActiveFilter(filterVal, isPacks);
-      document.getElementById("catalogSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      currentFilter = normalized;
+      packSearchMode = isPacks;
+
+      document.querySelectorAll(".filter-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.filter === normalized);
+      });
+
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.navFilter === normalized);
+      });
+
+      renderProducts();
+
+      if (shouldScroll) {
+        document.getElementById("catalogSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
 
     document.querySelectorAll(".nav-btn").forEach(btn => {
       btn.addEventListener("click", () => {
+        const targetFilter = btn.dataset.navFilter || "all";
         document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        setActiveFilter(btn.dataset.navFilter, false);
+        navigateToCategory(targetFilter, true, false);
       });
     });
 
     document.querySelectorAll(".showcase-slot").forEach(slot => {
-      slot.addEventListener("click", () => setActiveFilter(slot.dataset.showcaseFilter || "all", false));
+      slot.addEventListener("click", () => {
+        const targetFilter = slot.dataset.showcaseFilter || "all";
+        navigateToCategory(targetFilter, true, false);
+      });
     });
 
     document.querySelectorAll(".cat-banner-card").forEach(card => {
-      card.addEventListener("click", () => setActiveFilter(card.dataset.catFilter, false));
+      card.addEventListener("click", () => {
+        const targetFilter = card.dataset.catFilter || "all";
+        navigateToCategory(targetFilter, true, false);
+      });
     });
 
     document.querySelectorAll(".filter-btn").forEach(btn => {
-      btn.addEventListener("click", () => setActiveFilter(btn.dataset.filter, false));
+      btn.addEventListener("click", () => {
+        navigateToCategory(btn.dataset.filter || "all", false, false);
+      });
     });
 
-    document.getElementById("heroShopNowBtn").addEventListener("click", () => scrollToCatalog("all", false));
+    document.getElementById("heroShopNowBtn").addEventListener("click", () => navigateToCategory("all", true, false));
 
     document.getElementById("toggleSearchBtn").addEventListener("click", () => {
       searchActionGroup.classList.toggle("open");
