@@ -479,6 +479,10 @@
       color: var(--red-dark-accent);
       text-shadow: 0 0 12px rgba(185, 28, 28, 0.58);
     }
+    .marquee-white {
+      color: #ffffff;
+      text-shadow: none;
+    }
 
     @keyframes seamlessScroll {
       0% { transform: translate3d(0, 0, 0); }
@@ -607,13 +611,13 @@
       transform: scale(1.2);
     }
 
-    /* Larger Portrait Video Section Below the 3 Categories */
+    /* Borderless Portrait Video Section Pushed Full Left */
     .featured-reel-section {
       width: 100%;
       margin-top: 28px;
-      padding: 0 28px;
+      padding: 0;
       display: flex;
-      justify-content: center;
+      justify-content: flex-start;
       position: relative;
       z-index: 1;
     }
@@ -622,27 +626,29 @@
       width: min(430px, 100%);
       aspect-ratio: 9 / 16;
       max-height: 700px;
-      border-radius: 18px;
+      border-radius: 0;
       overflow: hidden;
-      background: #050508;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.8), 0 0 26px rgba(255, 255, 255, 0.08);
+      background: transparent;
+      border: none;
+      outline: none;
+      box-shadow: none;
       cursor: zoom-in;
       display: flex;
       align-items: center;
-      justify-content: center;
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      justify-content: flex-start;
+      transition: transform 0.22s ease;
     }
     .featured-reel-frame:hover {
-      transform: translateY(-3px);
-      border-color: rgba(255, 255, 255, 0.5);
-      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.08), 0 24px 54px rgba(0, 0, 0, 0.9);
+      transform: translateY(-2px);
     }
     .featured-reel-frame video {
       width: 100%;
       height: 100%;
       object-fit: contain;
-      background: #050508;
+      background: transparent;
+      border: none;
+      outline: none;
+      box-shadow: none;
       display: block;
     }
 
@@ -734,11 +740,12 @@
       height: min(88vh, 840px);
       aspect-ratio: 9 / 16;
       max-width: 92vw;
-      border-radius: 18px;
+      border-radius: 0;
       overflow: hidden;
-      background: #050508;
-      border: 1.5px solid rgba(255, 255, 255, 0.35);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.95), 0 0 32px rgba(255, 255, 255, 0.12);
+      background: transparent;
+      border: none;
+      outline: none;
+      box-shadow: none;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -747,6 +754,9 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
+      border: none;
+      outline: none;
+      box-shadow: none;
       display: block;
     }
     .reel-lightbox-close {
@@ -1498,7 +1508,7 @@
       .hero-left-clean { align-self: auto; padding-top: 0; }
       .showcase-rack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .three-cats-section { grid-template-columns: minmax(0, 1fr); padding: 0 20px; }
-      .featured-reel-section { padding: 0 20px; }
+      .featured-reel-section { padding: 0; }
     }
     @media (max-width: 640px) {
       .hero-vault { padding: 14px 16px 0; }
@@ -1535,7 +1545,6 @@
         <button type="button" class="nav-btn" data-nav-filter="pokemon">POKÉMON TCG</button>
         <button type="button" class="nav-btn" data-nav-filter="one-piece">ONE PIECE TCG</button>
         <button type="button" class="nav-btn" data-nav-filter="3d-prints">3D PRODUCTS</button>
-        <button type="button" class="nav-btn" data-nav-filter="all">STRAWHAT PRODUCTS</button>
       </nav>
 
       <div class="header-right">
@@ -1625,11 +1634,11 @@
     <div class="marquee-box">
       <div class="marquee-track" id="marqueeTrack">
         <div class="marquee-group" id="marqueeSourceGroup">
-          <span class="marquee-item"><span class="sb-emblem"><img src="sb.png" alt="SB" class="sb-badge-img" /></span> <span class="marquee-highlight">FREE SHIPPING ON ORDERS OVER €1,000</span></span>
+          <span class="marquee-item"><span class="sb-emblem"><img src="sb.png" alt="SB" class="sb-badge-img" /></span> <span class="marquee-white">FREE SHIPPING ON ORDERS OVER</span> <span class="marquee-highlight">€1,000</span></span>
           <span class="marquee-item"><span class="sb-emblem"><img src="sb.png" alt="SB" class="sb-badge-img" /></span> <span class="marquee-highlight">SHIPS IN UNDER 24H</span></span>
-          <span class="marquee-item"><span class="sb-emblem"><img src="sb.png" alt="SB" class="sb-badge-img" /></span> <span class="marquee-highlight">FREE PACK EVERY €250 SPENT</span></span>
+          <span class="marquee-item"><span class="sb-emblem"><img src="sb.png" alt="SB" class="sb-badge-img" /></span> <span class="marquee-highlight">FREE PACK</span> <span class="marquee-white">EVERY €250 SPENT</span></span>
           <span class="marquee-item bundle-deal-item"><span class="sb-emblem"><img src="sb.png" alt="SB" class="sb-badge-img" /></span> BUNDLE DEALS: <span class="marquee-deal-red">10% OFF MULTI-ITEMS</span></span>
-          <span class="marquee-item"><span class="sb-emblem"><img src="sb.png" alt="SB" class="sb-badge-img" /></span> <span class="marquee-highlight">FREE GIFT WITH EVERY ORDER</span></span>
+          <span class="marquee-item"><span class="sb-emblem"><img src="sb.png" alt="SB" class="sb-badge-img" /></span> <span class="marquee-highlight">FREE GIFT</span> <span class="marquee-white">WITH EVERY ORDER</span></span>
           <span class="marquee-item"><span class="sb-emblem"><img src="sb.png" alt="SB" class="sb-badge-img" /></span> JOIN THE <span class="marquee-highlight">STRAW HAT CREW MEMBERSHIP</span></span>
         </div>
       </div>
@@ -1668,7 +1677,7 @@
     </div>
   </section>
 
-  <!-- Larger Portrait Video Section Below the 3 Categories -->
+  <!-- Borderless Portrait Video Section Pushed Full Left -->
   <section class="featured-reel-section" id="featuredReelSection">
     <div class="featured-reel-frame" id="featuredReelFrame" title="Click to view in foreground">
       <div class="tt-audio-wrap" id="reelAudioWrap">
@@ -1729,7 +1738,6 @@
         src="instavideo.mp4"
         autoplay
         loop
-        muted
         playsinline
         preload="metadata"
       ></video>
@@ -2075,6 +2083,7 @@
     let sharedMuted = true;
     let sharedVolume = 0.65;
     let lastNonZeroVolume = 0.65;
+    let lightboxOpen = false;
 
     function getSpeakerSvg(isMuted, vol) {
       if (isMuted || vol <= 0) {
@@ -2088,11 +2097,17 @@
 
     function applyAudioState(syncTimeFromSource = null) {
       const effectiveVol = sharedMuted ? 0 : sharedVolume;
-      [featuredReelVideo, modalReelVideo].forEach(vid => {
-        if (!vid) return;
-        vid.muted = sharedMuted || effectiveVol === 0;
-        vid.volume = Math.max(0, Math.min(1, sharedVolume));
-      });
+      const shouldMuteBg = lightboxOpen ? true : (sharedMuted || effectiveVol === 0);
+      const shouldMuteModal = lightboxOpen ? (sharedMuted || effectiveVol === 0) : true;
+
+      if (featuredReelVideo) {
+        featuredReelVideo.muted = shouldMuteBg;
+        featuredReelVideo.volume = Math.max(0, Math.min(1, sharedVolume));
+      }
+      if (modalReelVideo) {
+        modalReelVideo.muted = shouldMuteModal;
+        modalReelVideo.volume = Math.max(0, Math.min(1, sharedVolume));
+      }
 
       if (syncTimeFromSource) {
         const targetVid = syncTimeFromSource === "featured" ? modalReelVideo : featuredReelVideo;
@@ -2112,8 +2127,8 @@
       modalSpeakerIcon.innerHTML = svgMarkup;
 
       const isActiveSound = !sharedMuted && effectiveVol > 0;
-      reelAudioWrap.classList.toggle("expanded", isActiveSound);
-      modalAudioWrap.classList.toggle("expanded", isActiveSound);
+      reelAudioWrap.classList.toggle("expanded", !lightboxOpen && isActiveSound);
+      modalAudioWrap.classList.toggle("expanded", lightboxOpen && isActiveSound);
     }
 
     function toggleMuteState() {
@@ -2159,11 +2174,13 @@
     bindVolumeControl(modalAudioWrap, modalSpeakerBtn, modalVolumeSlider);
 
     function openReelLightbox() {
+      lightboxOpen = true;
       reelLightbox.style.display = "flex";
       applyAudioState("featured");
     }
 
     function closeReelLightbox() {
+      lightboxOpen = false;
       reelLightbox.style.display = "none";
       applyAudioState("modal");
     }
