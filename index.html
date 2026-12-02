@@ -1842,6 +1842,7 @@
         <button type="button" class="filter-btn" data-filter="one-piece">One Piece</button>
         <button type="button" class="filter-btn" data-filter="pokemon">Pokémon</button>
         <button type="button" class="filter-btn" data-filter="slabs">PSA &amp; Beckett Slabs</button>
+        <button type="button" class="filter-btn" data-filter="sealed">Sealed Products</button>
         <button type="button" class="filter-btn" data-filter="3d-prints">3D Products</button>
       </div>
     </div>
@@ -2129,6 +2130,7 @@
         category: "one-piece",
         grade: "PSA 10",
         isSlab: true,
+        isSealed: false,
         price: 2000.00,
         stock: 1,
         image: "psa10 convention luffy front.jpg",
@@ -2145,6 +2147,7 @@
         category: "one-piece",
         grade: "PSA 10",
         isSlab: true,
+        isSealed: false,
         price: 250.00,
         stock: 1,
         image: "154329249-front.jpg",
@@ -2153,6 +2156,22 @@
           "154329249-back.jpg"
         ],
         description: "PSA 10 Gem Mint graded 2025 One Piece OP13 English #058 Monkey D. Luffy Treasure Rare (TR OP11-058) slab (Cert #154329249).",
+        sold: false
+      },
+      {
+        id: "op13-carrying-on-his-will-booster-box",
+        title: "Carrying On His Will — One Piece Card Game OP-13 Booster Box (English Ver.)",
+        category: "one-piece",
+        grade: "SEALED",
+        isSlab: false,
+        isSealed: true,
+        price: 350.00,
+        stock: 1,
+        image: "op13-booster-box.jpg",
+        images: [
+          "op13-booster-box.jpg"
+        ],
+        description: "Sealed One Piece Card Game OP-13 Carrying On His Will Booster Box (English Version, 24 packs per box).",
         sold: false
       }
     ];
@@ -2393,6 +2412,10 @@
       window._marqueeResizeTimer = setTimeout(initSeamlessMarquee, 120);
     });
 
+    function isSealedProduct(p) {
+      return Boolean(p.isSealed || (p.grade && p.grade.toUpperCase().includes("SEALED")));
+    }
+
     function renderProducts() {
       const query = searchInput.value.toLowerCase().trim();
       grid.innerHTML = "";
@@ -2401,13 +2424,13 @@
         const matchesCat =
           currentFilter === "all" ||
           (currentFilter === "slabs" && p.isSlab) ||
-          (currentFilter === "sealed" && p.grade && p.grade.includes("SEALED")) ||
+          (currentFilter === "sealed" && isSealedProduct(p)) ||
           p.category === currentFilter;
         const matchesPack =
           !packSearchMode ||
           ((p.title && p.title.toLowerCase().includes("pack")) ||
            (p.description && p.description.toLowerCase().includes("pack")) ||
-           (p.grade && p.grade.toLowerCase().includes("sealed")));
+           isSealedProduct(p));
         const matchesSearch =
           !query ||
           (p.title && p.title.toLowerCase().includes(query)) ||
@@ -2492,7 +2515,13 @@
 
         const cat = document.createElement("div");
         cat.className = "card-cat";
-        cat.textContent = item.isSlab ? "PSA & Beckett Slabs" : item.category.replace("-", " ");
+        if (item.isSlab) {
+          cat.textContent = "PSA & Beckett Slabs";
+        } else if (isSealedProduct(item)) {
+          cat.textContent = "Sealed Products";
+        } else {
+          cat.textContent = item.category.replace("-", " ");
+        }
 
         const stockPill = document.createElement("span");
         if (isOut) {
