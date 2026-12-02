@@ -18,14 +18,15 @@
       --white-outline-soft: rgba(255, 255, 255, 0.28);
       --blue-accent: #38bdf8;
       --blue-deep: #0284c7;
-      --red-deal: #ff4d6d;
-      --red-deal-border: rgba(225, 29, 72, 0.58);
-      --red-deal-glow: rgba(225, 29, 72, 0.26);
+      --red-pure: #ef233c;
+      --red-bright: #ff2a3c;
+      --red-deep-border: rgba(220, 38, 38, 0.68);
+      --red-outer-glow: rgba(220, 38, 38, 0.42);
       --text: #ffffff;
       --text-muted: #b8bcc6;
       --gold: #eab308;
       --gold-bright: #facc15;
-      --crimson: #e11d48;
+      --crimson: #dc2626;
       --green: #10b981;
       --marquee-shift: 1200px;
       --marquee-duration: 28s;
@@ -220,7 +221,7 @@
       transform: translateY(-2px);
     }
 
-    /* Hero Banner */
+    /* Hero Banner — Enlarged Collector Showcase */
     .hero-vault {
       width: 100%;
       padding: 18px 24px 0;
@@ -230,7 +231,7 @@
     .vault-stage {
       position: relative;
       width: 100%;
-      min-height: 520px;
+      min-height: 680px;
       border-radius: 18px;
       overflow: hidden;
       border: none;
@@ -243,10 +244,10 @@
       background-size: cover;
       background-repeat: no-repeat;
       display: grid;
-      grid-template-columns: 215px minmax(0, 1fr);
+      grid-template-columns: 235px minmax(0, 1fr);
       align-items: center;
-      gap: 14px;
-      padding: 28px 20px;
+      gap: 18px;
+      padding: 36px 24px;
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.75);
     }
 
@@ -255,17 +256,17 @@
       z-index: 2;
       min-width: 0;
       align-self: flex-start;
-      padding-top: 6px;
+      padding-top: 10px;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 18px;
+      gap: 22px;
     }
     .hero-subline {
-      font-size: 1.85rem;
-      line-height: 1.08;
+      font-size: 2.15rem;
+      line-height: 1.06;
       text-transform: uppercase;
-      letter-spacing: 1.4px;
+      letter-spacing: 1.5px;
       color: #ffffff;
       font-weight: 900;
       border: none;
@@ -286,9 +287,9 @@
       color: #ffffff;
       border: 1.5px solid rgba(255, 255, 255, 0.35);
       outline: none;
-      padding: 14px 30px;
+      padding: 15px 34px;
       border-radius: 12px;
-      font-size: 1.05rem;
+      font-size: 1.1rem;
       font-weight: 900;
       letter-spacing: 1.5px;
       text-transform: uppercase;
@@ -309,9 +310,10 @@
       z-index: 2;
       min-width: 0;
       width: 100%;
+      height: 100%;
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 12px;
+      gap: 14px;
       align-items: end;
     }
 
@@ -330,15 +332,15 @@
       transition: transform 0.28s ease;
     }
     .showcase-slot:hover {
-      transform: translateY(-7px) scale(1.02);
+      transform: translateY(-8px) scale(1.025);
     }
     .showcase-media-box {
       width: 100%;
-      height: 295px;
+      height: 430px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
     }
     /* Gold glow specifically on the product images inside Collector Showcase */
     .showcase-slot img {
@@ -352,31 +354,31 @@
       border-radius: 10px;
       display: block;
       filter:
-        drop-shadow(0 0 11px rgba(250, 204, 21, 0.56))
-        drop-shadow(0 0 24px rgba(234, 179, 8, 0.34))
-        drop-shadow(0 18px 30px rgba(0, 0, 0, 0.92));
+        drop-shadow(0 0 13px rgba(250, 204, 21, 0.6))
+        drop-shadow(0 0 28px rgba(234, 179, 8, 0.36))
+        drop-shadow(0 20px 34px rgba(0, 0, 0, 0.94));
       transition: filter 0.25s ease;
     }
     .showcase-slot:hover img {
       filter:
-        drop-shadow(0 0 16px rgba(250, 204, 21, 0.78))
-        drop-shadow(0 0 32px rgba(234, 179, 8, 0.48))
-        drop-shadow(0 20px 36px rgba(0, 0, 0, 0.95));
+        drop-shadow(0 0 18px rgba(250, 204, 21, 0.82))
+        drop-shadow(0 0 36px rgba(234, 179, 8, 0.5))
+        drop-shadow(0 22px 38px rgba(0, 0, 0, 0.96));
     }
     .showcase-slot.tall-item img {
-      max-height: 84%;
-      max-width: 84%;
+      max-height: 88%;
+      max-width: 88%;
     }
     .showcase-name {
       width: 100%;
-      padding: 8px 9px;
+      padding: 10px 10px;
       border-radius: 10px;
       background: rgba(8, 8, 11, 0.94);
       border: 1px solid rgba(255, 255, 255, 0.28);
       box-shadow: 0 8px 18px rgba(0, 0, 0, 0.85);
-      font-size: 0.96rem;
+      font-size: 1.02rem;
       font-weight: 900;
-      letter-spacing: 0.35px;
+      letter-spacing: 0.4px;
       text-transform: uppercase;
       color: #ffffff;
       line-height: 1.2;
@@ -392,7 +394,7 @@
       box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.08), 0 10px 22px rgba(0, 0, 0, 0.9);
     }
 
-    /* Seamless Continuous Marquee */
+    /* Seamless Continuous Marquee — Deep Pure Red + Outer Glow on All Items */
     .marquee-band {
       width: 100%;
       margin-top: 16px;
@@ -401,11 +403,11 @@
     }
     .marquee-box {
       width: 100%;
-      background: rgba(10, 10, 14, 0.9);
+      background: rgba(8, 8, 11, 0.92);
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
-      overflow: hidden;
-      padding: 12px 0;
+      overflow: visible;
+      padding: 16px 0;
     }
     .marquee-track {
       display: flex;
@@ -418,10 +420,10 @@
       display: flex;
       align-items: center;
       flex-shrink: 0;
-      gap: 38px;
-      padding-right: 38px;
+      gap: 26px;
+      padding-right: 26px;
       white-space: nowrap;
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 800;
       letter-spacing: 0.8px;
       text-transform: uppercase;
@@ -430,24 +432,32 @@
     .marquee-item {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-shrink: 0;
-    }
-    .marquee-item.bundle-deal-item {
-      padding: 5px 14px 5px 8px;
+      padding: 6px 16px 6px 8px;
       border-radius: 999px;
-      background: linear-gradient(90deg, rgba(58, 9, 19, 0.82) 0%, rgba(26, 6, 11, 0.88) 55%, rgba(10, 10, 14, 0.92) 100%);
-      border: 1px solid var(--red-deal-border);
+      background:
+        radial-gradient(circle at 30% 50%, rgba(153, 13, 28, 0.65), rgba(28, 4, 8, 0.94) 85%);
+      border: 1px solid var(--red-deep-border);
       box-shadow:
-        0 0 12px var(--red-deal-glow),
-        inset 0 0 10px rgba(225, 29, 72, 0.14);
+        0 0 10px rgba(220, 38, 38, 0.45),
+        0 0 22px rgba(185, 28, 28, 0.28),
+        0 0 34px rgba(153, 27, 27, 0.16);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .marquee-item:hover {
+      border-color: rgba(239, 35, 60, 0.92);
+      box-shadow:
+        0 0 14px rgba(239, 35, 60, 0.65),
+        0 0 28px rgba(220, 38, 38, 0.42),
+        0 0 42px rgba(185, 28, 28, 0.24);
     }
     .sb-emblem {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 46px;
-      height: 46px;
+      width: 42px;
+      height: 42px;
       flex-shrink: 0;
       background: transparent;
       border: none;
@@ -463,10 +473,13 @@
       outline: none;
       box-shadow: none;
     }
-    .marquee-highlight { color: var(--gold-bright); }
+    .marquee-highlight {
+      color: var(--red-bright);
+      text-shadow: 0 0 12px rgba(239, 35, 60, 0.42);
+    }
     .marquee-deal-red {
-      color: var(--red-deal);
-      text-shadow: 0 0 10px rgba(255, 77, 109, 0.32);
+      color: var(--red-bright);
+      text-shadow: 0 0 12px rgba(239, 35, 60, 0.48);
     }
 
     @keyframes seamlessScroll {
@@ -890,8 +903,8 @@
     }
     .stock-pill.out {
       color: var(--crimson);
-      background: rgba(225, 29, 72, 0.12);
-      border-color: rgba(225, 29, 72, 0.35);
+      background: rgba(220, 38, 38, 0.12);
+      border-color: rgba(220, 38, 38, 0.35);
     }
     .card-title { font-size: 1.02rem; font-weight: 700; margin: 5px 0; color: #ffffff; }
     .card-desc { font-size: 0.84rem; color: var(--text-muted); margin-bottom: 14px; flex-grow: 1; }
@@ -985,8 +998,8 @@
     }
     .collector-minus-btn:hover:not(:disabled) {
       border-color: var(--crimson);
-      background: rgba(225, 29, 72, 0.18);
-      color: #ff6b86;
+      background: rgba(220, 38, 38, 0.18);
+      color: #ff4d4d;
     }
 
     @keyframes collectorSpin {
@@ -1159,7 +1172,7 @@
     }
     .remove-btn:hover {
       border-color: var(--crimson);
-      background: rgba(225, 29, 72, 0.12);
+      background: rgba(220, 38, 38, 0.12);
     }
 
     .drawer-section-title {
@@ -1479,6 +1492,7 @@
 
     @media (max-width: 1260px) {
       .showcase-rack { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .showcase-media-box { height: 340px; }
     }
     @media (max-width: 1120px) {
       .header-inner { flex-wrap: wrap; }
@@ -1495,10 +1509,10 @@
       .search-action-group.open .header-search,
       .header-search:focus,
       .header-search:not(:placeholder-shown) { width: 120px; }
-      .hero-subline { font-size: 1.5rem; }
+      .hero-subline { font-size: 1.55rem; }
       .showcase-rack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .showcase-media-box { height: 210px; }
-      .showcase-name { font-size: 0.88rem; padding: 7px 8px; }
+      .showcase-media-box { height: 230px; }
+      .showcase-name { font-size: 0.9rem; padding: 8px 8px; }
       .featured-reel-frame { width: min(360px, 100%); max-height: 580px; }
       .address-row-split, .address-row-half { grid-template-columns: 1fr; }
     }
