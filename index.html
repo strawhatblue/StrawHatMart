@@ -20,8 +20,7 @@
       --blue-deep: #0284c7;
       --red-pure: #ef233c;
       --red-bright: #ff2a3c;
-      --red-deep-border: rgba(220, 38, 38, 0.68);
-      --red-outer-glow: rgba(220, 38, 38, 0.42);
+      --red-deep-border: rgba(220, 38, 38, 0.85);
       --text: #ffffff;
       --text-muted: #b8bcc6;
       --gold: #eab308;
@@ -221,7 +220,7 @@
       transform: translateY(-2px);
     }
 
-    /* Hero Banner — Enlarged Collector Showcase */
+    /* Hero Banner — Enlarged & Uniform Collector Showcase */
     .hero-vault {
       width: 100%;
       padding: 18px 24px 0;
@@ -231,7 +230,7 @@
     .vault-stage {
       position: relative;
       width: 100%;
-      min-height: 680px;
+      min-height: 650px;
       border-radius: 18px;
       overflow: hidden;
       border: none;
@@ -313,7 +312,7 @@
       height: 100%;
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 14px;
+      gap: 16px;
       align-items: end;
     }
 
@@ -332,20 +331,20 @@
       transition: transform 0.28s ease;
     }
     .showcase-slot:hover {
-      transform: translateY(-8px) scale(1.025);
+      transform: translateY(-6px) scale(1.02);
     }
     .showcase-media-box {
       width: 100%;
-      height: 430px;
+      height: 360px;
       display: flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 16px;
     }
-    /* Gold glow specifically on the product images inside Collector Showcase */
+    /* Uniform sizing across all 5 Collector Showcase items + gold image glow */
     .showcase-slot img {
-      max-width: 100%;
-      max-height: 100%;
+      max-width: 90%;
+      max-height: 90%;
       width: auto;
       height: auto;
       object-fit: contain;
@@ -365,23 +364,23 @@
         drop-shadow(0 0 36px rgba(234, 179, 8, 0.5))
         drop-shadow(0 22px 38px rgba(0, 0, 0, 0.96));
     }
-    .showcase-slot.tall-item img {
-      max-height: 88%;
-      max-width: 88%;
-    }
     .showcase-name {
       width: 100%;
+      min-height: 54px;
       padding: 10px 10px;
       border-radius: 10px;
       background: rgba(8, 8, 11, 0.94);
       border: 1px solid rgba(255, 255, 255, 0.28);
       box-shadow: 0 8px 18px rgba(0, 0, 0, 0.85);
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 900;
       letter-spacing: 0.4px;
       text-transform: uppercase;
       color: #ffffff;
       line-height: 1.2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       text-align: center;
       outline: none;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.95);
@@ -394,20 +393,24 @@
       box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.08), 0 10px 22px rgba(0, 0, 0, 0.9);
     }
 
-    /* Seamless Continuous Marquee — Deep Pure Red + Outer Glow on All Items */
+    /* Seamless Continuous Marquee — Deep Pure Red Glowing Border Across the Whole Moving Bar */
     .marquee-band {
       width: 100%;
-      margin-top: 16px;
+      margin-top: 20px;
       position: relative;
       z-index: 1;
     }
     .marquee-box {
       width: 100%;
-      background: rgba(8, 8, 11, 0.92);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      overflow: visible;
-      padding: 16px 0;
+      background: rgba(14, 3, 6, 0.94);
+      border-top: 1.5px solid var(--red-deep-border);
+      border-bottom: 1.5px solid var(--red-deep-border);
+      box-shadow:
+        0 0 14px rgba(220, 38, 38, 0.48),
+        0 0 30px rgba(185, 28, 28, 0.28),
+        inset 0 0 18px rgba(153, 27, 27, 0.22);
+      overflow: hidden;
+      padding: 15px 0;
     }
     .marquee-track {
       display: flex;
@@ -420,8 +423,8 @@
       display: flex;
       align-items: center;
       flex-shrink: 0;
-      gap: 26px;
-      padding-right: 26px;
+      gap: 34px;
+      padding-right: 34px;
       white-space: nowrap;
       font-size: 0.96rem;
       font-weight: 800;
@@ -434,23 +437,10 @@
       align-items: center;
       gap: 10px;
       flex-shrink: 0;
-      padding: 6px 16px 6px 8px;
-      border-radius: 999px;
-      background:
-        radial-gradient(circle at 30% 50%, rgba(153, 13, 28, 0.65), rgba(28, 4, 8, 0.94) 85%);
-      border: 1px solid var(--red-deep-border);
-      box-shadow:
-        0 0 10px rgba(220, 38, 38, 0.45),
-        0 0 22px rgba(185, 28, 28, 0.28),
-        0 0 34px rgba(153, 27, 27, 0.16);
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-    .marquee-item:hover {
-      border-color: rgba(239, 35, 60, 0.92);
-      box-shadow:
-        0 0 14px rgba(239, 35, 60, 0.65),
-        0 0 28px rgba(220, 38, 38, 0.42),
-        0 0 42px rgba(185, 28, 28, 0.24);
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      padding: 0;
     }
     .sb-emblem {
       display: inline-flex;
@@ -1492,7 +1482,7 @@
 
     @media (max-width: 1260px) {
       .showcase-rack { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .showcase-media-box { height: 340px; }
+      .showcase-media-box { height: 290px; }
     }
     @media (max-width: 1120px) {
       .header-inner { flex-wrap: wrap; }
@@ -1511,8 +1501,8 @@
       .header-search:not(:placeholder-shown) { width: 120px; }
       .hero-subline { font-size: 1.55rem; }
       .showcase-rack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .showcase-media-box { height: 230px; }
-      .showcase-name { font-size: 0.9rem; padding: 8px 8px; }
+      .showcase-media-box { height: 210px; }
+      .showcase-name { font-size: 0.9rem; padding: 8px 8px; min-height: 46px; }
       .featured-reel-frame { width: min(360px, 100%); max-height: 580px; }
       .address-row-split, .address-row-half { grid-template-columns: 1fr; }
     }
@@ -1592,14 +1582,14 @@
           <div class="showcase-name">Browse Sealed Products</div>
         </div>
 
-        <div class="showcase-slot tall-item" data-showcase-filter="one-piece">
+        <div class="showcase-slot" data-showcase-filter="one-piece">
           <div class="showcase-media-box">
             <img src="op05 booster pack.jpg" alt="Browse One Piece Products" />
           </div>
           <div class="showcase-name">Browse One Piece Products</div>
         </div>
 
-        <div class="showcase-slot tall-item" data-showcase-filter="slabs">
+        <div class="showcase-slot" data-showcase-filter="slabs">
           <div class="showcase-media-box">
             <img src="oda-sig-10.jpg" alt="Browse PSA Beckett Slabs" />
           </div>
@@ -1670,7 +1660,7 @@
     </div>
   </section>
 
-  <!-- Larger Portrait Video Below the 3 Categories -->
+  <!-- Larger Portrait Video Section Below the 3 Categories -->
   <section class="featured-reel-section" id="featuredReelSection">
     <div class="featured-reel-frame" id="featuredReelFrame" title="Click to view in foreground">
       <div class="tt-audio-wrap" id="reelAudioWrap">
