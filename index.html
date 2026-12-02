@@ -849,11 +849,11 @@
       background:
         radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.07), transparent 72%),
         rgba(5, 5, 8, 0.85);
-      height: 270px;
+      height: 290px;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 12px;
+      padding: 12px 12px 42px;
       cursor: zoom-in;
       position: relative;
     }
@@ -867,6 +867,40 @@
         drop-shadow(0 0 20px rgba(255, 255, 255, 0.12))
         drop-shadow(0 8px 16px rgba(0, 0, 0, 0.72));
     }
+
+    /* Front / Back Photo Switcher on Multi-Image Cards & Zoom Modal */
+    .side-toggle-bar {
+      position: absolute;
+      bottom: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: inline-flex;
+      gap: 6px;
+      background: rgba(8, 8, 12, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 3px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+    .side-toggle-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .side-toggle-btn.active {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
     .badge {
       position: absolute;
       top: 10px;
@@ -1444,11 +1478,23 @@
       border-radius: 8px;
       font-size: 0.88rem;
     }
+    .zoom-modal {
+      flex-direction: column;
+      gap: 14px;
+    }
     .zoom-modal img {
       max-width: 90vw;
-      max-height: 85vh;
+      max-height: 78vh;
       border-radius: 10px;
       border: 2px solid rgba(255, 255, 255, 0.65);
+    }
+    .zoom-side-bar {
+      display: none;
+      gap: 8px;
+      background: rgba(10, 10, 14, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px;
+      border-radius: 999px;
     }
 
     footer {
@@ -1608,9 +1654,9 @@
 
         <div class="showcase-slot showcase-compact" data-showcase-filter="slabs">
           <div class="showcase-media-box">
-            <img src="oda-sig-10.jpg" alt="Browse PSA Beckett Slabs" />
+            <img src="oda-sig-10.jpg" alt="PSA & Beckett Slabs" />
           </div>
-          <div class="showcase-name">Browse PSA Beckett Slabs</div>
+          <div class="showcase-name">PSA &amp; Beckett Slabs</div>
         </div>
 
         <div class="showcase-slot" data-showcase-filter="one-piece">
@@ -1750,7 +1796,7 @@
         <button type="button" class="filter-btn active" data-filter="all">All</button>
         <button type="button" class="filter-btn" data-filter="one-piece">One Piece</button>
         <button type="button" class="filter-btn" data-filter="pokemon">Pokémon</button>
-        <button type="button" class="filter-btn" data-filter="slabs">Slab Shields</button>
+        <button type="button" class="filter-btn" data-filter="slabs">PSA &amp; Beckett Slabs</button>
         <button type="button" class="filter-btn" data-filter="3d-prints">3D Products</button>
       </div>
     </div>
@@ -1966,6 +2012,10 @@
 
   <div class="modal-overlay zoom-modal" id="zoomModal">
     <img id="zoomImg" src="" alt="Zoomed Item" />
+    <div class="zoom-side-bar" id="zoomSideBar">
+      <button type="button" class="side-toggle-btn active" id="zoomFrontBtn">Front</button>
+      <button type="button" class="side-toggle-btn" id="zoomBackBtn">Back</button>
+    </div>
   </div>
 
   <footer>
@@ -2028,15 +2078,19 @@
 
     const PRODUCTS = [
       {
-        id: "test-luffy-01",
-        title: "Monkey D. Luffy Promo (TEST ITEM)",
+        id: "luffy-convention-psa10-043",
+        title: "2024 One Piece EN #043 Monkey D. Luffy (Convention Exclusive Foil)",
         category: "one-piece",
         grade: "PSA 10",
         isSlab: true,
-        price: 10.00,
-        stock: 4,
-        image: "one-piece-singles.png",
-        description: "Sample listing to test collector +/- controls, shipping options, and payment flow.",
+        price: 2000.00,
+        stock: 1,
+        image: "psa10 convention luffy front.jpg",
+        images: [
+          "psa10 convention luffy front.jpg",
+          "psa10 convention luffy back.jpg"
+        ],
+        description: "PSA 10 Gem Mint graded 2024 One Piece English #043 Monkey D. Luffy Convention Exclusive Foil slab (Cert #122448049).",
         sold: false
       }
     ];
@@ -2053,6 +2107,7 @@
     let orderCompleted = false;
     let pendingPaymentReturn = false;
     let drawerCloseTimer = null;
+    const productImageIndex = {};
 
     const grid = document.getElementById("productGrid");
     const searchInput = document.getElementById("searchInput");
@@ -2208,6 +2263,17 @@
       return found ? found.qty : 0;
     }
 
+    function getItemImages(item) {
+      if (Array.isArray(item.images) && item.images.length) return item.images;
+      return [item.image];
+    }
+
+    function getActiveItemImage(item) {
+      const imgs = getItemImages(item);
+      const idx = productImageIndex[item.id] || 0;
+      return imgs[idx % imgs.length];
+    }
+
     function initSeamlessMarquee() {
       const track = document.getElementById("marqueeTrack");
       const sourceGroup = document.getElementById("marqueeSourceGroup");
@@ -2282,13 +2348,15 @@
         const availableStock = getProductStock(item);
         const inCartQty = getCartQty(item.id);
         const isOut = availableStock === 0;
+        const imgs = getItemImages(item);
+        const activeSideIdx = productImageIndex[item.id] || 0;
 
         const card = document.createElement("div");
         card.className = "card";
 
         const imgWrap = document.createElement("div");
         imgWrap.className = "card-img-wrap";
-        imgWrap.addEventListener("click", () => zoomImage(item.image));
+        imgWrap.addEventListener("click", () => zoomImage(item, activeSideIdx));
 
         if (isOut) {
           const soldBadge = document.createElement("span");
@@ -2298,10 +2366,38 @@
         }
 
         const img = document.createElement("img");
-        img.src = item.image;
-        img.alt = item.title;
+        img.src = getActiveItemImage(item);
+        img.alt = item.title + (imgs.length > 1 ? (activeSideIdx === 0 ? " - Front" : " - Back") : "");
         img.loading = "lazy";
         imgWrap.appendChild(img);
+
+        if (imgs.length > 1) {
+          const toggleBar = document.createElement("div");
+          toggleBar.className = "side-toggle-bar";
+          toggleBar.addEventListener("click", e => e.stopPropagation());
+
+          const frontBtn = document.createElement("button");
+          frontBtn.type = "button";
+          frontBtn.className = "side-toggle-btn" + (activeSideIdx === 0 ? " active" : "");
+          frontBtn.textContent = "Front";
+          frontBtn.addEventListener("click", () => {
+            productImageIndex[item.id] = 0;
+            renderProducts();
+          });
+
+          const backBtn = document.createElement("button");
+          backBtn.type = "button";
+          backBtn.className = "side-toggle-btn" + (activeSideIdx === 1 ? " active" : "");
+          backBtn.textContent = "Back";
+          backBtn.addEventListener("click", () => {
+            productImageIndex[item.id] = 1;
+            renderProducts();
+          });
+
+          toggleBar.appendChild(frontBtn);
+          toggleBar.appendChild(backBtn);
+          imgWrap.appendChild(toggleBar);
+        }
 
         const body = document.createElement("div");
         body.className = "card-body";
@@ -2311,7 +2407,7 @@
 
         const cat = document.createElement("div");
         cat.className = "card-cat";
-        cat.textContent = item.category.replace("-", " ");
+        cat.textContent = item.isSlab ? "PSA & Beckett Slabs" : item.category.replace("-", " ");
 
         const stockPill = document.createElement("span");
         if (isOut) {
@@ -2944,8 +3040,49 @@
       if (e.target === e.currentTarget) closeQuestionModal();
     });
 
-    function zoomImage(src) {
-      document.getElementById("zoomImg").src = src;
+    let zoomedProduct = null;
+    const zoomSideBar = document.getElementById("zoomSideBar");
+    const zoomFrontBtn = document.getElementById("zoomFrontBtn");
+    const zoomBackBtn = document.getElementById("zoomBackBtn");
+
+    function updateZoomSide(sideIdx) {
+      if (!zoomedProduct) return;
+      const imgs = getItemImages(zoomedProduct);
+      const safeIdx = sideIdx % imgs.length;
+      document.getElementById("zoomImg").src = imgs[safeIdx];
+      productImageIndex[zoomedProduct.id] = safeIdx;
+      zoomFrontBtn.classList.toggle("active", safeIdx === 0);
+      zoomBackBtn.classList.toggle("active", safeIdx === 1);
+      renderProducts();
+    }
+
+    zoomFrontBtn.addEventListener("click", e => {
+      e.stopPropagation();
+      updateZoomSide(0);
+    });
+    zoomBackBtn.addEventListener("click", e => {
+      e.stopPropagation();
+      updateZoomSide(1);
+    });
+
+    function zoomImage(itemOrSrc, sideIdx = 0) {
+      if (typeof itemOrSrc === "string") {
+        zoomedProduct = null;
+        document.getElementById("zoomImg").src = itemOrSrc;
+        zoomSideBar.style.display = "none";
+      } else {
+        zoomedProduct = itemOrSrc;
+        const imgs = getItemImages(itemOrSrc);
+        if (imgs.length > 1) {
+          zoomSideBar.style.display = "inline-flex";
+          zoomFrontBtn.classList.toggle("active", sideIdx === 0);
+          zoomBackBtn.classList.toggle("active", sideIdx === 1);
+          document.getElementById("zoomImg").src = imgs[sideIdx % imgs.length];
+        } else {
+          zoomSideBar.style.display = "none";
+          document.getElementById("zoomImg").src = itemOrSrc.image;
+        }
+      }
       document.getElementById("zoomModal").style.display = "flex";
     }
 
