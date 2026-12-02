@@ -853,7 +853,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 12px 12px 42px;
+      padding: 12px 44px 36px;
       cursor: zoom-in;
       position: relative;
     }
@@ -868,37 +868,51 @@
         drop-shadow(0 8px 16px rgba(0, 0, 0, 0.72));
     }
 
-    /* Front / Back Photo Switcher on Multi-Image Cards & Zoom Modal */
-    .side-toggle-bar {
+    /* Left / Right Photo Arrows on Any Multi-Image Product */
+    .media-arrow-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 3;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(8, 8, 12, 0.84);
+      color: #ffffff;
+      font-size: 1.25rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+    .media-arrow-btn:hover {
+      background: rgba(24, 24, 32, 0.96);
+      border-color: rgba(255, 255, 255, 0.75);
+      transform: translateY(-50%) scale(1.08);
+    }
+    .media-arrow-prev { left: 8px; }
+    .media-arrow-next { right: 8px; }
+
+    .media-indicator-pill {
       position: absolute;
       bottom: 8px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 3;
-      display: inline-flex;
-      gap: 6px;
-      background: rgba(8, 8, 12, 0.86);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 3px;
-      border-radius: 999px;
-      backdrop-filter: blur(6px);
-    }
-    .side-toggle-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
       font-size: 0.7rem;
       font-weight: 800;
-      text-transform: uppercase;
       letter-spacing: 0.4px;
-      padding: 3px 9px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background 0.18s ease, color 0.18s ease;
-    }
-    .side-toggle-btn.active {
-      background: rgba(255, 255, 255, 0.16);
+      text-transform: uppercase;
       color: #ffffff;
+      background: rgba(8, 8, 12, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 3px 10px;
+      border-radius: 999px;
+      pointer-events: none;
     }
 
     .badge {
@@ -1479,21 +1493,52 @@
       font-size: 0.88rem;
     }
     .zoom-modal {
+      flex-direction: row;
+      gap: 16px;
+    }
+    .zoom-stage-inner {
+      display: flex;
       flex-direction: column;
-      gap: 14px;
+      align-items: center;
+      gap: 12px;
+      max-width: 90vw;
     }
     .zoom-modal img {
-      max-width: 90vw;
+      max-width: 82vw;
       max-height: 78vh;
       border-radius: 10px;
       border: 2px solid rgba(255, 255, 255, 0.65);
     }
-    .zoom-side-bar {
+    .zoom-arrow-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(12, 12, 18, 0.9);
+      color: #ffffff;
+      font-size: 1.6rem;
+      line-height: 1;
       display: none;
-      gap: 8px;
-      background: rgba(10, 10, 14, 0.92);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+    .zoom-arrow-btn:hover {
+      transform: scale(1.08);
+      border-color: #ffffff;
+      background: rgba(24, 24, 34, 0.98);
+    }
+    .zoom-label-pill {
+      display: none;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      background: rgba(12, 12, 18, 0.9);
       border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 5px;
+      padding: 4px 12px;
       border-radius: 999px;
     }
 
@@ -2011,11 +2056,12 @@
   </div>
 
   <div class="modal-overlay zoom-modal" id="zoomModal">
-    <img id="zoomImg" src="" alt="Zoomed Item" />
-    <div class="zoom-side-bar" id="zoomSideBar">
-      <button type="button" class="side-toggle-btn active" id="zoomFrontBtn">Front</button>
-      <button type="button" class="side-toggle-btn" id="zoomBackBtn">Back</button>
+    <button type="button" class="zoom-arrow-btn" id="zoomPrevBtn" aria-label="Previous photo">&lsaquo;</button>
+    <div class="zoom-stage-inner">
+      <img id="zoomImg" src="" alt="Zoomed Item" />
+      <div class="zoom-label-pill" id="zoomLabelPill">Front (1 / 2)</div>
     </div>
+    <button type="button" class="zoom-arrow-btn" id="zoomNextBtn" aria-label="Next photo">&rsaquo;</button>
   </div>
 
   <footer>
@@ -2268,10 +2314,30 @@
       return [item.image];
     }
 
+    function getPhotoLabel(idx, total) {
+      if (total === 2) {
+        return idx === 0 ? "Front" : "Back";
+      }
+      return "Photo " + (idx + 1) + " / " + total;
+    }
+
     function getActiveItemImage(item) {
       const imgs = getItemImages(item);
-      const idx = productImageIndex[item.id] || 0;
-      return imgs[idx % imgs.length];
+      const rawIdx = productImageIndex[item.id] || 0;
+      const safeIdx = ((rawIdx % imgs.length) + imgs.length) % imgs.length;
+      return imgs[safeIdx];
+    }
+
+    function cycleItemPhoto(item, delta) {
+      const imgs = getItemImages(item);
+      if (imgs.length <= 1) return;
+      const curIdx = productImageIndex[item.id] || 0;
+      const nextIdx = (curIdx + delta + imgs.length) % imgs.length;
+      productImageIndex[item.id] = nextIdx;
+      renderProducts();
+      if (zoomedProduct && zoomedProduct.id === item.id && document.getElementById("zoomModal").style.display === "flex") {
+        renderZoomStage();
+      }
     }
 
     function initSeamlessMarquee() {
@@ -2349,7 +2415,8 @@
         const inCartQty = getCartQty(item.id);
         const isOut = availableStock === 0;
         const imgs = getItemImages(item);
-        const activeSideIdx = productImageIndex[item.id] || 0;
+        const rawIdx = productImageIndex[item.id] || 0;
+        const activeSideIdx = ((rawIdx % imgs.length) + imgs.length) % imgs.length;
 
         const card = document.createElement("div");
         card.className = "card";
@@ -2365,39 +2432,41 @@
           imgWrap.appendChild(soldBadge);
         }
 
+        if (imgs.length > 1) {
+          const prevBtn = document.createElement("button");
+          prevBtn.type = "button";
+          prevBtn.className = "media-arrow-btn media-arrow-prev";
+          prevBtn.setAttribute("aria-label", "Previous image");
+          prevBtn.textContent = "‹";
+          prevBtn.addEventListener("click", e => {
+            e.stopPropagation();
+            cycleItemPhoto(item, -1);
+          });
+
+          const nextBtn = document.createElement("button");
+          nextBtn.type = "button";
+          nextBtn.className = "media-arrow-btn media-arrow-next";
+          nextBtn.setAttribute("aria-label", "Next image");
+          nextBtn.textContent = "›";
+          nextBtn.addEventListener("click", e => {
+            e.stopPropagation();
+            cycleItemPhoto(item, 1);
+          });
+
+          const pill = document.createElement("span");
+          pill.className = "media-indicator-pill";
+          pill.textContent = getPhotoLabel(activeSideIdx, imgs.length) + " (" + (activeSideIdx + 1) + "/" + imgs.length + ")";
+
+          imgWrap.appendChild(prevBtn);
+          imgWrap.appendChild(nextBtn);
+          imgWrap.appendChild(pill);
+        }
+
         const img = document.createElement("img");
         img.src = getActiveItemImage(item);
-        img.alt = item.title + (imgs.length > 1 ? (activeSideIdx === 0 ? " - Front" : " - Back") : "");
+        img.alt = item.title + (imgs.length > 1 ? " - " + getPhotoLabel(activeSideIdx, imgs.length) : "");
         img.loading = "lazy";
         imgWrap.appendChild(img);
-
-        if (imgs.length > 1) {
-          const toggleBar = document.createElement("div");
-          toggleBar.className = "side-toggle-bar";
-          toggleBar.addEventListener("click", e => e.stopPropagation());
-
-          const frontBtn = document.createElement("button");
-          frontBtn.type = "button";
-          frontBtn.className = "side-toggle-btn" + (activeSideIdx === 0 ? " active" : "");
-          frontBtn.textContent = "Front";
-          frontBtn.addEventListener("click", () => {
-            productImageIndex[item.id] = 0;
-            renderProducts();
-          });
-
-          const backBtn = document.createElement("button");
-          backBtn.type = "button";
-          backBtn.className = "side-toggle-btn" + (activeSideIdx === 1 ? " active" : "");
-          backBtn.textContent = "Back";
-          backBtn.addEventListener("click", () => {
-            productImageIndex[item.id] = 1;
-            renderProducts();
-          });
-
-          toggleBar.appendChild(frontBtn);
-          toggleBar.appendChild(backBtn);
-          imgWrap.appendChild(toggleBar);
-        }
 
         const body = document.createElement("div");
         body.className = "card-body";
@@ -3041,47 +3110,53 @@
     });
 
     let zoomedProduct = null;
-    const zoomSideBar = document.getElementById("zoomSideBar");
-    const zoomFrontBtn = document.getElementById("zoomFrontBtn");
-    const zoomBackBtn = document.getElementById("zoomBackBtn");
+    const zoomPrevBtn = document.getElementById("zoomPrevBtn");
+    const zoomNextBtn = document.getElementById("zoomNextBtn");
+    const zoomLabelPill = document.getElementById("zoomLabelPill");
 
-    function updateZoomSide(sideIdx) {
-      if (!zoomedProduct) return;
+    function renderZoomStage() {
+      const zoomImgEl = document.getElementById("zoomImg");
+      if (!zoomedProduct) {
+        zoomPrevBtn.style.display = "none";
+        zoomNextBtn.style.display = "none";
+        zoomLabelPill.style.display = "none";
+        return;
+      }
       const imgs = getItemImages(zoomedProduct);
-      const safeIdx = sideIdx % imgs.length;
-      document.getElementById("zoomImg").src = imgs[safeIdx];
-      productImageIndex[zoomedProduct.id] = safeIdx;
-      zoomFrontBtn.classList.toggle("active", safeIdx === 0);
-      zoomBackBtn.classList.toggle("active", safeIdx === 1);
-      renderProducts();
+      const rawIdx = productImageIndex[zoomedProduct.id] || 0;
+      const safeIdx = ((rawIdx % imgs.length) + imgs.length) % imgs.length;
+      zoomImgEl.src = imgs[safeIdx];
+
+      if (imgs.length > 1) {
+        zoomPrevBtn.style.display = "inline-flex";
+        zoomNextBtn.style.display = "inline-flex";
+        zoomLabelPill.style.display = "inline-block";
+        zoomLabelPill.textContent = getPhotoLabel(safeIdx, imgs.length) + " (" + (safeIdx + 1) + " / " + imgs.length + ")";
+      } else {
+        zoomPrevBtn.style.display = "none";
+        zoomNextBtn.style.display = "none";
+        zoomLabelPill.style.display = "none";
+      }
     }
 
-    zoomFrontBtn.addEventListener("click", e => {
+    zoomPrevBtn.addEventListener("click", e => {
       e.stopPropagation();
-      updateZoomSide(0);
+      if (zoomedProduct) cycleItemPhoto(zoomedProduct, -1);
     });
-    zoomBackBtn.addEventListener("click", e => {
+    zoomNextBtn.addEventListener("click", e => {
       e.stopPropagation();
-      updateZoomSide(1);
+      if (zoomedProduct) cycleItemPhoto(zoomedProduct, 1);
     });
 
     function zoomImage(itemOrSrc, sideIdx = 0) {
       if (typeof itemOrSrc === "string") {
         zoomedProduct = null;
         document.getElementById("zoomImg").src = itemOrSrc;
-        zoomSideBar.style.display = "none";
+        renderZoomStage();
       } else {
         zoomedProduct = itemOrSrc;
-        const imgs = getItemImages(itemOrSrc);
-        if (imgs.length > 1) {
-          zoomSideBar.style.display = "inline-flex";
-          zoomFrontBtn.classList.toggle("active", sideIdx === 0);
-          zoomBackBtn.classList.toggle("active", sideIdx === 1);
-          document.getElementById("zoomImg").src = imgs[sideIdx % imgs.length];
-        } else {
-          zoomSideBar.style.display = "none";
-          document.getElementById("zoomImg").src = itemOrSrc.image;
-        }
+        productImageIndex[itemOrSrc.id] = sideIdx;
+        renderZoomStage();
       }
       document.getElementById("zoomModal").style.display = "flex";
     }
