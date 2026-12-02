@@ -1267,14 +1267,13 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: color 0.2s ease, transform 0.2s ease, filter 0.2s ease;
+      transition: color 0.2s ease, transform 0.2s ease;
     }
     .footer-contact-link:hover,
     .footer-contact-link:focus-visible {
       color: var(--gold-bright);
       text-decoration: underline;
       transform: translateY(-1px);
-      filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.28));
       outline: none;
     }
 
@@ -1705,11 +1704,11 @@
         <span>@StrawHatMart</span>
       </a>
       <a
-        href="https://mail.google.com/mail/?view=cm&fs=1&to=strawhatmart@gmail.com"
+        href="https://mail.google.com/mail/u/0/#inbox"
         target="_blank"
         rel="noopener noreferrer"
         class="footer-contact-link"
-        aria-label="Compose Email in Gmail to StrawHatMart"
+        aria-label="Open Gmail"
         title="Gmail"
       >
         <img src="gmail.png" alt="Gmail" class="footer-social-icon" />
@@ -2211,7 +2210,7 @@
       } else if (method === "PayPal") {
         linkEl.href = "https://www.paypal.com/myaccount/transfer/send";
       } else {
-        linkEl.href = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(STORE_CONFIG.email) + "&su=" + encodeURIComponent("IRIS Payment - StrawHatMart");
+        linkEl.href = "https://mail.google.com/mail/u/0/#inbox";
       }
     }
 
@@ -2486,10 +2485,10 @@
 
     function renderQuestionLinks(topic) {
       const q = document.getElementById("qText").value.trim() || ("Hi! I have a question regarding: " + topic);
-      const gmailHref = "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(STORE_CONFIG.email) + "&su=" + encodeURIComponent("Question: " + topic) + "&body=" + encodeURIComponent(q);
+      const gmailHref = "https://mail.google.com/mail/u/0/#inbox";
 
       document.getElementById("qLinks").innerHTML =
-        '<a class="btn-email" href="' + gmailHref + '" target="_blank" rel="noopener noreferrer">✉ Send Question via Gmail</a>';
+        '<a class="btn-email" href="' + gmailHref + '" target="_blank" rel="noopener noreferrer">✉ Open Gmail</a>';
     }
 
     function closeQuestionModal() {
