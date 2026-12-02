@@ -16,6 +16,8 @@
       --gold-outline-subtle: rgba(250, 204, 21, 0.42);
       --gold-outline-hover: rgba(250, 204, 21, 0.78);
       --white-outline-soft: rgba(255, 255, 255, 0.28);
+      --blue-accent: #38bdf8;
+      --blue-deep: #0284c7;
       --text: #ffffff;
       --text-muted: #b8bcc6;
       --gold: #eab308;
@@ -335,6 +337,7 @@
       justify-content: center;
       margin-bottom: 12px;
     }
+    /* Gold glow specifically on the product images inside Collector Showcase */
     .showcase-slot img {
       max-width: 100%;
       max-height: 100%;
@@ -346,15 +349,15 @@
       border-radius: 10px;
       display: block;
       filter:
-        drop-shadow(0 0 10px rgba(255, 255, 255, 0.26))
-        drop-shadow(0 0 22px rgba(255, 255, 255, 0.14))
+        drop-shadow(0 0 11px rgba(250, 204, 21, 0.56))
+        drop-shadow(0 0 24px rgba(234, 179, 8, 0.34))
         drop-shadow(0 18px 30px rgba(0, 0, 0, 0.92));
       transition: filter 0.25s ease;
     }
     .showcase-slot:hover img {
       filter:
-        drop-shadow(0 0 14px rgba(255, 255, 255, 0.42))
-        drop-shadow(0 0 28px rgba(255, 255, 255, 0.22))
+        drop-shadow(0 0 16px rgba(250, 204, 21, 0.78))
+        drop-shadow(0 0 32px rgba(234, 179, 8, 0.48))
         drop-shadow(0 20px 36px rgba(0, 0, 0, 0.95));
     }
     .showcase-slot.tall-item img {
@@ -830,7 +833,7 @@
     .badge {
       position: absolute;
       top: 10px;
-      left: 10px;
+      right: 10px;
       padding: 4px 9px;
       border-radius: 6px;
       font-size: 0.72rem;
@@ -838,8 +841,7 @@
       text-transform: uppercase;
       z-index: 2;
     }
-    .badge-grade { background: var(--gold); color: #050507; }
-    .badge-sold { background: var(--crimson); color: #fff; right: 10px; left: auto; }
+    .badge-sold { background: var(--crimson); color: #fff; }
 
     .card-body { padding: 16px; display: flex; flex-direction: column; flex-grow: 1; }
     .card-top-meta {
@@ -850,7 +852,7 @@
     }
     .card-cat {
       font-size: 0.72rem;
-      color: var(--gold-bright);
+      color: var(--blue-accent);
       text-transform: uppercase;
       font-weight: 800;
       letter-spacing: 0.5px;
@@ -866,9 +868,9 @@
       white-space: nowrap;
     }
     .stock-pill.low {
-      color: var(--gold-bright);
-      background: rgba(250, 204, 21, 0.12);
-      border-color: rgba(250, 204, 21, 0.35);
+      color: var(--blue-accent);
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.35);
     }
     .stock-pill.out {
       color: var(--crimson);
@@ -896,7 +898,7 @@
     .price {
       font-size: 1.18rem;
       font-weight: 800;
-      color: var(--gold-bright);
+      color: var(--blue-accent);
       line-height: 1.1;
     }
     .collector-qty-label {
@@ -925,9 +927,9 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      border: 1.5px solid var(--gold-bright);
-      background: rgba(250, 204, 21, 0.12);
-      color: var(--gold-bright);
+      border: 1.5px solid var(--blue-accent);
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--blue-accent);
       font-size: 1.15rem;
       font-weight: 800;
       line-height: 1;
@@ -939,10 +941,10 @@
       transition: background 0.18s ease, color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
     }
     .collector-btn:hover:not(:disabled) {
-      background: var(--gold-bright);
-      color: #050507;
+      background: linear-gradient(135deg, var(--blue-accent), var(--blue-deep));
+      color: #041018;
       transform: scale(1.06);
-      box-shadow: 0 0 12px rgba(250, 204, 21, 0.4);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.42);
     }
     .collector-btn:disabled {
       opacity: 0.35;
@@ -985,8 +987,8 @@
       width: 16px;
       height: 16px;
       border: 2px solid transparent;
-      border-top-color: var(--gold-bright);
-      border-right-color: var(--gold-bright);
+      border-top-color: var(--blue-accent);
+      border-right-color: var(--blue-accent);
       border-radius: 50%;
       animation: collectorSpin 0.42s linear infinite;
     }
@@ -1125,7 +1127,7 @@
       text-align: center;
       font-size: 0.88rem;
       font-weight: 800;
-      color: #ffffff;
+      color: var(--blue-accent);
     }
     .remove-btn {
       background: none;
@@ -1977,7 +1979,6 @@
         IRIS: "",
         PayPal: ""
       },
-      // Όταν ετοιμάσεις ξεχωριστά HTML αρχεία ανά κατηγορία, μπορείς να τα συνδέσεις εδώ
       useExternalCategoryPages: false,
       categoryPages: {
         all: "index.html",
@@ -2238,12 +2239,6 @@
         imgWrap.className = "card-img-wrap";
         imgWrap.addEventListener("click", () => zoomImage(item.image));
 
-        if (item.grade) {
-          const gradeBadge = document.createElement("span");
-          gradeBadge.className = "badge badge-grade";
-          gradeBadge.textContent = item.grade;
-          imgWrap.appendChild(gradeBadge);
-        }
         if (isOut) {
           const soldBadge = document.createElement("span");
           soldBadge.className = "badge badge-sold";
@@ -2641,7 +2636,7 @@
 
         const meta = document.createElement("div");
         meta.className = "cart-item-meta";
-        meta.textContent = item.grade + " • €" + (item.price * item.qty).toFixed(2) + " (" + maxStock + " in stock)";
+        meta.textContent = (item.grade ? item.grade + " • " : "") + "€" + (item.price * item.qty).toFixed(2) + " (" + maxStock + " in stock)";
 
         info.appendChild(t);
         info.appendChild(meta);
@@ -2831,7 +2826,7 @@
       const shipping = calculateShipping(subtotal, zoneKey);
       const total = subtotal + shipping;
 
-      const itemsList = cart.map(i => "- " + i.title + " (" + i.grade + ") x" + i.qty + " = €" + (i.price * i.qty).toFixed(2)).join("\n");
+      const itemsList = cart.map(i => "- " + i.title + (i.grade ? " (" + i.grade + ")" : "") + " x" + i.qty + " = €" + (i.price * i.qty).toFixed(2)).join("\n");
       lastOrderName = name;
       lastOrderEmail = email;
       lastOrderTotal = total;
